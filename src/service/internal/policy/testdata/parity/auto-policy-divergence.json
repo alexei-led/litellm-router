@@ -1,0 +1,225 @@
+[
+  {
+    "Name": "startup requires explicit history eligibility, known incumbent and a declared qualifying target",
+    "Call": 2,
+    "Field": "decision",
+    "Native": {
+      "Alias": "a",
+      "Model": "a",
+      "Effort": "none",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": null
+    },
+    "Gateway": {
+      "Alias": "b",
+      "Model": "b",
+      "Effort": "none",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    }
+  },
+  {
+    "Name": "startup uses known half-step capability and never guesses unresolved or unsupported native effort",
+    "Call": 5,
+    "Field": "initialized routed demand",
+    "Native": 1,
+    "Gateway": 0
+  },
+  {
+    "Name": "exhausted escalation retains eligible incumbent and pending headroom, never a known weaker route",
+    "Call": 2,
+    "Field": "decision",
+    "Native": {
+      "Alias": "a",
+      "Model": "a",
+      "Effort": "none",
+      "Outcome": "escalation-exhausted",
+      "Reason": "escalation",
+      "Demand": 2,
+      "DemandOutcome": "escalation",
+      "Requirement": 2,
+      "Accept": null
+    },
+    "Gateway": {
+      "Alias": "below",
+      "Model": "below",
+      "Effort": "none",
+      "Outcome": "escalation",
+      "Reason": "escalation",
+      "Demand": 2,
+      "DemandOutcome": "escalation",
+      "Requirement": 2,
+      "Accept": 2
+    }
+  },
+  {
+    "Name": "valid persisted auto state and unknown first incumbent never manufacture startup after Mod reload",
+    "Call": 0,
+    "Field": "decision",
+    "Native": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": null
+    },
+    "Gateway": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    }
+  },
+  {
+    "Name": "a catalog with no declared capability warns once that auto falls back to the cheapest",
+    "Call": 0,
+    "Field": "decision",
+    "Native": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "Gateway": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "upgrade",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    }
+  },
+  {
+    "Name": "a catalog with no declared capability warns once that auto falls back to the cheapest",
+    "Call": 1,
+    "Field": "decision",
+    "Native": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "same-demand",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "Gateway": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "same-demand",
+      "Requirement": 3,
+      "Accept": null
+    }
+  },
+  {
+    "Name": "the unknown-capability notice comes again in a new session, as the flag is per session",
+    "Call": 0,
+    "Field": "decision",
+    "Native": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "Gateway": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "upgrade",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    }
+  },
+  {
+    "Name": "the unknown-capability notice comes again in a new session, as the flag is per session",
+    "Call": 1,
+    "Field": "decision",
+    "Native": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "same-demand",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "Gateway": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "same-demand",
+      "Requirement": 3,
+      "Accept": null
+    }
+  },
+  {
+    "Name": "a hold on the requested model covers the dated snapshot its reply resolved to",
+    "Call": 1,
+    "Field": "decision",
+    "Native": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "medium",
+      "Outcome": "forced",
+      "Reason": "hold",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "Gateway": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "forced",
+      "Reason": "hold",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    }
+  }
+]

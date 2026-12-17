@@ -1,0 +1,7 @@
+[project]
+name = "litellm-model-router"
+version = "0.0.0"
+requires-python = ">=3.13"
+
+[dependency-groups]
+dev = ["ruff==0.17.7"]

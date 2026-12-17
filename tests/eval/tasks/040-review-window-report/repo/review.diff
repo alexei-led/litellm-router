@@ -1,0 +1,18 @@
+--- a/daily.py
++++ b/daily.py
+@@ -1 +1 @@
+-from datetime import datetime, timezone
++from datetime import datetime
+@@ -5 +5 @@
+-    out = {}
++    seen = {}
+@@ -7,2 +7,2 @@
+-        ts = datetime.fromisoformat(event["when"]).astimezone(timezone.utc)
+-        if not start <= ts < end:
++        ts = datetime.fromisoformat(event["when"])
++        if not start <= ts <= end:
+@@ -11,2 +11,2 @@
+-        out[day] = out.get(day, 0) + 1
+-    return out
++        seen.setdefault(day, set()).add(event["name"])
++    return {day: len(names) for day, names in seen.items()}

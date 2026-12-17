@@ -1,0 +1,20 @@
+{
+  "name": "outcome-too-large",
+  "request": {
+    "method": "POST",
+    "path": "/v1/outcome",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "d771545580cac7dc2449cee0742ea211eb852dd0e53e3ba0e7a17f6eec896b61"
+    },
+    "body_size": 65537
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 413,
+    "error": "too_large"
+  }
+}

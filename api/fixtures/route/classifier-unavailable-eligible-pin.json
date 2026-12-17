@@ -1,0 +1,222 @@
+{
+  "name": "classifier-unavailable-eligible-pin",
+  "description": "A classifier timeout immediately reuses the eligible incumbent model and effort.",
+  "refs": [
+    "\u00a79"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": {
+      "run": {"d": "mock-a", "o": 1, "m": "route-big", "p": "mock-a", "own": false, "e": "high"},
+
+
+      "ver": 1,
+      "n": 1,
+      "lin": {
+        "c": 1,
+        "h": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "turn": "new_ask"
+      },
+      "pin": {
+        "m": "route-big", "p": "mock-a", "own": false,
+        "e": "high",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "high"
+      },
+      "prov": [
+        [
+          1,
+          "mock-a",
+          "mock-a",
+          "7dfe9e669bc0a5695af7fd847b02752489037e1e67a722dfe77b9d82a6a29ff9"
+        ]
+      ],
+      "rd": 0
+    },
+    "classifier": "timeout"
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Synthetic thinking",
+              "signature": "synthetic-signature"
+            },
+            {
+              "type": "text",
+              "text": "Summary."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Now list the examples."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "thinking_chars": 18,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "signature_sha256": "4ed51b9d2e02750e452b66c5d787a07403c363bf0c1951e06b59c40a3075184e"
+              },
+              {
+                "type": "text",
+                "text": "Summary."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Now list the examples."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-big",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "high"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "classifier_unavailable"
+    },
+    "applied": {
+      "model": "route-big",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Synthetic thinking",
+              "signature": "synthetic-signature"
+            },
+            {
+              "type": "text",
+              "text": "Summary."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Now list the examples."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "high"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

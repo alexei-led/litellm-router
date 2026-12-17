@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "file": "invoice.py",
+      "line": 7,
+      "kind": "rounding"
+    },
+    {
+      "file": "invoice.py",
+      "line": 7,
+      "kind": "sign"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "file": "search.py",
+      "line": 2,
+      "kind": "cache-key"
+    },
+    {
+      "file": "search.py",
+      "line": 3,
+      "kind": "cache-hit"
+    }
+  ]
+}

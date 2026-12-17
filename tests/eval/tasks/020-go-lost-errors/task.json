@@ -1,0 +1,11 @@
+{
+  "id": "020-go-lost-errors",
+  "title": "Fix an error-aggregation helper",
+  "activity": "debug",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "go",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "Deliberate `errors.Join` semantics; a first-error-wins implementation passes every single-error test."
+}

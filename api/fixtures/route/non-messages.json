@@ -1,0 +1,50 @@
+{
+  "name": "non-messages",
+  "description": "Chat Completions bypasses the adapter.",
+  "refs": [
+    "§1",
+    "§4",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": null,
+    "classifier": null
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Synthetic prompt"
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    },
+    "call_type": "completion"
+  },
+  "expect": {
+    "projection": null,
+    "reply": null,
+    "applied": "unchanged",
+    "reject_check": null,
+    "state_after": null
+  }
+}

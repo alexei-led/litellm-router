@@ -1,0 +1,11 @@
+{
+  "id": "007-path-glob",
+  "title": "Implement a path glob matcher",
+  "activity": "code",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "A small parser with anchoring and separator rules; weak models let `*` cross `/` or mishandle empty matches."
+}

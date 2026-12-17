@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="state-title state-desc">
+  <title id="state-title">Scope record lifecycle: begin, commit, rate and settle around one Redis hash</title>
+  <desc id="state-desc">Overview of the scoped state transitions in contract section 7.3. Begin compares lineage, increments the request counter and selects escalation, a due late rating, a new ask or review, or a pinned continuation in that order. It may take a rating lease. A version-matched commit stages the decision and its pending entry; a conflict does not write the losing decision. Rate handles a late classifier result only while the attempt owns the lease: it releases the lease and can store the rating in an unexpired pending entry or apply it after success. Settle handles an outcome for a pending entry. On success it applies eligible rating and vote effects; a current success can update the pin and observations. Failure retains the entry until expiry. Apply_rejected deletes it and releases its lease. An unknown attempt makes no change. Redis stores scope records through version-checked operations. See section 7.3 for all guards, clocks, lineage, temporary pins and ordering.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="898" height="438" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <rect class="router" x="50" y="168" width="150" height="74" rx="8"/>
+  <text class="tb" x="125.0" y="191.0" text-anchor="middle">begin</text>
+  <text class="n" x="125.0" y="210.0" text-anchor="middle">scoped route</text>
+  <text class="n" x="125.0" y="229.0" text-anchor="middle">lineage, lease</text>
+  <path class="store" d="M330,154 A120.0,9 0 0 1 570,154 V266 A120.0,9 0 0 1 330,266 Z"/>
+  <path class="store" d="M330,154 A120.0,9 0 0 0 570,154"/>
+  <text class="tb" x="450.0" y="200.0" text-anchor="middle">Scope record</text>
+  <text class="n" x="450.0" y="219.0" text-anchor="middle">pin · pend · rate · vote · prov</text>
+  <text class="n" x="450.0" y="238.0" text-anchor="middle">cache · fail · lease · lin</text>
+  <text class="m" x="450" y="266" text-anchor="middle">rr:s:{&lt;scope-hash&gt;}</text>
+  <rect class="router" x="325" y="30" width="250" height="66" rx="8"/>
+  <text class="tb" x="450.0" y="58.5" text-anchor="middle">commit</text>
+  <text class="n" x="450.0" y="77.5" text-anchor="middle">after a decision, if ver unchanged</text>
+  <rect class="ext" x="666" y="112" width="180" height="86" rx="8"/>
+  <text class="tb" x="756.0" y="141.0" text-anchor="middle">rate</text>
+  <text class="n" x="756.0" y="160.0" text-anchor="middle">late classifier result,</text>
+  <text class="n" x="756.0" y="179.0" text-anchor="middle">lease owner only</text>
+  <rect class="router" x="340" y="318" width="230" height="102" rx="8"/>
+  <text class="tb" x="455.0" y="345.5" text-anchor="middle">settle · outcome</text>
+  <text class="n" x="455.0" y="364.5" text-anchor="middle">success: update pin if current</text>
+  <text class="n" x="455.0" y="383.5" text-anchor="middle">failure: keep until expiry</text>
+  <text class="n" x="455.0" y="402.5" text-anchor="middle">apply_rejected: delete entry</text>
+  <rect class="litellm" x="666" y="330" width="180" height="62" rx="8"/>
+  <text class="tb" x="756.0" y="356.5" text-anchor="middle">Adapter</text>
+  <text class="n" x="756.0" y="375.5" text-anchor="middle">terminal outcome</text>
+  <path class="line" d="M200,205 H328" marker-end="url(#arrow)"/>
+  <path class="line" d="M430,146 V98" marker-end="url(#arrow)"/>
+  <path class="line" d="M470,98 V144" marker-end="url(#arrow)"/>
+  <path class="line" d="M570,172 H664" marker-end="url(#arrow)"/>
+  <path class="line" d="M664,190 H572" marker-end="url(#arrow)"/>
+  <path class="line" d="M430,275 V316" marker-end="url(#arrow)"/>
+  <path class="line" d="M470,316 V277" marker-end="url(#arrow)"/>
+  <path class="line" d="M666,361 H572" marker-end="url(#arrow)"/>
+  <text class="n" x="212" y="196" text-anchor="start">read and stage</text>
+  <text class="n" x="584" y="210" text-anchor="start">rating, votes</text>
+  <text class="n" x="50" y="300" text-anchor="start">Version-checked writes</text>
+  <text class="n" x="50" y="318" text-anchor="start">prevent lost updates.</text>
+  <text class="n" x="50" y="344" text-anchor="start">Rate is skipped when the lease</text>
+  <text class="n" x="50" y="362" text-anchor="start">belongs to another attempt.</text>
+</svg>

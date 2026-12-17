@@ -1,0 +1,57 @@
+# Apply over deploy/compose/compose.yaml. Start router-1 and its dependencies only.
+services:
+  litellm-1:
+    depends_on: !override
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      PROXY_HOST: 0.0.0.0
+      CONFIG_FILE_PATH: /live/litellm.work.yaml
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        WORK_RELAY_KEY=$$(tr -d '\r\n' </run/secrets/work-relay-key)
+        WORK_SSO_RELAY_KEY=$$(tr -d '\r\n' </run/secrets/work-sso-relay-key)
+        test -n "$$WORK_RELAY_KEY" && test -n "$$WORK_SSO_RELAY_KEY" || exit 1
+        export WORK_RELAY_KEY WORK_SSO_RELAY_KEY
+        exec python /fixture/work_start.py work
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import socket; socket.create_connection(('127.0.0.1', 4000), 2).close()
+    volumes:
+      - ${WORK_ROUTER_DIR:?set the private work stack directory}/litellm.work.yaml:/live/litellm.work.yaml:ro
+    secrets:
+      - work-relay-key
+      - work-sso-relay-key
+    networks:
+      egress: {}
+    ports:
+      - 127.0.0.1:4100:4000
+  router-1:
+    image: router-live-work-sidecar
+    # Colima preserves the host owner of 0600 bind mounts.
+    user: ${WORK_ROUTER_UID:?set the host UID}:${WORK_ROUTER_GID:?set the host GID}
+    command:
+      - --key-file
+      - /run/secrets/router-hmac
+      - --catalog-dir
+      - /catalogs
+      - --redis-addr
+      - redis:6379
+    volumes:
+      - ${WORK_ROUTER_DIR:?set the private work stack directory}/catalogs:/catalogs:ro
+    env_file:
+      - ${CLAUDE_MODEL_ROUTER_ENV:?pass the existing classifier env file path}
+networks:
+  egress: {}
+secrets:
+  router-hmac:
+    file: ${WORK_ROUTER_DIR:?set the private work stack directory}/router-hmac
+  work-relay-key:
+    file: ${CLAUDE_PROXY_CONFIG_DIR:?set the relay config directory}/secrets/work-access.key
+  work-sso-relay-key:
+    file: ${CLAUDE_PROXY_CONFIG_DIR:?set the relay config directory}/secrets/work-sso-access.key

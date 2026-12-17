@@ -1,0 +1,6 @@
+config:
+  MD013: false
+  MD060: false
+# Claude Code needs a one-line AGENTS.md import, not a Markdown heading.
+ignores:
+  - CLAUDE.md

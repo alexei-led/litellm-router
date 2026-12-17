@@ -1,0 +1,11 @@
+{
+  "id": "012-phrase-index",
+  "title": "Build a phrase-search index",
+  "activity": "code",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "Position-aware indexing; a token-set intersection looks right, passes single-word queries, and fails adjacency and repeated words."
+}

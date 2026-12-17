@@ -1,0 +1,67 @@
+[
+  {
+    "name": "main",
+    "input": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "expect": "9282d0f1f567406eb26e9c96402d95f6090b7eb78c9ce595016c5780c203d051"
+  },
+  {
+    "name": "child",
+    "input": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "child-test"
+    },
+    "expect": "5da100a1301fce0d1241c3cc7094944fbd8f7ca45f4243cc8f3495394591da72"
+  },
+  {
+    "name": "no-child",
+    "input": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test"
+    },
+    "expect": "9282d0f1f567406eb26e9c96402d95f6090b7eb78c9ce595016c5780c203d051"
+  },
+  {
+    "name": "no-session",
+    "input": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": null,
+      "child": "main"
+    },
+    "expect": null
+  },
+  {
+    "name": "no-session-with-child",
+    "input": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": null,
+      "child": "child-test"
+    },
+    "expect": null
+  },
+  {
+    "name": "no-group",
+    "input": {
+      "tenant": "tenant-test",
+      "group": "",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "expect": "e9070ee36e5ba72d0774a4ab18dd36ee59832877400fc1dfe81adb1e58ef29f9"
+  }
+]

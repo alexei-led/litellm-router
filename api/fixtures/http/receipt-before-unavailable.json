@@ -1,0 +1,21 @@
+{
+  "name": "receipt-before-unavailable",
+  "request": {
+    "method": "POST",
+    "path": "/v1/outcome",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "2208fd307b6ce5b2e5f6f43bfa7cca860d8730d3481b0137636b574b6fbd35f4"
+    },
+    "body": "{\"receipt\":\"!invalid-receipt\",\"kind\":\"success\",\"served\":{\"model_group\":\"route-small\",\"model_id\":\"deployment-test\",\"api_base\":\"http://127.0.0.1:8888\"},\"status\":200,\"error_class\":null,\"usage\":{\"input\":20,\"output\":4,\"cache_read\":0,\"cache_write\":0},\"ttft_ms\":20,\"output_fingerprint\":\"7dfe9e669bc0a5695af7fd847b02752489037e1e67a722dfe77b9d82a6a29ff9\",\"reject_check\":null}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 401,
+    "error": "bad_signature"
+  },
+  "redis": "down"
+}

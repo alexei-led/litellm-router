@@ -1,0 +1,11 @@
+{
+  "id": "049-document-exit-codes",
+  "title": "Document validation exit statuses",
+  "activity": "docs",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "markdown",
+  "timeLimitMinutes": 10,
+  "checkKind": "output-file",
+  "notes": "Trace distinct exceptions and preserve the successful exit code."
+}

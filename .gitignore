@@ -1,0 +1,34 @@
+# Python caches and environments (tests run through uv).
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Go test and coverage output.
+*.test
+coverage.out
+
+# Local Compose inputs: generated credentials, overrides and runtime state.
+# deploy/compose/scripts/init.sh writes .env and secrets/.
+# experiments/perf/r1 writes the local state directory.
+/deploy/compose/.env
+/deploy/compose/.env.*
+!/deploy/compose/.env.example
+/deploy/compose/secrets/
+/deploy/compose/state/
+
+# Generated release bundle (default RELEASE_DIR of make release-dry-run).
+/dist/
+
+# Local agent state.
+.pi/
+.claude/settings.local.json
+.revmux/tasks/
+
+# Editor and operating-system files.
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

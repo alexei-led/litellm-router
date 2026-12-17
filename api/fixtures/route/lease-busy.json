@@ -1,0 +1,335 @@
+{
+  "name": "lease-busy",
+  "description": "First request settled. A later ask holds the lease and has a pending route, so the overlapping ask uses the settled pin without counting another decision.",
+  "refs": [
+    "§7.3",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": {
+      "run": {"d": "mock-a", "o": 1, "m": "route-small", "p": "mock-a", "own": false, "e": "low"},
+
+
+      "ver": 3,
+      "n": 2,
+      "lin": {
+        "c": 3,
+        "h": "8fd8d37d19aa7101d6c2bf003df474820ec97b0804ec71e0f31fac9be148be2a",
+        "turn": "new_ask"
+      },
+      "pin": {
+        "m": "route-small", "p": "mock-a", "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      },
+      "lease": {
+        "a": "018bcfe5-6800-7000-8000-000000000001",
+        "exp": 1700000001000
+      },
+      "rd": 0,
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 2,
+        "m": 1,
+        "dwell": 0,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "pend": {
+        "018bcfe5-6800-7000-8000-000000000001": {
+          "m": "route-small", "p": "mock-a", "own": false,
+          "e": "low",
+          "d": "mock-a",
+          "seq": 2,
+          "exp": 1700000599500,
+          "c": 3,
+          "tier": "low"
+        }
+      }
+    },
+    "classifier": null,
+    "now_ms": 1700000000000
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Synthetic thinking",
+              "signature": "synthetic-signature"
+            },
+            {
+              "type": "text",
+              "text": "Summary."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Now list the examples."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "One more example."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the examples."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000002",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "thinking_chars": 18,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "signature_sha256": "4ed51b9d2e02750e452b66c5d787a07403c363bf0c1951e06b59c40a3075184e"
+              },
+              {
+                "type": "text",
+                "text": "Summary."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Now list the examples."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "One more example."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Compare the examples."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "lease_busy"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Synthetic thinking",
+              "signature": "synthetic-signature"
+            },
+            {
+              "type": "text",
+              "text": "Summary."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Now list the examples."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "One more example."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Compare the examples."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": {
+      "n": 3,
+      "rd": 0,
+      "pin": {
+        "m": "route-small", "p": "mock-a", "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      },
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 2,
+        "m": 1,
+        "dwell": 0,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "lease": {
+        "a": "018bcfe5-6800-7000-8000-000000000001",
+        "exp": 1700000001000
+      }
+    }
+  }
+}

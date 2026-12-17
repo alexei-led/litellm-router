@@ -1,0 +1,20 @@
+{
+  "name": "version-before-json",
+  "request": {
+    "method": "POST",
+    "path": "/v1/route",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "1",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "5a27a5072960dab8a320d93ce3686bc4a36d2c632ce0c7c550d0b4402b38bd18"
+    },
+    "body": "{"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 409,
+    "error": "contract_version"
+  }
+}

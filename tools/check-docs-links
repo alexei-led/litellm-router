@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Check that relative links and heading anchors in Markdown files resolve.
+
+Usage: tools/check-docs-links [ROOT]   (default ROOT: the repository root)
+
+Skips external links (any scheme), fenced code, inline code, `.git`,
+`node_modules` and `tests/eval/tasks` (task fixtures). Anchors follow GitHub heading
+slugs. Exits 1 and prints file:line for each missing file or anchor.
+"""
+
+import re
+import sys
+from functools import cache
+from pathlib import Path
+
+SKIP_DIRS = {".git", "node_modules"}
+SKIP_PREFIXES = ("tests/eval/tasks",)
+LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+FENCE = re.compile(r"^\s*(```|~~~)")
+HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+
+
+def prose_lines(path: Path):
+    """Yield (number, line) outside fenced code blocks, with inline code removed."""
+    in_fence = False
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            yield number, re.sub(r"`[^`]*`", "", line)
+
+
+@cache
+def anchors(path: Path) -> frozenset[str]:
+    """GitHub-style slugs for every heading in path, with -1, -2 for repeats."""
+    found, seen = set(), {}
+    in_fence = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if FENCE.match(line):
+            in_fence = not in_fence
+            continue
+        match = None if in_fence else HEADING.match(line)
+        if not match:
+            continue
+        text = re.sub(r"`([^`]*)`", r"\1", match.group(2))
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+        slug = re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
+        count = seen.get(slug, 0)
+        seen[slug] = count + 1
+        found.add(slug if count == 0 else f"{slug}-{count}")
+    return frozenset(found)
+
+
+def markdown_files(root: Path):
+    for path in sorted(root.rglob("*.md")):
+        rel = path.relative_to(root)
+        if SKIP_DIRS.intersection(rel.parts) or rel.as_posix().startswith(SKIP_PREFIXES):
+            continue
+        yield path
+
+
+def main() -> int:
+    default = Path(__file__).resolve().parent.parent
+    root = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else default
+    problems = checked = 0
+    for md in markdown_files(root):
+        checked += 1
+        for number, line in prose_lines(md):
+            for target in LINK.findall(line):
+                if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target):
+                    continue
+                path, _, anchor = target.partition("#")
+                dest = (md.parent / path).resolve() if path else md
+                where = f"{md.relative_to(root)}:{number}"
+                if not dest.exists():
+                    print(f"{where}: missing {target}")
+                    problems += 1
+                elif anchor and dest.suffix == ".md" and anchor not in anchors(dest):
+                    print(f"{where}: no anchor #{anchor} in {target or md.name}")
+                    problems += 1
+    print(f"checked {checked} Markdown files: {problems} problems")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

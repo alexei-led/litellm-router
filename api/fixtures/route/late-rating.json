@@ -1,0 +1,348 @@
+{
+  "name": "late-rating",
+  "description": "Request four uses the late ask rating before the due review; it clears due, defers the review, and does not add the same vote again.",
+  "refs": [
+    "§7.3",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": {
+      "run": {
+        "d": "mock-a",
+        "o": 1,
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low"
+      },
+      "ver": 3,
+      "n": 3,
+      "lin": {
+        "c": 1,
+        "h": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "turn": "new_ask"
+      },
+      "pin": {
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      },
+      "rate": {
+        "n": 1,
+        "tier": "low",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "due": true,
+        "t": 1,
+        "k": 2,
+        "phase": null,
+        "obs": null
+      },
+      "rd": 0,
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 1,
+        "m": 1,
+        "dwell": 0,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      }
+    },
+    "classifier": null,
+    "now_ms": 1700000000000
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000002",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "tool_use_chars": 20,
+        "tool_result_chars": 4,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_demo",
+                "name": "edit",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_demo",
+                "is_error": false,
+                "text": "Done"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit"
+          }
+        ],
+        "tools_chars": 50
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "late_rating"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": {
+      "n": 4,
+      "rd": 1,
+      "rate": {
+        "n": 1,
+        "tier": "low",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "phase": null,
+        "obs": null
+      },
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 1,
+        "m": 1,
+        "dwell": 0,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "pin": {
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      },
+      "pend": {
+        "018bcfe5-6800-7000-8000-000000000002": {
+          "m": "route-small",
+          "p": "mock-a",
+          "own": false,
+          "e": "low",
+          "d": "mock-a",
+          "seq": 4,
+          "exp": 1700000600000,
+          "c": 3,
+          "tier": "low"
+        }
+      }
+    }
+  }
+}

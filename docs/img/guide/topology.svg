@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="topology-title topology-desc">
+  <title id="topology-title">Deployment topology of one LiteLLM replica with the router sidecar</title>
+  <desc id="topology-desc">One LiteLLM replica is one network namespace. It holds the LiteLLM 1.109.0 proxy, listening on PROXY_HOST port 4000, with one or more serving worker processes. Each worker loads router_adapter.py and has its own adapter breaker and event queue. The router sidecar listens on 127.0.0.1:8787 in the same namespace; the adapter calls it over loopback with HMAC-signed requests. An optional Ollama forwarder in the same namespace listens on 127.0.0.1:11434 and forwards to Ollama on the host (host.docker.internal:11434). The ingress (a stub in the local test stack) is the only client of LiteLLM. The adapter configuration, HMAC key and tenant catalogs use read-only mounts. Compose supplies classifier environment variables from env_file. The sidecar stores scope state in a shared Redis, with optional TLS, and calls the active classifier API. LiteLLM reads keys, budgets and spend from Postgres and calls the providers in the catalog.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <rect class="group" x="250" y="20" width="460" height="300" rx="12"/>
+  <text class="cap" x="262" y="40" text-anchor="start">ONE LITELLM REPLICA · ONE NETWORK NAMESPACE</text>
+  <rect class="litellm" x="270" y="48" width="420" height="127" rx="8"/>
+  <text class="tb" x="480" y="70" text-anchor="middle">LiteLLM 1.109.0 · PROXY_HOST:4000</text>
+  <rect class="litellm" x="285" y="85" width="190" height="75" rx="8"/>
+  <text class="tb" x="380.0" y="108.5" text-anchor="middle">worker 1</text>
+  <text class="n" x="380.0" y="127.5" text-anchor="middle">adapter · breaker</text>
+  <text class="n" x="380.0" y="146.5" text-anchor="middle">event queue</text>
+  <rect class="litellm" x="490" y="85" width="190" height="75" rx="8"/>
+  <text class="tb" x="585.0" y="108.5" text-anchor="middle">worker 2</text>
+  <text class="n" x="585.0" y="127.5" text-anchor="middle">adapter · breaker</text>
+  <text class="n" x="585.0" y="146.5" text-anchor="middle">event queue</text>
+  <rect class="plain" x="270" y="215" width="200" height="75" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="370.0" y="248.0" text-anchor="middle">Ollama forwarder</text>
+  <text class="m" x="370.0" y="267.0" text-anchor="middle">127.0.0.1:11434</text>
+  <rect class="router" x="490" y="215" width="200" height="75" rx="8"/>
+  <text class="tb" x="590.0" y="248.0" text-anchor="middle">Router sidecar</text>
+  <text class="m" x="590.0" y="267.0" text-anchor="middle">127.0.0.1:8787</text>
+  <path class="line" d="M585,160 V213" marker-end="url(#arrow)"/>
+  <text class="n" x="597" y="200" text-anchor="start">HMAC · loopback</text>
+  <rect class="ext" x="20" y="40" width="200" height="80" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="120.0" y="66.0" text-anchor="middle">Ingress</text>
+  <text class="n" x="120.0" y="85.0" text-anchor="middle">stub (local)</text>
+  <text class="n" x="120.0" y="104.0" text-anchor="middle">gateway (external)</text>
+  <path class="line" d="M220,80 H268" marker-end="url(#arrow)"/>
+  <rect class="store" x="20" y="150" width="200" height="140" rx="8"/>
+  <text class="tb" x="120" y="175" text-anchor="middle">Configuration inputs</text>
+  <text class="m" x="120" y="200" text-anchor="middle">adapter.json</text>
+  <text class="m" x="120" y="221" text-anchor="middle">HMAC key file</text>
+  <text class="m" x="120" y="242" text-anchor="middle">catalogs/&lt;tenant&gt;.json</text>
+  <text class="m" x="120" y="263" text-anchor="middle">classifier env_file</text>
+  <path class="side" d="M220,220 H248" marker-end="url(#arrow)"/>
+  <rect class="ext" x="770" y="20" width="170" height="70" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="855.0" y="50.5" text-anchor="middle">Providers</text>
+  <text class="n" x="855.0" y="69.5" text-anchor="middle">catalog targets</text>
+  <path class="line" d="M690,62 H768" marker-end="url(#arrow)"/>
+  <path class="store" d="M770,114 A85.0,9 0 0 1 940,114 V176 A85.0,9 0 0 1 770,176 Z"/>
+  <path class="store" d="M770,114 A85.0,9 0 0 0 940,114"/>
+  <text class="tb" x="855.0" y="144.5" text-anchor="middle">Postgres</text>
+  <text class="n" x="855.0" y="163.5" text-anchor="middle">keys · budgets · spend</text>
+  <path class="line" d="M690,145 H768" marker-end="url(#arrow)"/>
+  <rect class="ext" x="770" y="215" width="170" height="75" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="855.0" y="248.0" text-anchor="middle">Classifier API</text>
+  <text class="n" x="855.0" y="267.0" text-anchor="middle">Jev · Clef · Valar</text>
+  <path class="line" d="M690,252 H768" marker-end="url(#arrow)"/>
+  <path class="store" d="M490,339 A100.0,9 0 0 1 690,339 V401 A100.0,9 0 0 1 490,401 Z"/>
+  <path class="store" d="M490,339 A100.0,9 0 0 0 690,339"/>
+  <text class="tb" x="590.0" y="369.5" text-anchor="middle">Redis 7 or later</text>
+  <text class="n" x="590.0" y="388.5" text-anchor="middle">shared · optional TLS</text>
+  <path class="line" d="M590,290 V328" marker-end="url(#arrow)"/>
+  <rect class="ext" x="20" y="330" width="200" height="80" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="120.0" y="356.0" text-anchor="middle">Ollama (host)</text>
+  <text class="m" x="120.0" y="375.0" text-anchor="middle">host.docker.internal</text>
+  <text class="m" x="120.0" y="394.0" text-anchor="middle">:11434</text>
+  <path class="side" d="M370,290 V370 H222" marker-end="url(#arrow)"/>
+</svg>

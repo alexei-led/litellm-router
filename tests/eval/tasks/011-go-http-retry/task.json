@@ -1,0 +1,11 @@
+{
+  "id": "011-go-http-retry",
+  "title": "Add retry handling to an HTTP client",
+  "activity": "code",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "go",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "Retry classification, attempt counting and deterministic backoff; weak models retry 4xx or sleep after the last attempt."
+}

@@ -1,0 +1,32 @@
+{
+  "base": {
+    "decision_id": "<uuid7>",
+    "receipt": "<receipt>",
+    "model": "route-small",
+    "reason": "new_ask",
+    "patch": [],
+    "effort_messages": [{"before": 2, "effort": "low"}],
+    "history": [{"op": "strip_thinking", "ordinals": [0]}],
+    "fallbacks": [{"model": "route-big"}]
+  },
+  "cases": [
+    {"name": "decision-not-v7", "changes": {"decision_id": "018bcfe5-6800-4000-8000-000000000000"}, "reject_check": null},
+    {"name": "receipt-too-short", "changes": {"receipt": "synthetic"}, "reject_check": null},
+    {"name": "model-not-nullable-string", "changes": {"model": 42}, "reject_check": null},
+    {"name": "patch-not-array", "changes": {"patch": {}}, "reject_check": null},
+    {"name": "history-not-array", "changes": {"history": null}, "reject_check": null},
+    {"name": "fallbacks-not-array", "changes": {"fallbacks": "route-big"}, "reject_check": null},
+    {"name": "patch-path-not-allowed", "changes": {"patch": [{"op": "set", "path": "/temperature", "value": 0}]}, "reject_check": 5},
+    {"name": "set-without-value", "changes": {"patch": [{"op": "set", "path": "/thinking"}]}, "reject_check": 5},
+    {"name": "remove-with-value", "changes": {"patch": [{"op": "remove", "path": "/thinking", "value": null}]}, "reject_check": 5},
+    {"name": "stream-options-set", "changes": {"patch": [{"op": "set", "path": "/stream_options", "value": {}}]}, "reject_check": 5},
+    {"name": "stream-options-remove-is-adapter-only", "changes": {"patch": [{"op": "remove", "path": "/stream_options"}]}, "reject_check": 5},
+    {"name": "negative-history-ordinal", "changes": {"history": [{"op": "strip_thinking", "ordinals": [-1]}]}, "reject_check": 6},
+    {"name": "boolean-history-ordinal", "changes": {"history": [{"op": "strip_thinking", "ordinals": [false]}]}, "reject_check": 6},
+    {"name": "effort-messages-not-array", "changes": {"effort_messages": {"before": 1, "effort": "high"}}, "reject_check": null},
+    {"name": "effort-message-invalid-offset", "changes": {"effort_messages": [{"before": 0, "effort": "high"}]}, "reject_check": 6},
+    {"name": "effort-message-invalid-level", "changes": {"effort_messages": [{"before": 2, "effort": "none"}]}, "reject_check": 6},
+    {"name": "fallback-model-not-string", "changes": {"fallbacks": [{"model": null}]}, "reject_check": 7},
+    {"name": "more-than-one-fallback", "changes": {"fallbacks": [{"model": "route-big"}, {"model": "route-other"}]}, "reject_check": 7}
+  ]
+}

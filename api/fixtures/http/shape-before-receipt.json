@@ -1,0 +1,20 @@
+{
+  "name": "shape-before-receipt",
+  "request": {
+    "method": "POST",
+    "path": "/v1/outcome",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "f2ddebcea15e1211bcc3d8ea91e2d0c73ff9a363d308a2665e89be078b0b3dc4"
+    },
+    "body": "{\"receipt\":\"!invalid-receipt\",\"served\":{\"model_group\":\"route-small\",\"model_id\":\"deployment-test\",\"api_base\":\"http://127.0.0.1:8888\"},\"status\":200,\"error_class\":null,\"usage\":{\"input\":20,\"output\":4,\"cache_read\":0,\"cache_write\":0},\"ttft_ms\":20,\"output_fingerprint\":\"7dfe9e669bc0a5695af7fd847b02752489037e1e67a722dfe77b9d82a6a29ff9\",\"reject_check\":null}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 400,
+    "error": "invalid_request"
+  }
+}

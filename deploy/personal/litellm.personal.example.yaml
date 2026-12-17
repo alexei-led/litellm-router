@@ -1,0 +1,217 @@
+model_list:
+  - model_name: claude-haiku-5-5
+    litellm_params: &baseline
+      model: anthropic/claude-haiku-5-5
+      api_base: https://api.anthropic.com
+      input_cost_per_token: 0.00000010
+      output_cost_per_token: 0.00000050
+      cache_read_input_token_cost: 0.00000001
+    model_info:
+      id: claude-haiku-5-5
+      router_target: true
+      provider: anthropic
+      domain: anthropic
+      client_credential: anthropic
+  # Plain Claude Code auto-mode check only (claude-model-router docs/providers.md:497).
+  - model_name: claude-sonnet-5
+    litellm_params:
+      model: anthropic/claude-sonnet-5
+      api_base: https://api.anthropic.com
+      input_cost_per_token: 0.00000200
+      output_cost_per_token: 0.00001000
+      cache_read_input_token_cost: 0.00000020
+    model_info:
+      id: claude-sonnet-5
+      client_credential: anthropic
+  - model_name: claude-sonnet-5-5
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_base: https://api.anthropic.com
+      input_cost_per_token: 0.00000200
+      output_cost_per_token: 0.00001000
+      cache_read_input_token_cost: 0.00000010
+    model_info:
+      id: claude-sonnet-5-5
+      router_target: true
+      provider: anthropic
+      domain: anthropic
+      client_credential: anthropic
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_base: https://api.anthropic.com
+      input_cost_per_token: 0.00000400
+      output_cost_per_token: 0.00002000
+      cache_read_input_token_cost: 0.00000020
+    model_info:
+      id: claude-opus-5-5
+      router_target: true
+      provider: anthropic
+      domain: anthropic
+      client_credential: anthropic
+  - model_name: router/auto
+    litellm_params: *baseline
+    model_info:
+      id: personal-auto
+      client_credential: anthropic
+  - model_name: router/auto-cost
+    litellm_params: *baseline
+    model_info:
+      id: personal-auto-cost
+      client_credential: anthropic
+  - model_name: router/auto-balanced
+    litellm_params: *baseline
+    model_info:
+      id: personal-auto-balanced
+      client_credential: anthropic
+  - model_name: router/auto-quality
+    litellm_params: *baseline
+    model_info:
+      id: personal-auto-quality
+      client_credential: anthropic
+  # Non-Claude targets speak Messages but never receive the client login.
+  # codex-personal.json (:43174) uses the personal Codex login.
+  - model_name: gpt-6.1-terra
+    litellm_params:
+      model: anthropic/gpt-6.1-terra
+      api_base: http://host.docker.internal:43174
+      api_key: relay-auth-placeholder
+      extra_headers: &relay-43174
+        Host: 127.0.0.1:43174
+        X-Claude-Proxy-Key: os.environ/CODEX_PERSONAL_RELAY_KEY
+      input_cost_per_token: 0.000001000
+      output_cost_per_token: 0.000005000
+      cache_read_input_token_cost: 0.000000050
+    model_info:
+      id: gpt-6.1-terra
+      router_target: true
+      provider: openai
+      domain: openai
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  - model_name: gpt-6.2-sol
+    litellm_params:
+      model: anthropic/gpt-6.2-sol
+      api_base: http://host.docker.internal:43174
+      api_key: relay-auth-placeholder
+      extra_headers: *relay-43174
+      input_cost_per_token: 0.000002000
+      output_cost_per_token: 0.000010000
+      cache_read_input_token_cost: 0.000000100
+    model_info:
+      id: gpt-6.2-sol
+      router_target: true
+      provider: openai
+      domain: openai
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  - model_name: gpt-6.3-astra
+    litellm_params:
+      model: anthropic/gpt-6.3-astra
+      api_base: http://host.docker.internal:43174
+      api_key: relay-auth-placeholder
+      extra_headers: *relay-43174
+      input_cost_per_token: 0.000008000
+      output_cost_per_token: 0.000040000
+      cache_read_input_token_cost: 0.000000400
+    model_info:
+      id: gpt-6.3-astra
+      router_target: true
+      provider: openai
+      domain: openai
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  - model_name: gpt-6-luna
+    litellm_params:
+      model: anthropic/gpt-6-luna
+      api_base: http://host.docker.internal:43174
+      api_key: relay-auth-placeholder
+      extra_headers: *relay-43174
+      input_cost_per_token: 0.000000100
+      output_cost_per_token: 0.000000500
+      cache_read_input_token_cost: 0.000000010
+    model_info:
+      id: gpt-6-luna
+      router_target: true
+      provider: openai
+      domain: openai
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  # personal.json (:43171) supplies the direct DeepSeek API key.
+  - model_name: deepseek-flash
+    litellm_params:
+      model: anthropic/deepseek-flash
+      api_base: http://host.docker.internal:43171
+      api_key: relay-auth-placeholder
+      extra_headers:
+        Host: 127.0.0.1:43171
+        X-Claude-Proxy-Key: os.environ/PERSONAL_RELAY_KEY
+      input_cost_per_token: 0.000000300
+      output_cost_per_token: 0.000001200
+      cache_read_input_token_cost: 0.000000006
+    model_info:
+      id: deepseek-flash
+      router_target: true
+      provider: deepseek
+      domain: deepseek
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  # Direct z.ai Messages and model access: NOT CHECKED with a real key.
+  - model_name: glm-5.3-flash
+    litellm_params:
+      model: anthropic/glm-5.3-flash
+      api_base: https://api.z.ai/api/anthropic
+      api_key: os.environ/ZAI_API_KEY
+      input_cost_per_token: 0.000000150
+      output_cost_per_token: 0.000000500
+      cache_read_input_token_cost: 0.000000030
+    model_info:
+      id: glm-5.3-flash
+      router_target: true
+      provider: zai
+      domain: glm-flash
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  - model_name: glm-5.4
+    litellm_params:
+      model: anthropic/glm-5.4
+      api_base: https://api.z.ai/api/anthropic
+      api_key: os.environ/ZAI_API_KEY
+      input_cost_per_token: 0.000001400
+      output_cost_per_token: 0.000004400
+      cache_read_input_token_cost: 0.000000260
+    model_info:
+      id: glm-5.4
+      router_target: true
+      provider: zai
+      domain: glm
+      client_credential: none
+      token_count_framing: 0
+      supports_adaptive_thinking: true
+      supports_output_config: true
+router_settings:
+  num_retries: 0
+  disable_cooldowns: true
+litellm_settings:
+  telemetry: false
+  disable_hf_tokenizer_download: true
+  callbacks:
+    - router_adapter.proxy_handler_instance
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  litellm_key_header_name: x-litellm-api-key
+  store_model_in_db: false
+  store_prompts_in_spend_logs: false

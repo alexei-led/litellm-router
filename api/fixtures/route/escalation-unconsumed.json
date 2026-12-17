@@ -1,0 +1,621 @@
+{
+  "name": "escalation-unconsumed",
+  "description": "A continuation at the top table tier has no stronger target; records seen without consuming the failure.",
+  "refs": [
+    "§6.1",
+    "§7.3",
+    "§9"
+  ],
+  "given": {
+    "catalog": {
+      "models": {
+        "route-small": {
+          "id": "route-small",
+          "gateway_model": "route-small",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "low": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "low"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-big": {
+          "id": "route-big",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "high": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "high"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-other": {
+          "id": "route-other",
+          "gateway_model": "route-other",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "efforts": {
+            "medium": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "medium"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "low": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "medium": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "high": {
+          "model": "route-big",
+          "effort": "high"
+        }
+      },
+      "baselineTier": "micro",
+      "mode": "balanced",
+      "activityRouting": "off",
+      "routingEngine": "table",
+      "rollout": {
+        "state": "live",
+        "engine": "table"
+      },
+      "policy": {
+        "reviewEveryRequests": 4
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "holds": {
+        "rate_limit": "5m",
+        "overload": "5m",
+        "server": "2m",
+        "not_found": "60m"
+      },
+      "turn": {
+        "harnessPrefixes": [
+          "<system-reminder>",
+          "<command-name>",
+          "<local-command-stdout>",
+          "This session is being continued from a previous conversation"
+        ]
+      },
+      "aliasDefaults": {
+        "router/auto": "route-small",
+        "router/pin-high": "route-big"
+      },
+      "candidateOrder": [
+        "route-small",
+        "route-big",
+        "route-other"
+      ]
+    },
+    "state": {
+      "run": {
+        "d": "mock-a",
+        "o": 1,
+        "m": "route-big",
+        "p": "mock-a",
+        "own": false,
+        "e": "high"
+      },
+      "ver": 1,
+      "n": 1,
+      "lin": {
+        "c": 1,
+        "h": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "turn": "new_ask"
+      },
+      "pin": {
+        "m": "route-big",
+        "p": "mock-a",
+        "own": false,
+        "e": "high",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "high"
+      },
+      "rd": 0,
+      "rate": {
+        "n": 1,
+        "tier": "high",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 1,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "due": true,
+        "phase": null,
+        "obs": null
+      },
+      "vote": {
+        "l": [
+          [
+            "high",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 1,
+        "m": 1,
+        "dwell": 0,
+        "route": [
+          "route-big",
+          "high"
+        ],
+        "from": 1
+      },
+      "fail": {
+        "sig": "ef650ada23c1a16e",
+        "count": 2,
+        "esc": "a1",
+        "idx": null,
+        "seen": [
+          "b2",
+          null
+        ],
+        "hold": 2
+      }
+    },
+    "classifier": null
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "Check",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": true,
+              "content": "Example failed"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_repair",
+              "name": "Edit",
+              "input": {
+                "note": "synthetic repair",
+                "file_path": "fixture.py"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_repair",
+              "is_error": false,
+              "content": "Edited the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_next",
+              "name": "Check",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_next",
+              "is_error": true,
+              "content": "Example failed"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "Check",
+          "input_schema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "Edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "tool_use_chars": 92,
+        "tool_result_chars": 47,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_demo",
+                "name": "Check",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_demo",
+                "is_error": true,
+                "text": "Example failed"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_repair",
+                "name": "Edit",
+                "act": "code"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_repair",
+                "is_error": false,
+                "text": "Edited the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_next",
+                "name": "Check",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_next",
+                "is_error": true,
+                "text": "Example failed"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "Check"
+          },
+          {
+            "name": "Edit"
+          }
+        ],
+        "tools_chars": 100
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-big",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "high"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "escalation"
+    },
+    "applied": {
+      "model": "route-big",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "Check",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": true,
+              "content": "Example failed"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_repair",
+              "name": "Edit",
+              "input": {
+                "note": "synthetic repair",
+                "file_path": "fixture.py"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_repair",
+              "is_error": false,
+              "content": "Edited the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_next",
+              "name": "Check",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_next",
+              "is_error": true,
+              "content": "Example failed"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "Check",
+          "input_schema": {
+            "type": "object"
+          }
+        },
+        {
+          "name": "Edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "high"
+      }
+    },
+    "reject_check": null,
+    "state_after": {
+      "n": 2,
+      "pin": {
+        "m": "route-big",
+        "p": "mock-a",
+        "own": false,
+        "e": "high",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "high"
+      },
+      "fail": {
+        "sig": "ef650ada23c1a16e",
+        "count": 2,
+        "esc": "a1",
+        "idx": null,
+        "seen": [
+          "ef650ada23c1a16e",
+          null
+        ],
+        "hold": 2
+      },
+      "vote": {
+        "l": [
+          [
+            "high",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 1,
+        "m": 1,
+        "dwell": 0,
+        "route": [
+          "route-big",
+          "high"
+        ],
+        "from": 1
+      },
+      "rate": {
+        "n": 1,
+        "tier": "high",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 0,
+          "medium": 0,
+          "high": 1,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "due": true,
+        "phase": null,
+        "obs": null
+      }
+    }
+  }
+}

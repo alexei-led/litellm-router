@@ -1,0 +1,9 @@
+{
+  "calls": [
+    "archive.run_import",
+    "readers.csv_rows",
+    "prepare.clean",
+    "persist.write_rows"
+  ],
+  "preview_result": "preview complete"
+}

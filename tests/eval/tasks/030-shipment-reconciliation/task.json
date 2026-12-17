@@ -1,0 +1,11 @@
+{
+  "id": "030-shipment-reconciliation",
+  "title": "Reconcile the shipment exception report",
+  "activity": "explore",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 30,
+  "checkKind": "answer-json",
+  "notes": "The lost state is included normally; the single exception comes from a separate override file."
+}

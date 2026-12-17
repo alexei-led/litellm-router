@@ -1,0 +1,308 @@
+{
+  "name": "recovered-alias-repair",
+  "description": "A stubbed opening recovery repairs a tool continuation on the alias default.",
+  "refs": [
+    "§3",
+    "§4",
+    "§5.3",
+    "§7.3",
+    "§11"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": null,
+    "classifier": null,
+    "reply_stub": true
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 8192,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "redacted_thinking",
+              "data": "fixture-redacted"
+            },
+            {
+              "type": "text",
+              "text": "Working."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Continue."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "synthetic",
+              "signature": "fixture-signature"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "high"
+      },
+      "reasoning_effort": "high"
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "thinking_chars": 9,
+        "tool_use_chars": 20,
+        "tool_result_chars": 4,
+        "max_tokens": 8192,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "redacted_thinking",
+                "signature_sha256": "a5a17eaa543ac9b8c0ecbdc13076b1f1efae3a5a3ef407645a1ec5518e31fa4a"
+              },
+              {
+                "type": "text",
+                "text": "Working."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "signature_sha256": "7c5adad66df6f086b06fe45dc711a513cf79b94d4b4a7ae1d20dcb330b5eec0c"
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_demo",
+                "name": "edit",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_demo",
+                "is_error": false,
+                "text": "Done"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit"
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools_chars": 50
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": null,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/thinking"
+        },
+        {
+          "op": "remove",
+          "path": "/output_config/effort"
+        }
+      ],
+      "history": [
+        {
+          "op": "strip_thinking",
+          "ordinals": [
+            1,
+            3
+          ]
+        }
+      ],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "router/auto",
+      "max_tokens": 8192,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Working."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Continue."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

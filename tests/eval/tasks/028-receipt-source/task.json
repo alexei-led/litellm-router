@@ -1,0 +1,14 @@
+{
+  "id": "028-receipt-source",
+  "title": "Trace receipt total and override",
+  "activity": "explore",
+  "expectedTier": "medium",
+  "turns": 2,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "answer-json",
+  "notes": "Trace pricing, settings and output formatting rather than just finding the default.",
+  "followups": [
+    "Also add `default_total` as a decimal string for the same input with `env={}`."
+  ]
+}

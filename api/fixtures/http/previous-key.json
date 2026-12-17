@@ -1,0 +1,21 @@
+{
+  "name": "previous-key",
+  "request": {
+    "method": "POST",
+    "path": "/v1/route",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "457fec48e1eac12d04729e3acce427f9f7a5a63e3ed9124b70156b901fbf20c4"
+    },
+    "body": "{\"attempt_id\":\"018bcfe5-6800-7000-8000-000000000001\",\"call_id\":null,\"protocol\":\"anthropic-messages\",\"requested_model\":\"router/auto\",\"identity\":{\"tenant\":\"tenant-test\",\"group\":\"group-test\",\"principal\":\"user-test\",\"session\":\"session-test\",\"child\":\"main\"},\"allowed_models\":[\"router/auto\",\"route-small\",\"route-big\",\"route-other\"],\"request\":{\"max_tokens\":32,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Summarize the example.\"}]}]}}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 200,
+    "error": null
+  },
+  "previous_key": "test-previous-key-not-secret"
+}

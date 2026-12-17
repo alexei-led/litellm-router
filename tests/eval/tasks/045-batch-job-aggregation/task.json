@@ -1,0 +1,14 @@
+{
+  "id": "045-batch-job-aggregation",
+  "title": "Keep batch jobs running after one failure",
+  "activity": "ops",
+  "expectedTier": "high",
+  "turns": 2,
+  "language": "shell",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "An early exit or a loop in a subshell can appear fine until one job fails or no files match.",
+  "followups": [
+    "A directory can have a `.job` suffix too. Run only regular files. Make sure the command works from outside the checkout, with the work directory relative to the caller."
+  ]
+}

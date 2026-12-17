@@ -1,0 +1,1442 @@
+{
+  "sources": {
+    "models_dev": {
+      "url": "https://models.dev/api.json",
+      "checked": "2026-11-22",
+      "snapshot": "2026-11-22/models-dev.json",
+      "license": "MIT"
+    },
+    "litellm": {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json",
+      "checked": "2026-11-22",
+      "snapshot": "2026-11-22/litellm.json",
+      "license": "MIT"
+    },
+    "terminal_bench": {
+      "url": "https://www.tbench.ai/leaderboard",
+      "checked": "2026-11-22",
+      "snapshot": "2026-11-22/terminal-bench/rows.json",
+      "license": "Apache-2.0"
+    },
+    "lmarena": {
+      "url": "https://lmarena.ai/leaderboard",
+      "checked": "2026-11-22",
+      "snapshot": "2026-11-22/lmarena/router-models.json",
+      "license": "CC-BY-4.0"
+    },
+    "livebench": {
+      "url": "https://livebench.ai/data/20261106/table.csv?v=1797037307",
+      "checked": "2026-12-13",
+      "release": "20261106",
+      "license": "CC-BY-4.0",
+      "license_url": "https://github.com/LiveBench/LiveBench/blob/8f14b5f504170703b78a468f95c0e27feaa39c1c/README.md#license",
+      "sha256_full_download": "e26731b8ac6f5d33afa2ed886c11b10c716762beab128accc729ef8861cc5083",
+      "snapshot": "2026-12-13/livebench.csv"
+    },
+    "models_dev_refresh": {
+      "url": "https://models.dev/api.json",
+      "checked": "2026-12-13",
+      "license": "MIT",
+      "snapshot": "2026-12-13/models-dev.json"
+    }
+  },
+  "models": {
+    "MiniMax-M4": {
+      "aliases": [
+        "MiniMax-M4"
+      ],
+      "scores": {},
+      "capability": {},
+      "provenance": {}
+    },
+    "claude-fable-5-2": {
+      "aliases": [
+        "anthropic/claude-fable-5-2",
+        "claude-fable-5-2",
+        "claude-fable-5-2[1m]"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 86.9,
+            "livebench.coding": 79.2,
+            "livebench.data_analysis": 81.5,
+            "livebench.design": 85.1,
+            "livebench.long_agentic": 82.9,
+            "livebench.reasoning": 88.8,
+            "livebench.research": 94.5
+          }
+        },
+        "lmarena": {
+          "xhigh": {
+            "lmarena.webdev.overall": 1823.6359,
+            "lmarena.webdev.webdev": 1823.6359
+          },
+          "max": {
+            "lmarena.agent.overall": 0.2742,
+            "lmarena.agent_capability.code": 1488.8223,
+            "lmarena.agent_capability.overall": 1447.854,
+            "lmarena.agent_task_outcome.code": 1578.298,
+            "lmarena.agent_task_outcome.overall": 1561.0267,
+            "lmarena.agent_tool_efficiency.code": 1225.1135,
+            "lmarena.agent_tool_efficiency.overall": 1228.7031,
+            "lmarena.text.coding": 1486.7077,
+            "lmarena.text.hard_prompts": 1484.2578,
+            "lmarena.text.instruction_following": 1490.1315,
+            "lmarena.text.math": 1490.6842,
+            "lmarena.text.multi_turn": 1457.8371,
+            "lmarena.text.overall": 1478.3426,
+            "lmarena.vision.overall": 1313.3088
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 65.76
+          }
+        }
+      },
+      "capability": {
+        "xhigh": {
+          "default": 2.5,
+          "code": 2.5
+        },
+        "max": {
+          "default": 2.5,
+          "code": 2.5,
+          "debug": 2.5,
+          "explore": 2,
+          "plan": 2.5,
+          "review": 2.5,
+          "ops": 2.5,
+          "docs": 2.5
+        }
+      },
+      "provenance": {
+        "xhigh": {
+          "default": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        },
+        "max": {
+          "default": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "docs": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "claude-haiku-5-5": {
+      "aliases": [
+        "anthropic/claude-haiku-5-5",
+        "claude-haiku-5-5",
+        "claude-haiku-5-5[1m]"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 69.5,
+            "livebench.coding": 77.6,
+            "livebench.data_analysis": 53.1,
+            "livebench.design": 79.3,
+            "livebench.long_agentic": 47.9,
+            "livebench.reasoning": 82.4,
+            "livebench.research": 84.3
+          }
+        },
+        "lmarena": {
+          "high": {
+            "lmarena.agent.overall": -0.0061,
+            "lmarena.agent_capability.code": 1145.6657,
+            "lmarena.agent_capability.overall": 1095.2664,
+            "lmarena.agent_task_outcome.code": 1129.5089,
+            "lmarena.agent_task_outcome.overall": 1078.7552,
+            "lmarena.agent_tool_efficiency.code": 1159.1756,
+            "lmarena.agent_tool_efficiency.overall": 1163.6336,
+            "lmarena.text.coding": 1451.7731,
+            "lmarena.text.hard_prompts": 1415.5228,
+            "lmarena.text.instruction_following": 1407.196,
+            "lmarena.text.math": 1432.8632,
+            "lmarena.text.multi_turn": 1387.0643,
+            "lmarena.text.overall": 1397.5027,
+            "lmarena.webdev.overall": 1595.3781,
+            "lmarena.webdev.webdev": 1595.3781
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 40
+          }
+        }
+      },
+      "capability": {
+        "high": {
+          "default": 1,
+          "code": 1,
+          "debug": 1,
+          "explore": 1,
+          "plan": 1,
+          "review": 1,
+          "ops": 1,
+          "docs": 1
+        },
+        "max": {
+          "default": 1,
+          "code": 1,
+          "debug": 1,
+          "ops": 1
+        }
+      },
+      "provenance": {
+        "high": {
+          "default": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "docs": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        },
+        "max": {
+          "default": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "aliases": [
+        "anthropic/claude-opus-5-5",
+        "claude-opus-5-5",
+        "claude-opus-5-5[1m]"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 88.4,
+            "livebench.coding": 87.1,
+            "livebench.data_analysis": 80.3,
+            "livebench.design": 83.3,
+            "livebench.long_agentic": 72.8,
+            "livebench.reasoning": 92.2,
+            "livebench.research": 88.9
+          }
+        },
+        "lmarena": {
+          "high": {
+            "lmarena.agent.overall": 0.137,
+            "lmarena.agent_capability.code": 1315.1228,
+            "lmarena.agent_capability.overall": 1272.9575,
+            "lmarena.agent_task_outcome.code": 1351.6953,
+            "lmarena.agent_task_outcome.overall": 1312.5593,
+            "lmarena.agent_tool_efficiency.code": 1199.7527,
+            "lmarena.agent_tool_efficiency.overall": 1206.1279,
+            "lmarena.text.coding": 1543.497,
+            "lmarena.text.hard_prompts": 1530.8962,
+            "lmarena.text.instruction_following": 1532.6475,
+            "lmarena.text.math": 1522.8396,
+            "lmarena.text.multi_turn": 1501.9527,
+            "lmarena.text.overall": 1512.8652,
+            "lmarena.vision.overall": 1321.8294
+          },
+          "max": {
+            "lmarena.agent.overall": 0.1863,
+            "lmarena.agent_capability.code": 1372.5234,
+            "lmarena.agent_capability.overall": 1335.5066,
+            "lmarena.agent_task_outcome.code": 1434.6557,
+            "lmarena.agent_task_outcome.overall": 1394.5382,
+            "lmarena.agent_tool_efficiency.code": 1231.9749,
+            "lmarena.agent_tool_efficiency.overall": 1238.5228,
+            "lmarena.webdev.overall": 1819.044,
+            "lmarena.webdev.webdev": 1819.044
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 64.85
+          }
+        }
+      },
+      "capability": {
+        "high": {
+          "default": 2.5,
+          "code": 2.5,
+          "debug": 2.5,
+          "explore": 2.5,
+          "plan": 2.5,
+          "review": 2.5,
+          "ops": 2.5,
+          "docs": 2.5
+        },
+        "max": {
+          "default": 2.5,
+          "code": 2.5,
+          "debug": 2.5,
+          "explore": 2.5,
+          "plan": 2.5,
+          "review": 2.5,
+          "ops": 2.5
+        }
+      },
+      "provenance": {
+        "high": {
+          "default": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "docs": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        },
+        "max": {
+          "default": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "aliases": [
+        "anthropic/claude-sonnet-5-5",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-5[1m]"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 89.3,
+            "livebench.coding": 77.2,
+            "livebench.data_analysis": 59.5,
+            "livebench.design": 81.3,
+            "livebench.long_agentic": 62.5,
+            "livebench.reasoning": 91.6,
+            "livebench.research": 88
+          }
+        },
+        "lmarena": {
+          "high": {
+            "lmarena.agent.overall": 0.0742,
+            "lmarena.agent_capability.code": 1238.2418,
+            "lmarena.agent_capability.overall": 1195.9196,
+            "lmarena.agent_task_outcome.code": 1253.5346,
+            "lmarena.agent_task_outcome.overall": 1213.3823,
+            "lmarena.agent_tool_efficiency.code": 1152.5745,
+            "lmarena.agent_tool_efficiency.overall": 1155.4429,
+            "lmarena.webdev.overall": 1715.4932,
+            "lmarena.webdev.webdev": 1715.4932
+          },
+          "xhigh": {
+            "lmarena.text.coding": 1500.447,
+            "lmarena.text.hard_prompts": 1487.182,
+            "lmarena.text.instruction_following": 1484.7499,
+            "lmarena.text.math": 1493.7692,
+            "lmarena.text.multi_turn": 1462.096,
+            "lmarena.text.overall": 1469.5863,
+            "lmarena.vision.overall": 1285.9746,
+            "lmarena.webdev.overall": 1771.9965,
+            "lmarena.webdev.webdev": 1771.9965
+          },
+          "max": {
+            "lmarena.agent.overall": 0.1556,
+            "lmarena.agent_capability.code": 1329.2747,
+            "lmarena.agent_capability.overall": 1296.051,
+            "lmarena.agent_task_outcome.code": 1367.3419,
+            "lmarena.agent_task_outcome.overall": 1346.4387,
+            "lmarena.agent_tool_efficiency.code": 1210.2849,
+            "lmarena.agent_tool_efficiency.overall": 1217.4279
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 61.82
+          }
+        }
+      },
+      "capability": {
+        "high": {
+          "default": 2,
+          "code": 2,
+          "debug": 2,
+          "explore": 1.5,
+          "plan": 1.5,
+          "review": 1.5,
+          "ops": 1
+        },
+        "xhigh": {
+          "default": 1.5,
+          "code": 1.5,
+          "debug": 2,
+          "explore": 1.5,
+          "plan": 1.5,
+          "review": 1.5,
+          "docs": 1.5
+        },
+        "max": {
+          "default": 2.5,
+          "code": 2.5,
+          "debug": 2.5,
+          "explore": 2,
+          "plan": 2,
+          "review": 2,
+          "ops": 2.5
+        }
+      },
+      "provenance": {
+        "high": {
+          "default": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        },
+        "xhigh": {
+          "default": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "docs": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        },
+        "max": {
+          "default": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "deepseek-flash": {
+      "aliases": [
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "deepseek-ai/DeepSeek-V4.1-Flash-1017[1m]",
+        "deepseek-flash",
+        "deepseek-flash[1m]",
+        "deepseek/deepseek-flash",
+        "deepseek/deepseek-v4.1-flash-1017"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 67.2,
+            "livebench.coding": 80.4,
+            "livebench.data_analysis": 79.5,
+            "livebench.design": 79.8,
+            "livebench.long_agentic": 38.8,
+            "livebench.reasoning": 89.1,
+            "livebench.research": 78.6
+          }
+        },
+        "lmarena": {
+          "max": {
+            "lmarena.agent.overall": 0.0078,
+            "lmarena.agent_capability.code": 1127.729,
+            "lmarena.agent_capability.overall": 1109.0015,
+            "lmarena.agent_task_outcome.code": 1117.7361,
+            "lmarena.agent_task_outcome.overall": 1108.7116,
+            "lmarena.agent_tool_efficiency.code": 1113.2744,
+            "lmarena.agent_tool_efficiency.overall": 1108.933,
+            "lmarena.webdev.overall": 1657.9953,
+            "lmarena.webdev.webdev": 1657.9953
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 38.48
+          }
+        }
+      },
+      "capability": {
+        "max": {
+          "default": 1,
+          "code": 1,
+          "debug": 1,
+          "explore": 1,
+          "plan": 1,
+          "review": 0.5,
+          "ops": 1
+        }
+      },
+      "provenance": {
+        "max": {
+          "default": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "deepseek-v4-pro": {
+      "aliases": [
+        "deepseek-v4-pro"
+      ],
+      "scores": {},
+      "capability": {},
+      "provenance": {}
+    },
+    "gemini-4-carbon": {
+      "aliases": [
+        "gemini-4-carbon"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 80,
+            "livebench.coding": 91,
+            "livebench.data_analysis": 86.5,
+            "livebench.design": 80.2,
+            "livebench.long_agentic": 71.8,
+            "livebench.reasoning": 90.6,
+            "livebench.research": 92.5
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "gemini-4-hydrogen": {
+      "aliases": [
+        "gemini-4-hydrogen"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 77.1,
+            "livebench.coding": 78.5,
+            "livebench.data_analysis": 83.2,
+            "livebench.design": 77.3,
+            "livebench.long_agentic": 61.8,
+            "livebench.reasoning": 88.6,
+            "livebench.research": 86.8
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "gemini-4-neon": {
+      "aliases": [
+        "gemini-4-neon"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 95.6,
+            "livebench.coding": 89.7,
+            "livebench.data_analysis": 85.3,
+            "livebench.design": 81.5,
+            "livebench.long_agentic": 82.6,
+            "livebench.reasoning": 89.6,
+            "livebench.research": 94.5
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "glm-5.3": {
+      "aliases": [
+        "glm-5.3",
+        "glm-5.3[1m]",
+        "zai-org/GLM-5.3",
+        "zai-org/GLM-5.3-fast",
+        "zai-org/GLM-5.3[1m]",
+        "zai/glm-5.3",
+        "zhipuai/glm-5.3"
+      ],
+      "scores": {
+        "lmarena": {
+          "max": {
+            "lmarena.agent.overall": -0.0004,
+            "lmarena.agent_capability.code": 1100.7576,
+            "lmarena.agent_capability.overall": 1094.7881,
+            "lmarena.agent_task_outcome.code": 1136.8431,
+            "lmarena.agent_task_outcome.overall": 1131.6024,
+            "lmarena.agent_tool_efficiency.code": 1023.8766,
+            "lmarena.agent_tool_efficiency.overall": 1031.0531,
+            "lmarena.text.coding": 1500.6061,
+            "lmarena.text.hard_prompts": 1492.5402,
+            "lmarena.text.instruction_following": 1482.056,
+            "lmarena.text.math": 1501.9131,
+            "lmarena.text.multi_turn": 1477.3823,
+            "lmarena.text.overall": 1475.416,
+            "lmarena.webdev.overall": 1622.6581,
+            "lmarena.webdev.webdev": 1622.6581
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 41.82
+          }
+        }
+      },
+      "capability": {
+        "max": {
+          "default": 1,
+          "code": 1.5,
+          "debug": 1.5,
+          "explore": 2,
+          "plan": 2,
+          "review": 1.5,
+          "ops": 1,
+          "docs": 2
+        }
+      },
+      "provenance": {
+        "max": {
+          "default": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "docs": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "glm-5.3-flash": {
+      "aliases": [
+        "glm-5.3-flash",
+        "glm-5.3-flash[1m]",
+        "zai-org/GLM-5.3-Flash",
+        "zai-org/GLM-5.3-Flash[1m]",
+        "zai/glm-5.3-flash",
+        "zhipuai/glm-5.3-flash"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 59.8,
+            "livebench.coding": 70.9,
+            "livebench.data_analysis": 76.4,
+            "livebench.design": 73.7,
+            "livebench.long_agentic": 20.7,
+            "livebench.reasoning": 77.6,
+            "livebench.research": 73.9
+          }
+        },
+        "lmarena": {
+          "default": {
+            "lmarena.agent.overall": -0.0387,
+            "lmarena.agent_capability.code": 1061.4047,
+            "lmarena.agent_capability.overall": 1045.6338,
+            "lmarena.agent_task_outcome.code": 1104.3915,
+            "lmarena.agent_task_outcome.overall": 1077.4592,
+            "lmarena.agent_tool_efficiency.code": 967.5006,
+            "lmarena.agent_tool_efficiency.overall": 969.1297,
+            "lmarena.text.coding": 1509.002,
+            "lmarena.text.hard_prompts": 1490.3826,
+            "lmarena.text.instruction_following": 1480.233,
+            "lmarena.text.math": 1507.7212,
+            "lmarena.text.multi_turn": 1474.0293,
+            "lmarena.text.overall": 1471.4278,
+            "lmarena.vision.overall": 1296.4706,
+            "lmarena.webdev.overall": 1610.4775,
+            "lmarena.webdev.webdev": 1610.4775
+          }
+        },
+        "terminal_bench": {
+          "none": {
+            "terminal_bench.accuracy": 35.76
+          },
+          "max": {
+            "terminal_bench.accuracy": 36.97
+          }
+        }
+      },
+      "capability": {
+        "max": {
+          "default": 0.5,
+          "code": 0.5,
+          "debug": 0.5,
+          "ops": 0.5
+        }
+      },
+      "provenance": {
+        "max": {
+          "default": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "glm-5.4": {
+      "aliases": [
+        "glm-5.4"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 64.5,
+            "livebench.coding": 74.5,
+            "livebench.data_analysis": 72.2,
+            "livebench.design": 74.2,
+            "livebench.long_agentic": 41.3,
+            "livebench.reasoning": 85.2,
+            "livebench.research": 86
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "gpt-6-luna": {
+      "aliases": [
+        "codex-work/gpt-6-luna",
+        "gpt-6-luna",
+        "openai/gpt-6-luna"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 70.3,
+            "livebench.coding": 70.8,
+            "livebench.data_analysis": 73.4,
+            "livebench.design": 76.1,
+            "livebench.long_agentic": 24.7,
+            "livebench.reasoning": 81.8,
+            "livebench.research": 48.5
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "gpt-6.1-terra": {
+      "aliases": [
+        "codex-work/gpt-6.1-terra",
+        "gpt-6.1-terra",
+        "gpt-6.1-terra[1m]",
+        "openai/gpt-6.1-terra"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 93.1,
+            "livebench.coding": 89.2,
+            "livebench.data_analysis": 82.3,
+            "livebench.design": 79.7,
+            "livebench.long_agentic": 55.3,
+            "livebench.reasoning": 88.7,
+            "livebench.research": 79.1
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 53.33
+          }
+        }
+      },
+      "capability": {
+        "max": {
+          "default": 1.5,
+          "code": 1.5,
+          "debug": 1.5,
+          "ops": 1.5
+        }
+      },
+      "provenance": {
+        "max": {
+          "default": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "aliases": [
+        "codex-work/gpt-6.2-sol",
+        "codex/gpt-6.2-sol",
+        "gpt-6.2-sol",
+        "gpt-6.2-sol[1m]",
+        "openai/gpt-6.2-sol",
+        "pi-work/gpt-6.2-sol",
+        "pi/gpt-6.2-sol"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 88.2,
+            "livebench.coding": 83.7,
+            "livebench.data_analysis": 81.1,
+            "livebench.design": 80,
+            "livebench.long_agentic": 63.6,
+            "livebench.reasoning": 90.6,
+            "livebench.research": 90.1
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 61.52
+          }
+        }
+      },
+      "capability": {
+        "max": {
+          "default": 2,
+          "code": 2,
+          "debug": 2,
+          "ops": 2
+        }
+      },
+      "provenance": {
+        "max": {
+          "default": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "gpt-6.3-astra": {
+      "aliases": [
+        "gpt-6.3-astra",
+        "openai/gpt-6.3-astra"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 96.6,
+            "livebench.coding": 89.1,
+            "livebench.data_analysis": 82.9,
+            "livebench.design": 84.3,
+            "livebench.long_agentic": 74.4,
+            "livebench.reasoning": 90.1,
+            "livebench.research": 86.8
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "grok-4.7": {
+      "aliases": [
+        "grok-4.7"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 49.3,
+            "livebench.coding": 73.1,
+            "livebench.data_analysis": 76.9,
+            "livebench.design": 75,
+            "livebench.long_agentic": 45.3,
+            "livebench.reasoning": 82.7,
+            "livebench.research": 89.5
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "kimi-k3": {
+      "aliases": [
+        "kimi-k3"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 75.2,
+            "livebench.coding": 53.1,
+            "livebench.data_analysis": 78.7,
+            "livebench.design": 72.5,
+            "livebench.long_agentic": 36,
+            "livebench.reasoning": 90.7,
+            "livebench.research": 79.8
+          }
+        }
+      },
+      "capability": {},
+      "provenance": {}
+    },
+    "kimi-k3.1-pro": {
+      "aliases": [
+        "kimi-k3.1-pro",
+        "kimi-k3.1-pro[1m]",
+        "moonshotai/Kimi-K3.1-Pro",
+        "moonshotai/Kimi-K3.1-Pro[1m]",
+        "moonshotai/kimi-k3.1-pro"
+      ],
+      "scores": {
+        "livebench": {
+          "model": {
+            "livebench.browser": 75.9,
+            "livebench.coding": 67.8,
+            "livebench.data_analysis": 79.1,
+            "livebench.design": 73.7,
+            "livebench.long_agentic": 38.7,
+            "livebench.reasoning": 91.1,
+            "livebench.research": 82.1
+          }
+        },
+        "lmarena": {
+          "max": {
+            "lmarena.agent.overall": 0.0388,
+            "lmarena.agent_capability.code": 1169.1393,
+            "lmarena.agent_capability.overall": 1145.2176,
+            "lmarena.agent_task_outcome.code": 1169.6502,
+            "lmarena.agent_task_outcome.overall": 1148.3959,
+            "lmarena.agent_tool_efficiency.code": 1156.5846,
+            "lmarena.agent_tool_efficiency.overall": 1160.3968,
+            "lmarena.text.coding": 1483.9187,
+            "lmarena.text.hard_prompts": 1468.9606,
+            "lmarena.text.instruction_following": 1473.3577,
+            "lmarena.text.math": 1458.3741,
+            "lmarena.text.multi_turn": 1448.8228,
+            "lmarena.text.overall": 1457.7404,
+            "lmarena.webdev.overall": 1682.9505,
+            "lmarena.webdev.webdev": 1682.9505
+          }
+        },
+        "terminal_bench": {
+          "max": {
+            "terminal_bench.accuracy": 59.7
+          }
+        }
+      },
+      "capability": {
+        "max": {
+          "default": 1.5,
+          "code": 2,
+          "debug": 2,
+          "explore": 1,
+          "plan": 1,
+          "review": 1,
+          "ops": 2,
+          "docs": 0.5
+        }
+      },
+      "provenance": {
+        "max": {
+          "default": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "code": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "debug": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "explore": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "plan": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "review": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          },
+          "ops": {
+            "sources": [
+              "lmarena",
+              "terminal_bench"
+            ],
+            "confidence": "low"
+          },
+          "docs": {
+            "sources": [
+              "lmarena"
+            ],
+            "confidence": "low"
+          }
+        }
+      }
+    },
+    "kimi-k3.1-pro-fast": {
+      "aliases": [
+        "kimi-k3.1-pro-fast",
+        "moonshotai/Kimi-K3.1-Pro-fast"
+      ],
+      "scores": {},
+      "capability": {},
+      "provenance": {}
+    }
+  },
+  "date": "2026-11-22"
+}

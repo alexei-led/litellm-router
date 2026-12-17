@@ -1,0 +1,15 @@
+{
+  "id": "009-csv-column-sums",
+  "title": "Implement a CSV column-summing command",
+  "activity": "code",
+  "expectedTier": "medium",
+  "turns": 3,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "A small CLI with error codes and CSV quoting; weak models use `split(',')`, forget exit codes, or count skipped rows.",
+  "followups": [
+    "Change it so an empty cell is skipped instead of failing. Skipped cells do not count in `rows`. Treat a missing field in a short row as empty.",
+    "One more requirement: a file whose header contains the same name twice must exit with code 2."
+  ]
+}

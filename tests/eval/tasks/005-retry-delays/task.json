@@ -1,0 +1,11 @@
+{
+  "id": "005-retry-delays",
+  "title": "Compute exponential retry delays",
+  "activity": "code",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "Off-by-one and cap arithmetic; weak models use the wrong exponent or produce one delay too many."
+}

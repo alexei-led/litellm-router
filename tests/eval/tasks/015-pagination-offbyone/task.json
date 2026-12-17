@@ -1,0 +1,11 @@
+{
+  "id": "015-pagination-offbyone",
+  "title": "Fix an off-by-one in pagination",
+  "activity": "debug",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 5,
+  "checkKind": "tests",
+  "notes": "One-line slice arithmetic bug; the failing test names the symptom but not the cause."
+}

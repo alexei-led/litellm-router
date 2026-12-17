@@ -1,0 +1,14 @@
+{
+  "id": "006-deep-merge",
+  "title": "Deep-merge configuration dictionaries",
+  "activity": "code",
+  "expectedTier": "low",
+  "turns": 2,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "Nested merge and non-mutation; weak models mutate inputs or replace the whole nested dict.",
+  "followups": [
+    "Also implement `merge_all(configs)` in the same file. It takes a list of dicts and folds them left to right with `merge`, starting from an empty dict. Raise `TypeError` if an item is not a dict."
+  ]
+}

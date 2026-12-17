@@ -1,0 +1,222 @@
+{
+  "name": "hold-account-exhausted",
+  "description": "The model hold excludes the preferred route and an account hold removes the last eligible alternative.",
+  "refs": [
+    "§8",
+    "§9"
+  ],
+  "given": {
+    "catalog": {
+      "aliasDefaults": {
+        "router/auto": "route-small",
+        "router/pin-high": "route-big"
+      },
+      "candidateOrder": [
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "models": {
+        "route-small": {
+          "id": "route-small",
+          "gateway_model": "route-small",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "low": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "low"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-big": {
+          "id": "route-big",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "high": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "high"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000,
+          "account": "mock-account"
+        },
+        "route-other": {
+          "id": "route-other",
+          "gateway_model": "route-other",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "efforts": {
+            "medium": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "medium"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "low": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "medium": {
+          "model": "route-big",
+          "effort": "high"
+        },
+        "high": {
+          "model": "route-big",
+          "effort": "high"
+        }
+      },
+      "baselineTier": "micro",
+      "mode": "balanced",
+      "activityRouting": "off",
+      "routingEngine": "table",
+      "rollout": {
+        "state": "live",
+        "engine": "table"
+      },
+      "policy": {
+        "reviewEveryRequests": 4
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "holds": {
+        "rate_limit": "5m",
+        "overload": "5m",
+        "server": "2m",
+        "not_found": "60m"
+      },
+      "turn": {
+        "harnessPrefixes": [
+          "<system-reminder>",
+          "<command-name>",
+          "<local-command-stdout>",
+          "This session is being continued from a previous conversation"
+        ]
+      }
+    },
+    "state": null,
+    "classifier": {
+      "rating": {
+        "tier": "low",
+        "act": "docs",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        }
+      }
+    },
+    "holds": {
+      "model": [
+        "route-small"
+      ],
+      "account": [
+        "mock-account"
+      ]
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": null,
+      "patch": [],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "hold"
+    },
+    "applied": "unchanged",
+    "reject_check": null,
+    "state_after": null
+  }
+}

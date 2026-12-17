@@ -1,0 +1,11 @@
+{
+  "id": "027-archive-dispatch",
+  "title": "Trace the archive import",
+  "activity": "explore",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "answer-json",
+  "notes": "Dispatch via a registry plus an early branch; wrong reader is a plausible mistake."
+}

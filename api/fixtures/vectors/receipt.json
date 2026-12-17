@@ -1,0 +1,117 @@
+[
+  {
+    "name": "valid",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdMrxnmylJrq5RlkAjJsjbEw",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": {
+      "scope_hash": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000000",
+      "seq": "18364758544493064720",
+      "decision_id": "018bcfe5-6800-7000-8000-000000000003",
+      "tenant": "tenant-test"
+    }
+  },
+  {
+    "name": "bad-length",
+    "input": {
+      "receipt": "YWJj",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "bad-base64",
+    "input": {
+      "receipt": "!QABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdMrxnmylJrq5RlkAjJsjbEw",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "bad-mac",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdMrxnmylJrq5RlkAjJsjbE0",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "previous-key",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdGrNDfYp6BGyP2F0i6azZXg",
+      "current_key": "test-key-not-secret",
+      "previous_key": "test-previous-key-not-secret"
+    },
+    "expect": {
+      "scope_hash": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000000",
+      "seq": "18364758544493064720",
+      "decision_id": "018bcfe5-6800-7000-8000-000000000003",
+      "tenant": "tenant-test"
+    }
+  },
+  {
+    "name": "previous-key-not-configured",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdGrNDfYp6BGyP2F0i6azZXg",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "stateless",
+    "input": {
+      "receipt": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAMAAAAAAAAAAAt0ZW5hbnQtdGVzdP9-mKi5vZ9Z-WEThqFC80k",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": {
+      "scope_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000000",
+      "seq": "0",
+      "decision_id": "018bcfe5-6800-7000-8000-000000000003",
+      "tenant": "tenant-test"
+    }
+  },
+  {
+    "name": "bad-version",
+    "input": {
+      "receipt": "AgABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdDJhHjjGBR1uUeFTfO7t_nc",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "tenant-length-zero",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAB0ZW5hbnQtdGVzdMK_t7vDnwumvkwXTvhS0tk",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "tenant-length-over-max",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEIF4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHhMxk4RdLpk0xcX0G31AS9c",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "length-mismatch",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAF0ZW5hbnQtdGVzdO7bUeX4yU4J2vi7EhO3fIo",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  },
+  {
+    "name": "non-ascii-tenant",
+    "input": {
+      "receipt": "AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAv_ZW5hbnQtdGVzdJ9ngBvL9dnmsrwGkL_7Acw",
+      "current_key": "test-key-not-secret"
+    },
+    "expect": null
+  }
+]

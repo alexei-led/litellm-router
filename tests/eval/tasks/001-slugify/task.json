@@ -1,0 +1,11 @@
+{
+  "id": "001-slugify",
+  "title": "Implement slugify",
+  "activity": "code",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 5,
+  "checkKind": "tests",
+  "notes": "Small pure function with boundary rules; weak models often forget collapsing runs and stripping the boundary hyphen."
+}

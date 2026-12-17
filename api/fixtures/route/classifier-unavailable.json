@@ -1,0 +1,94 @@
+{
+  "name": "classifier-unavailable",
+  "description": "Classifier fails before producing a rating.",
+  "refs": [
+    "\u00a74",
+    "\u00a79"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": null,
+    "classifier": "error"
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": null,
+      "patch": [],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "classifier_unavailable"
+    },
+    "applied": "unchanged",
+    "reject_check": null,
+    "state_after": null
+  }
+}

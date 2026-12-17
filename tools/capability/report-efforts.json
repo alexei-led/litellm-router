@@ -1,0 +1,23 @@
+{
+  "MiniMax-M4": "max",
+  "claude-fable-5-2": "high",
+  "claude-haiku-5-5": "high",
+  "claude-opus-5-5": "medium",
+  "claude-sonnet-5-5": "high",
+  "deepseek-flash": "high",
+  "deepseek-v4-pro": null,
+  "gemini-4-carbon": null,
+  "gemini-4-hydrogen": null,
+  "gemini-4-neon": null,
+  "glm-5.3": "max",
+  "glm-5.3-flash": "max",
+  "glm-5.4": "max",
+  "gpt-6-luna": "medium",
+  "gpt-6.1-terra": "medium",
+  "gpt-6.2-sol": null,
+  "gpt-6.3-astra": null,
+  "grok-4.7": "high",
+  "kimi-k3": null,
+  "kimi-k3.1-pro": "max",
+  "kimi-k3.1-pro-fast": null
+}

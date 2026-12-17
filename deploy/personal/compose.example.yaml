@@ -1,0 +1,91 @@
+# Use only the services named in the runbook. Do not start fixture ingress.
+services:
+  litellm-1:
+    depends_on: !override
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      # Docker can forward the host port to any of the container interfaces.
+      PROXY_HOST: 0.0.0.0
+      CONFIG_FILE_PATH: /live/litellm.personal.yaml
+    secrets:
+      - personal-relay-key
+      - codex-personal-relay-key
+      - zai-api-key
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        PERSONAL_RELAY_KEY=$$(tr -d '\r\n' </run/secrets/personal-relay-key)
+        CODEX_PERSONAL_RELAY_KEY=$$(tr -d '\r\n' </run/secrets/codex-personal-relay-key)
+        ZAI_API_KEY=$$(tr -d '\r\n' </run/secrets/zai-api-key)
+        test -n "$$PERSONAL_RELAY_KEY" && test -n "$$CODEX_PERSONAL_RELAY_KEY" && test -n "$$ZAI_API_KEY" || exit 1
+        export PERSONAL_RELAY_KEY CODEX_PERSONAL_RELAY_KEY ZAI_API_KEY
+        exec python /fixture/work_start.py personal
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import socket; socket.create_connection(('127.0.0.1', 4000), 2).close()
+    volumes:
+      - ${HOME}/.config/litellm-model-router/litellm.personal.yaml:/live/litellm.personal.yaml:ro
+    networks:
+      egress: {}
+    ports:
+      - 127.0.0.1:4000:4000
+  router-1:
+    image: router-live-personal-sidecar
+    volumes:
+      - ${HOME}/.config/litellm-model-router/catalogs:/catalogs:ro
+    env_file:
+      - ${CLAUDE_MODEL_ROUTER_ENV:?pass the personal classifier env file path}
+  ollama-forwarder:
+    image: python:3.15.3-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+    network_mode: service:router-1
+    depends_on:
+      router-1:
+        condition: service_healthy
+    command:
+      - python
+      - -c
+      - |
+        import asyncio
+
+        async def pipe(source, target):
+            while data := await source.read(65536):
+                target.write(data)
+                await target.drain()
+            target.write_eof()
+
+        async def forward(reader, writer):
+            remote_writer = None
+            try:
+                remote_reader, remote_writer = await asyncio.wait_for(
+                    asyncio.open_connection('host.docker.internal', 11434), 2)
+                async with asyncio.TaskGroup() as tasks:
+                    tasks.create_task(pipe(reader, remote_writer))
+                    tasks.create_task(pipe(remote_reader, writer))
+            except (OSError, ExceptionGroup):
+                pass  # Do not log forwarded data.
+            finally:
+                writer.close()
+                if remote_writer is not None:
+                    remote_writer.close()
+
+        async def main():
+            async with await asyncio.start_server(forward, '127.0.0.1', 11434) as server:
+                await server.serve_forever()
+
+        asyncio.run(main())
+networks:
+  egress: {}
+secrets:
+  personal-relay-key:
+    file: ${PERSONAL_RELAY_KEY_FILE:?set the personal.json relay access key file}
+  codex-personal-relay-key:
+    file: ${CODEX_PERSONAL_RELAY_KEY_FILE:?set the codex-personal.json relay access key file}
+  zai-api-key:
+    file: ${ZAI_API_KEY_FILE:?set the personal z.ai API key file}
+  router-hmac:
+    file: ${HOME}/.config/litellm-model-router/router-hmac

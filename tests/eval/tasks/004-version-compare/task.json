@@ -1,0 +1,11 @@
+{
+  "id": "004-version-compare",
+  "title": "Compare dotted versions with an optional tag",
+  "activity": "code",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "A small parser with precedence rules; weak models mishandle the tagged-versus-untagged case and malformed input."
+}

@@ -1,0 +1,109 @@
+model_list:
+  - model_name: router/auto
+    litellm_params:
+      model: anthropic/synthetic-adaptive
+      api_base: http://fake-provider:8000/A
+      api_key: fake-provider-placeholder
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000002
+    # Compaction recovery requires thinking to stay off when omitted.
+    model_info: &synthetic-info
+      id: alias-a
+      thinking_always_on: false
+      thinking_on_by_default: false
+      supports_adaptive_thinking: true
+      supports_output_config: true
+  - model_name: router/pin-high
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_base: http://fake-provider:8000/B
+      api_key: fake-provider-placeholder
+      input_cost_per_token: 0.000003
+      output_cost_per_token: 0.000006
+    model_info:
+      id: alias-b
+  - model_name: route-small
+    litellm_params:
+      model: anthropic/synthetic-adaptive
+      api_base: http://fake-provider:8000/A
+      api_key: fake-provider-placeholder
+      input_cost_per_token: 0.000001
+      output_cost_per_token: 0.000002
+    model_info:
+      <<: *synthetic-info
+      id: route-small
+      router_target: true
+      provider: mock-a
+      domain: mock-a
+  - model_name: route-big
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_base: http://fake-provider:8000/B
+      api_key: fake-provider-placeholder
+      input_cost_per_token: 0.000003
+      output_cost_per_token: 0.000006
+    model_info:
+      id: route-big
+      router_target: true
+      provider: mock-a
+      domain: mock-a
+  - model_name: route-other
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_base: http://fake-provider:8000/C
+      api_key: fake-provider-placeholder
+      input_cost_per_token: 0.000004
+      output_cost_per_token: 0.000008
+    model_info:
+      id: route-other
+      router_target: true
+      provider: mock-b
+      domain: mock-b
+router_settings:
+  num_retries: 0
+  disable_cooldowns: true
+  max_fallbacks: 1
+litellm_settings:
+  telemetry: false
+  disable_hf_tokenizer_download: true
+  callbacks:
+    - router_adapter.proxy_handler_instance
+    - harness.gateway_hook_stub
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  custom_auth: harness.fixture_auth
+  custom_auth_run_common_checks: true
+  store_model_in_db: false
+guardrails:
+  - guardrail_name: fixture-sequential
+    litellm_params:
+      guardrail: harness.TraceGuardrail
+      default_on: true
+      mode: pre_call
+  - guardrail_name: fixture-parallel
+    litellm_params:
+      guardrail: harness.TraceGuardrail
+      default_on: true
+      mode: pre_call
+      run_in_parallel: true
+# Negative G0.6 fixtures: ordinary requests do not match either attachment.
+policies:
+  fixture-target-pipeline:
+    guardrails:
+      add:
+        - fixture-sequential
+    pipeline:
+      steps:
+        - guardrail: fixture-sequential
+policy_attachments:
+  - policy: fixture-target-pipeline
+    models:
+      - route-small
+    tags:
+      - g0-primary-pipeline
+  - policy: fixture-target-pipeline
+    models:
+      - route-big
+    tags:
+      - g0-fallback-pipeline

@@ -1,0 +1,12 @@
+# Used only for the matched 2-worker adapter attribution arm.
+services:
+  router-1:
+    environment:
+      R1_TAIL_LOG: /r1-timing/tail.tsv
+    volumes:
+      - ${R1_PROFILE_BINARY:?build the attribution sidecar}:/router:ro
+  router-2:
+    environment:
+      R1_TAIL_LOG: /r1-timing/tail.tsv
+    volumes:
+      - ${R1_PROFILE_BINARY:?build the attribution sidecar}:/router:ro

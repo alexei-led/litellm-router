@@ -1,0 +1,230 @@
+{
+  "name": "auto-plan-preference",
+  "description": "A qualified subscription route wins over credits with no marginal USD, even with no catalog API prices.",
+  "refs": [
+    "\u00a78",
+    "\u00a710",
+    "\u00a711"
+  ],
+  "given": {
+    "catalog": {
+      "models": {
+        "claude-sonnet-5-5": {
+          "id": "claude-sonnet-5-5",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "billing": "plan",
+          "contextWindow": 100000,
+          "efforts": {
+            "medium": {
+              "/output_config/effort": "medium"
+            },
+            "high": {
+              "/output_config/effort": "high"
+            }
+          },
+          "cache": {
+            "mode": "disabled",
+            "effortScope": "separate"
+          },
+          "account": "mock-subscription",
+          "capability": {
+            "medium": 2,
+            "high": 2
+          }
+        },
+        "deepseek-flash": {
+          "id": "deepseek-flash",
+          "gateway_model": "route-small",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "billing": "credits",
+          "contextWindow": 100000,
+          "efforts": {
+            "medium": {
+              "/output_config/effort": "medium"
+            },
+            "high": {
+              "/output_config/effort": "high"
+            },
+            "xhigh": {
+              "/output_config/effort": "xhigh"
+            },
+            "max": {
+              "/output_config/effort": "max"
+            }
+          },
+          "input": 1000,
+          "output": 1000000,
+          "cache": {
+            "mode": "explicit",
+            "effortScope": "separate"
+          },
+          "capability": {
+            "medium": 2
+          }
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "deepseek-flash",
+          "effort": "medium"
+        },
+        "low": {
+          "model": "deepseek-flash",
+          "effort": "medium"
+        },
+        "medium": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "high": {
+          "model": "claude-sonnet-5-5",
+          "effort": "high"
+        }
+      },
+      "aliasDefaults": {
+        "router/auto": "route-big"
+      },
+      "candidateOrder": [
+        "claude-sonnet-5-5",
+        "deepseek-flash"
+      ],
+      "rollout": {
+        "state": "live",
+        "engine": "auto"
+      },
+      "mode": "cost",
+      "baselineTier": "medium",
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "turn": {
+        "harnessPrefixes": []
+      },
+      "policy": {
+        "reviewEveryRequests": 4
+      }
+    },
+    "state": null,
+    "classifier": {
+      "rating": {
+        "tier": "medium",
+        "act": "code",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 0,
+          "medium": 1,
+          "high": 0,
+          "uncertain": 0
+        }
+      }
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-big",
+      "route-small"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-big",
+        "route-small"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-big",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "medium"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "route-big",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ],
+      "output_config": {
+        "effort": "medium"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "024-go-context-cancel",
+  "title": "Make a wait helper honour cancellation",
+  "activity": "debug",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "go",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "Checking context only before or after sleep looks right but misses cancellation while waiting, or returns only after the full delay."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "031-rename-export-flag",
+  "title": "Plan an export flag rename",
+  "activity": "plan",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "mixed",
+  "timeLimitMinutes": 20,
+  "checkKind": "structure",
+  "notes": "A direct rename breaks a scheduled caller; compatibility and removal are independently ordered."
+}

@@ -1,0 +1,97 @@
+# Overlay on deploy/compose/compose.yaml; paths below are relative to that file.
+x-router-r1: &router-r1
+  image: router-r1-sidecar
+  command:
+    - --key-file
+    - /run/secrets/router-hmac
+    - --catalog-dir
+    - /r1-catalog
+    - --redis-addr
+    - redis:6379
+    - --redis-tls-ca
+    - /etc/redis/ca.pem
+    - --timing-log=${R1_TIMING_LOG:-}
+x-proxy-r1: &proxy-r1
+  entrypoint:
+    - python
+    - -B
+    - /r1/proxy.py
+  volumes:
+    - ../../experiments/perf/r1:/r1:ro
+    - ${R1_CONFIG_DIR:?prepare R1 config}/${R1_ARM:?set R1_ARM}.yaml:/r1-config.yaml:ro
+x-fixture-diagnose: &fixture-diagnose
+  R1_DIAGNOSE: ${R1_DIAGNOSE:-0}
+  R1_FIXTURE_BACKLOG: ${R1_FIXTURE_BACKLOG:-}
+  R1_TAIL: ${R1_TAIL:-0}
+  R1_PROVIDER: ${R1_PROVIDER:-0}
+services:
+  ingress:
+    environment:
+      <<: *fixture-diagnose
+      R1_REUSE_UPSTREAM: ${R1_REUSE_UPSTREAM:-0}
+  litellm-1:
+    <<: *proxy-r1
+    environment:
+      CONFIG_FILE_PATH: /r1-config.yaml
+      R1_ARM: ${R1_ARM:?set R1_ARM}
+      R1_OBSERVE: ${R1_OBSERVE:-0}
+      R1_PREFLOW: ${R1_PREFLOW:-0}
+      R1_WORKERS: ${R1_WORKERS:-0}
+      R1_TAIL: ${R1_TAIL:-0}
+      R1_PROVIDER: ${R1_PROVIDER:-0}
+      R1_PROVIDER_SHAPE_BASELINE: ${R1_PROVIDER_SHAPE_BASELINE:-0}
+  litellm-2:
+    <<: *proxy-r1
+    environment:
+      CONFIG_FILE_PATH: /r1-config.yaml
+      R1_ARM: ${R1_ARM:?set R1_ARM}
+      R1_OBSERVE: ${R1_OBSERVE:-0}
+      R1_WORKERS: ${R1_WORKERS:-0}
+      R1_TAIL: ${R1_TAIL:-0}
+      R1_PROVIDER: ${R1_PROVIDER:-0}
+      R1_PROVIDER_SHAPE_BASELINE: ${R1_PROVIDER_SHAPE_BASELINE:-0}
+  router-1:
+    <<: *router-r1
+    volumes:
+      - ${R1_CONFIG_DIR:?prepare R1 config}/catalog:/r1-catalog:ro
+      - ./secrets/redis-tls/ca.pem:/etc/redis/ca.pem:ro
+      - ${R1_CONFIG_DIR:?prepare R1 config}/timing-1:/r1-timing
+  router-2:
+    <<: *router-r1
+    volumes:
+      - ${R1_CONFIG_DIR:?prepare R1 config}/catalog:/r1-catalog:ro
+      - ./secrets/redis-tls/ca.pem:/etc/redis/ca.pem:ro
+      - ${R1_CONFIG_DIR:?prepare R1 config}/timing-2:/r1-timing
+  redis:
+    command:
+      - redis-server
+      - --port
+      - "0"
+      - --tls-port
+      - "6379"
+      - --tls-cert-file
+      - /cert.pem
+      - --tls-key-file
+      - /key.pem
+      - --tls-ca-cert-file
+      - /cert.pem
+      - --tls-auth-clients
+      - 'no'
+    volumes:
+      - ./secrets/redis-tls/ca.pem:/cert.pem:ro
+      - ./secrets/redis-tls/server.key:/key.pem:ro
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - --tls
+        - --cacert
+        - /cert.pem
+        - ping
+  fake-provider:
+    environment:
+      <<: *fixture-diagnose
+      FIXTURE_LOG_BODY: "0"
+volumes:
+  postgres-19:
+    name: ${R1_POSTGRES_VOLUME:-${COMPOSE_PROJECT_NAME}_postgres-19}

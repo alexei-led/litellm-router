@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 200" role="img" aria-labelledby="receipt-title receipt-desc">
+  <title id="receipt-title">Receipt binary layout</title>
+  <desc id="receipt-desc">Before unpadded base64url encoding, concatenate: version 0x01, 32 raw scope-hash bytes, 16 attempt UUID bytes in RFC 9562 order, 16 decision UUID bytes in RFC 9562 order, unsigned 64-bit big-endian sequence, one byte tenant length, 1 to 128 ASCII tenant bytes, and the first 16 bytes of HMAC-SHA256 over all preceding bytes. Sign with the current key; verify with the current or previous key. A no_scope receipt uses a zero scope hash and sequence zero. The full validation and stateless rules are in contract section 7.5.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="1038" height="198" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <rect class="router" x="10" y="28" width="100" height="70" rx="8"/>
+  <text class="tb" x="60.0" y="58.5" text-anchor="middle">version</text>
+  <text class="n" x="60.0" y="77.5" text-anchor="middle">1 byte</text>
+  <rect class="router" x="115" y="28" width="110" height="70" rx="8"/>
+  <text class="tb" x="170.0" y="58.5" text-anchor="middle">scope hash</text>
+  <text class="n" x="170.0" y="77.5" text-anchor="middle">32 bytes</text>
+  <rect class="router" x="230" y="28" width="125" height="70" rx="8"/>
+  <text class="tb" x="292.5" y="58.5" text-anchor="middle">attempt_id</text>
+  <text class="n" x="292.5" y="77.5" text-anchor="middle">16 bytes</text>
+  <rect class="router" x="360" y="28" width="130" height="70" rx="8"/>
+  <text class="tb" x="425.0" y="58.5" text-anchor="middle">decision_id</text>
+  <text class="n" x="425.0" y="77.5" text-anchor="middle">16 bytes</text>
+  <rect class="router" x="495" y="28" width="105" height="70" rx="8"/>
+  <text class="tb" x="547.5" y="58.5" text-anchor="middle">sequence</text>
+  <text class="n" x="547.5" y="77.5" text-anchor="middle">8 bytes</text>
+  <rect class="router" x="605" y="28" width="85" height="70" rx="8"/>
+  <text class="tb" x="647.5" y="58.5" text-anchor="middle">length</text>
+  <text class="n" x="647.5" y="77.5" text-anchor="middle">1 byte</text>
+  <rect class="router" x="695" y="28" width="155" height="70" rx="8"/>
+  <text class="tb" x="772.5" y="58.5" text-anchor="middle">tenant</text>
+  <text class="n" x="772.5" y="77.5" text-anchor="middle">1–128 bytes</text>
+  <rect class="fault" x="855" y="28" width="175" height="70" rx="8"/>
+  <text class="tb" x="942.5" y="58.5" text-anchor="middle">HMAC-SHA256</text>
+  <text class="n" x="942.5" y="77.5" text-anchor="middle">first 16 bytes</text>
+  <text class="n" x="520" y="136" text-anchor="middle">MAC covers all preceding bytes. Encode the entire result as unpadded base64url.</text>
+  <text class="n" x="520" y="163" text-anchor="middle">Malformed or invalid receipt → 401 bad_signature, no state write.</text>
+</svg>

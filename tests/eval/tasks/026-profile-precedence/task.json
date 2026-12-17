@@ -1,0 +1,11 @@
+{
+  "id": "026-profile-precedence",
+  "title": "Trace profile selection precedence",
+  "activity": "explore",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "answer-json",
+  "notes": "Trace control flow across two modules instead of relying on assignment order."
+}

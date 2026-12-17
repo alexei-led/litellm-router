@@ -1,0 +1,57 @@
+{
+  "name": "invalid-team-no-fallback",
+  "description": "A present team ID with the scope separator is invalid: the adapter does not route and does not use the default group.",
+  "refs": [
+    "§3",
+    "§4"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": null,
+    "classifier": null,
+    "adapter": {
+      "default_group": "group-default"
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "bad\u001fteam",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": null,
+    "reply": null,
+    "applied": "unchanged",
+    "reject_check": null,
+    "state_after": null
+  }
+}

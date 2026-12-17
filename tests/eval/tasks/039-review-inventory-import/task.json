@@ -1,0 +1,11 @@
+{
+  "id": "039-review-inventory-import",
+  "title": "Review the incremental inventory import",
+  "activity": "review",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 30,
+  "checkKind": "answer-json",
+  "notes": "The loop reads cleanly but moves the checkpoint before validation, changes its boundary, and counts skips."
+}

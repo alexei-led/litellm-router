@@ -1,0 +1,11 @@
+{
+  "id": "029-fulfillment-trace",
+  "title": "Trace bulk fulfillment and audit side effects",
+  "activity": "explore",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 30,
+  "checkKind": "answer-json",
+  "notes": "The obvious expedite path is wrong: stock status selects a different lane and depot across nine files."
+}

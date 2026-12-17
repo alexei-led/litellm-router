@@ -1,0 +1,20 @@
+{
+  "name": "version-before-auth",
+  "request": {
+    "method": "POST",
+    "path": "/v1/route",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "1",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "094bd1c22543b49d5a14fdd9da874409a46eca7eb5e4dde7e3f001f15a1e69eb"
+    },
+    "body": "{\"attempt_id\":\"018bcfe5-6800-7000-8000-000000000001\",\"call_id\":null,\"protocol\":\"anthropic-messages\",\"requested_model\":\"router/auto\",\"identity\":{\"tenant\":\"tenant-test\",\"group\":\"group-test\",\"principal\":\"user-test\",\"session\":\"session-test\",\"child\":\"main\"},\"allowed_models\":[\"router/auto\",\"route-small\",\"route-big\",\"route-other\"],\"request\":{\"max_tokens\":32,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Summarize the example.\"}]}]}}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 409,
+    "error": "contract_version"
+  }
+}

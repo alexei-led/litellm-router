@@ -1,0 +1,17 @@
+{
+  "excluded_by": "keep.exception_candidates",
+  "calls": [
+    "ingest.parse",
+    "reconcile.exceptions",
+    "keep.exception_candidates",
+    "labels.report_label",
+    "labels.report_label",
+    "labels.report_label",
+    "output.sorted_report"
+  ],
+  "report": [
+    "N:late:parcel-3",
+    "N:lost:parcel-2",
+    "W:late:parcel-1"
+  ]
+}

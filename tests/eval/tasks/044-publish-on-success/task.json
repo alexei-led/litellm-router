@@ -1,0 +1,11 @@
+{
+  "id": "044-publish-on-success",
+  "title": "Publish a report only after a successful build",
+  "activity": "ops",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "shell",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "Redirecting to DEST and restoring only on renderer failure looks fine but publishes validation failures. Atomicity itself is not timed by the check."
+}

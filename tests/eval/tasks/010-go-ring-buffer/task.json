@@ -1,0 +1,11 @@
+{
+  "id": "010-go-ring-buffer",
+  "title": "Implement a fixed-size ring buffer",
+  "activity": "code",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "go",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "Index arithmetic and copy semantics; weak models return the backing slice (aliasing) or report eviction when the buffer was not full."
+}

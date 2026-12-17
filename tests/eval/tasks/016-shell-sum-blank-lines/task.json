@@ -1,0 +1,11 @@
+{
+  "id": "016-shell-sum-blank-lines",
+  "title": "Fix a shell script that mishandles blank lines",
+  "activity": "debug",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "shell",
+  "timeLimitMinutes": 5,
+  "checkKind": "tests",
+  "notes": "A final unterminated line must still be counted, as well as lines surrounding blanks."
+}

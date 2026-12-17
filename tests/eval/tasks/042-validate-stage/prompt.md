@@ -1,0 +1,1 @@
+Fix `sh stage.sh`. With no args, print `dev`; accept `dev` and `preview` as the only explicit stage names and print the selected one. An empty, unknown or extra argument is an error (exit 2, stderr message, no stdout). Keep it POSIX sh.

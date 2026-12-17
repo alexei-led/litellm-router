@@ -1,0 +1,11 @@
+{
+  "id": "032-migrate-stock-records",
+  "title": "Plan the stock record migration",
+  "activity": "plan",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "mixed",
+  "timeLimitMinutes": 30,
+  "checkKind": "structure",
+  "notes": "Renaming qty in place or equating it to on_hand appears reasonable until reservations or old readers are active."
+}

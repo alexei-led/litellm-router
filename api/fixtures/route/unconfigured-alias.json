@@ -1,0 +1,60 @@
+{
+  "name": "unconfigured-alias",
+  "description": "A model outside the configured alias list is not routed, even under the router/ prefix.",
+  "refs": [
+    "§4",
+    "§5.1",
+    "§8"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": null,
+    "classifier": null,
+    "adapter": {
+      "routed_aliases": [
+        "gateway/auto"
+      ]
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/other",
+    "allowed_models": [
+      "gateway/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/other",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": null,
+    "reply": null,
+    "applied": "unchanged",
+    "reject_check": null,
+    "state_after": null
+  }
+}

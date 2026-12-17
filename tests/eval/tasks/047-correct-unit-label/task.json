@@ -1,0 +1,11 @@
+{
+  "id": "047-correct-unit-label",
+  "title": "Correct the timeout unit in the README",
+  "activity": "docs",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "markdown",
+  "timeLimitMinutes": 5,
+  "checkKind": "output-file",
+  "notes": "One old default and unit must both change."
+}

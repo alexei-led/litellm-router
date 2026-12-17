@@ -1,0 +1,11 @@
+{
+  "id": "017-timezone-bucket",
+  "title": "Fix time-bucket conversion",
+  "activity": "debug",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "Timezone-aware datetime handling; `replace(tzinfo=None)` looks like a normalisation and silently shifts the hour."
+}

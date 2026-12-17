@@ -1,0 +1,20 @@
+{
+  "name": "route-invalid-alias-name",
+  "request": {
+    "method": "POST",
+    "path": "/v1/route",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "ac10af65bbd934684f9d498388ff73ec2990ffc19b06101f6f24f3fea172dace"
+    },
+    "body": "{\"attempt_id\":\"018bcfe5-6800-7000-8000-000000000001\",\"call_id\":null,\"protocol\":\"anthropic-messages\",\"requested_model\":\"not an alias\",\"identity\":{\"tenant\":\"tenant-test\",\"group\":\"group-test\",\"principal\":\"user-test\",\"session\":\"session-test\",\"child\":\"main\"},\"allowed_models\":[\"router/auto\",\"route-small\",\"route-big\",\"route-other\"],\"request\":{\"max_tokens\":32,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Summarize the example.\"}]}]}}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 400,
+    "error": "invalid_request"
+  }
+}

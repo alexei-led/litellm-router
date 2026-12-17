@@ -1,0 +1,11 @@
+{
+  "id": "046-fix-status-command",
+  "title": "Correct the status command example",
+  "activity": "docs",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "markdown",
+  "timeLimitMinutes": 5,
+  "checkKind": "output-file",
+  "notes": "A one-line command correction backed by the real CLI argument."
+}

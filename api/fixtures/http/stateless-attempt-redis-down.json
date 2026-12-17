@@ -1,0 +1,21 @@
+{
+  "name": "stateless-attempt-redis-down",
+  "request": {
+    "method": "POST",
+    "path": "/v1/attempt",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "ece4de6d02f173066c360bf2a8951387e5a1432d9c2bc287cef42bdf53fd6dc1"
+    },
+    "body": "{\"receipt\":\"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAMAAAAAAAAAAAt0ZW5hbnQtdGVzdP9-mKi5vZ9Z-WEThqFC80k\",\"model_group\":\"route-small\",\"model_id\":\"deployment-test\",\"fallback_depth\":null,\"status\":500,\"error_class\":\"server\"}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 204,
+    "error": null
+  },
+  "redis": "down"
+}

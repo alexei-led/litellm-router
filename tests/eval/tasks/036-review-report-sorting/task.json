@@ -1,0 +1,11 @@
+{
+  "id": "036-review-report-sorting",
+  "title": "Review sorted report changes",
+  "activity": "review",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "answer-json",
+  "notes": "Score order still works after reverse=True; only a tie exposes the reversal."
+}

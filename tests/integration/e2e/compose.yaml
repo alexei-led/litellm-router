@@ -1,0 +1,14 @@
+x-observed: &observed
+  environment:
+    E2E_FAKE_PROVIDER: "1"
+    # The CLI probe is a default-off control, including on the second replica.
+    ROUTER_ADAPTER_CONFIG: /etc/router/adapter.json
+  entrypoint:
+    - python
+    - /e2e/observe.py
+    - /fixture/start.py
+  volumes:
+    - ../../tests/integration/e2e:/e2e:ro
+services:
+  litellm-1: *observed
+  litellm-2: *observed

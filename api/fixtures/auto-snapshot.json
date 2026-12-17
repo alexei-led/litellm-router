@@ -1,0 +1,89 @@
+{
+  "output": {
+    "[\"mock-a\",\"route-small\",\"low\"]": {
+      "at": 1700000000000,
+      "out": 200
+    }
+  },
+  "auto": {
+    "demand": 1,
+    "headroom": false,
+    "demandCause": "classifier",
+    "routedDemand": 1.5,
+    "seq": 7,
+    "mode": "balanced",
+    "cat": "1111111111111111111111111111111111111111111111111111111111111111",
+    "cc": null,
+    "ce": {
+      "n": 8,
+      "mode": "balanced",
+      "cat": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "act": "code",
+    "be": false,
+    "fb": null,
+    "ep": null,
+    "obs": 7,
+    "horizon": {"active": "execute", "count": 2, "samples": {"produce": [4, 1, 5]}},
+    "tmp": null
+  },
+  "pin": {
+    "m": "route-small", "e": "low", "d": "mock-a", "tier": null, "seq": 8,
+    "proposal": {"n": 8, "ce": 8}
+  },
+  "pend": {
+    "018bcfe5-6800-7000-8000-000000000006": {
+      "m": "route-small", "e": null, "d": "mock-a", "tier": null,
+      "seq": 6, "exp": 1700000600000, "c": 4, "auto_recovery": true
+    },
+    "018bcfe5-6800-7000-8000-000000000007": {
+      "m": "route-small", "e": "low", "d": "mock-a", "tier": null,
+      "seq": 7, "exp": 1700000600000, "c": 5, "pt": true, "auto_shadow": true
+    },
+    "018bcfe5-6800-7000-8000-000000000001": {
+      "m": "route-small",
+      "e": "low",
+      "d": "mock-a",
+      "seq": 8,
+      "exp": 1700000600000,
+      "c": 6,
+      "a": {
+        "n": 8,
+        "demand": 2,
+        "headroom": false,
+        "demandCause": "classifier",
+        "accept": 1.5,
+        "change": {
+          "ce": 8,
+          "mode": "balanced",
+          "cat": "1111111111111111111111111111111111111111111111111111111111111111",
+          "cc": null
+        }
+      },
+      "tier": null
+    }
+  },
+  "rate": {
+    "n": 7,
+    "tier": "low",
+    "act": "code",
+    "conf": 1,
+    "p": {
+      "micro": 0,
+      "low": 1,
+      "medium": 0,
+      "high": 0,
+      "uncertain": 0
+    },
+    "cont": 1,
+    "phase": {
+      "choice": "execute",
+      "p": 0.9
+    },
+    "obs": 5,
+    "at": 1700000000000,
+    "due": true,
+    "t": null,
+    "k": 2
+  }
+}

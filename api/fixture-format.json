@@ -1,0 +1,1902 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "late-ask-conflict": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "point": {
+            "enum": [
+              "new_ask",
+              "lineage_reset",
+              "review"
+            ]
+          },
+          "keep_lease": {
+            "type": "boolean"
+          },
+          "interleave": {
+            "enum": [
+              "busy",
+              "reset",
+              "takeover",
+              "explicit"
+            ]
+          },
+          "retain": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "point",
+          "keep_lease",
+          "interleave",
+          "retain"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "route-reply": {
+      "type": "object",
+      "properties": {
+        "base": {"type": "object"},
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "changes": {"type": "object", "minProperties": 1, "maxProperties": 1},
+              "reject_check": {"enum": [null, 5, 6, 7]}
+            },
+            "required": ["name", "changes", "reject_check"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["base", "cases"],
+      "additionalProperties": false
+    },
+    "route": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "given": {
+          "type": "object",
+          "properties": {
+            "catalog": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/scopeSnapshot"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "classifier": {
+              "anyOf": [
+                {
+                  "const": "timeout"
+                },
+                {
+                  "const": "error"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rating": {
+                      "$ref": "#/$defs/rating"
+                    }
+                  },
+                  "required": [
+                    "rating"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "adapter": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "default_group": {
+                  "type": "string"
+                },
+                "routed_aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              }
+            },
+            "move_cost": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stay",
+                "move",
+                "denied_pair",
+                "input_tokens",
+                "first_stay",
+                "first_move"
+              ],
+              "properties": {
+                "stay": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "move": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "margin": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "denied_pair": {
+                  "type": "boolean"
+                },
+                "input_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "first_stay": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "first_move": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "holds": {
+              "type": "object"
+            },
+            "guard": {
+              "type": "object"
+            },
+            "reply_stub": {
+              "type": "boolean"
+            },
+            "commit_conflict": {
+              "$ref": "#/$defs/scopeSnapshot"
+            },
+            "now_ms": {
+              "type": "integer"
+            },
+            "apply_fault": {
+              "const": "after_patch"
+            }
+          },
+          "required": [
+            "catalog",
+            "state",
+            "classifier"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "identity": {
+              "type": "object",
+              "properties": {"group": {"type": ["string", "null"]}},
+              "required": ["group"]
+            },
+            "requested_model": {
+              "type": "string"
+            },
+            "allowed_models": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "body": {
+              "type": "object"
+            },
+            "headers": {
+              "type": "object",
+              "properties": {
+                "X-Claude-Code-Session-Id": {
+                  "type": "string"
+                },
+                "X-Claude-Code-Agent-Id": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "call_type": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "identity",
+            "requested_model",
+            "allowed_models",
+            "body",
+            "headers"
+          ],
+          "additionalProperties": false
+        },
+        "expect": {
+          "type": "object",
+          "properties": {
+            "classifier_prompt": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "projection": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reply": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "applied": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "const": "unchanged"
+                }
+              ]
+            },
+            "reject_check": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 7
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state_after": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/scopeSnapshot"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "outcome": {
+              "type": "object"
+            },
+            "outcome_count": {
+              "const": 1
+            }
+          },
+          "required": [
+            "projection",
+            "reply",
+            "applied",
+            "reject_check",
+            "state_after"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "const": "draft"
+        },
+        "blocked_by": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "refs",
+        "given",
+        "input",
+        "expect"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "status": [
+          "blocked_by"
+        ],
+        "blocked_by": [
+          "status"
+        ]
+      }
+    },
+    "http": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "request": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "POST"
+            },
+            "path": {
+              "enum": [
+                "/v1/route",
+                "/v1/outcome",
+                "/v1/attempt"
+              ]
+            },
+            "headers": {
+              "type": "object",
+              "properties": {
+                "content-type": {
+                  "const": "application/json"
+                },
+                "x-router-contract": {
+                  "type": "string"
+                },
+                "x-router-ts": {
+                  "type": "string",
+                  "pattern": "^[0-9]+$"
+                },
+                "x-router-sig": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "content-type",
+                "x-router-ts",
+                "x-router-sig"
+              ],
+              "additionalProperties": false
+            },
+            "body": {
+              "type": "string"
+            },
+            "body_size": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "headers"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "body"
+              ]
+            },
+            {
+              "required": [
+                "body_size"
+              ]
+            }
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "now_ms": {
+          "type": "integer"
+        },
+        "expect": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "integer"
+            },
+            "error": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        "previous_key": {
+          "type": "string"
+        },
+        "replay": {
+          "type": "boolean"
+        },
+        "redis": {
+          "const": "down"
+        },
+        "status": {
+          "const": "draft"
+        },
+        "blocked_by": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "request",
+        "key",
+        "now_ms",
+        "expect"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "status": [
+          "blocked_by"
+        ],
+        "blocked_by": [
+          "status"
+        ]
+      }
+    },
+    "catalog": {
+      "$ref": "https://fixtures.invalid/openapi.json#/components/schemas/Catalog"
+    },
+    "fingerprint": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "expect": {}
+        },
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object"
+          },
+          "expect": {}
+        },
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "projection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object"
+          },
+          "expect": {}
+        },
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "receipt": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "properties": {
+              "receipt": {
+                "type": "string"
+              },
+              "current_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "previous_key": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "receipt",
+              "current_key"
+            ],
+            "additionalProperties": false
+          },
+          "expect": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "scope_hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "attempt_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "seq": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)$"
+              },
+              "decision_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "tenant": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              }
+            },
+            "required": [
+              "scope_hash",
+              "attempt_id",
+              "seq",
+              "decision_id",
+              "tenant"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "patch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object"
+          },
+          "expect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "probabilities": {
+      "$ref": "https://fixtures.invalid/openapi.json#/components/schemas/TierProbabilities"
+    },
+    "rating": {
+      "$ref": "https://fixtures.invalid/openapi.json#/components/schemas/ClassifierRating"
+    },
+    "rate": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tier": {
+          "enum": [
+            "micro",
+            "low",
+            "medium",
+            "high",
+            "uncertain"
+          ]
+        },
+        "act": {
+          "$ref": "https://fixtures.invalid/openapi.json#/components/schemas/ClassifierActivity"
+        },
+        "conf": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "p": {
+          "$ref": "#/$defs/probabilities"
+        },
+        "cont": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "due": {
+          "const": true
+        },
+        "t": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "choice": {
+                  "enum": [
+                    "produce",
+                    "reason",
+                    "verify",
+                    "execute",
+                    "report",
+                    "uncertain"
+                  ]
+                },
+                "p": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "choice",
+                "p"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "obs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "n",
+        "tier",
+        "act",
+        "conf",
+        "p",
+        "cont",
+        "at",
+        "t",
+        "k",
+        "phase",
+        "obs"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "t": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "obs": {
+            "type": "integer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "obs": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "vote": {
+      "type": "object",
+      "properties": {
+        "l": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "micro",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "integer",
+                "minimum": 1
+              }
+            ],
+            "minItems": 3,
+            "items": false
+          }
+        },
+        "reset_n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "m": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "dwell": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "route": {
+          "anyOf": [
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "minItems": 2,
+              "items": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "from": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "l",
+        "reset_n",
+        "t",
+        "m",
+        "dwell",
+        "route",
+        "from"
+      ],
+      "additionalProperties": false
+    },
+    "voteAdd": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "add": {
+          "enum": [
+            "micro",
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "k": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "n",
+        "add",
+        "k"
+      ],
+      "additionalProperties": false
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "sig": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{1,16}$"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "esc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{1,16}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idx": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seen": {
+          "anyOf": [
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{1,16}$"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "minItems": 2,
+              "items": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hold": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "sig",
+        "count",
+        "esc",
+        "idx",
+        "seen",
+        "hold"
+      ],
+      "additionalProperties": false
+    },
+    "pending": {
+      "type": "object",
+      "not": {"required": ["auto_shadow", "auto_recovery"]},
+      "properties": {
+        "auto_shadow": {"const": true},
+        "auto_recovery": {"const": true},
+        "p": {"type": "string"},
+        "own": {"type": "boolean"},
+        "m": {
+          "type": "string"
+        },
+        "e": {
+          "type": ["string", "null"]
+        },
+        "d": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "micro",
+            "low",
+            "medium",
+            "high",
+            null
+          ]
+        },
+        "effort_turn_before": {"type": "integer", "minimum": 0},
+        "effort_beta": {"const": true},
+        "pt": {
+          "const": true
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "c": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "r": {
+          "$ref": "#/$defs/rate"
+        },
+        "v": {
+          "$ref": "#/$defs/voteAdd"
+        },
+        "a": {
+          "$ref": "#/$defs/autoPending"
+        },
+        "fb": {
+          "type": "object",
+          "required": [
+            "m",
+            "e",
+            "tier"
+          ],
+          "properties": {
+            "p": {"type": "string"},
+            "own": {"type": "boolean"},
+            "m": {
+              "type": "string"
+            },
+            "e": {
+              "type": ["string", "null"]
+            },
+            "tier": {
+              "enum": [
+                "micro",
+                "low",
+                "medium",
+                "high",
+                null
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "m",
+        "e",
+        "d",
+        "tier",
+        "seq",
+        "exp",
+        "c"
+      ],
+      "additionalProperties": false
+    },
+    "scopeSnapshot": {
+      "type": "object",
+      "properties": {
+        "ver": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rd": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "lin": {
+          "type": "object",
+          "properties": {
+            "na": {"type": "boolean"},
+            "turn": {"enum": ["new_ask", "continuation", "none"]},
+            "recover": {"const": true},
+            "origin": {
+              "type": "object",
+              "properties": {
+                "p": {"type": "string"},
+                "own": {"type": ["boolean", "null"]},
+                "unknown": {"const": true}
+              },
+              "required": ["p", "own"],
+              "additionalProperties": false
+            },
+            "c": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "h": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "c",
+            "h"
+          ],
+          "additionalProperties": false
+        },
+        "pin": {
+          "type": "object",
+          "properties": {
+            "proposal": {
+              "type": "object",
+              "properties": {
+                "n": {"type": "integer", "minimum": 0},
+                "ce": {"type": "integer", "minimum": 0}
+              },
+              "required": ["n", "ce"],
+              "additionalProperties": false
+            },
+            "p": {"type": "string"},
+            "own": {"type": "boolean"},
+            "m": {
+              "type": "string"
+            },
+            "e": {
+              "type": ["string", "null"]
+            },
+            "d": {
+              "type": "string"
+            },
+            "tier": {
+              "enum": [
+                "micro",
+                "low",
+                "medium",
+                "high",
+                null
+              ]
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "m",
+            "e",
+            "d",
+            "tier",
+            "seq"
+          ],
+          "additionalProperties": false
+        },
+        "run": {
+          "type": "object",
+          "properties": {
+            "d": {"type": "string"},
+            "o": {"type": "integer", "minimum": 0},
+            "seq": {"type": "integer", "minimum": 0},
+            "p": {"type": "string"},
+            "own": {"type": "boolean"},
+            "m": {"type": "string"},
+            "e": {"type": ["string", "null"]}
+          },
+          "required": ["d", "o", "m", "e"],
+          "additionalProperties": false
+        },
+        "pend": {
+          "type": "object",
+          "maxProperties": 4,
+          "additionalProperties": {
+            "$ref": "#/$defs/pending"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/stateAttemptId"
+          }
+        },
+        "lease": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "$ref": "#/$defs/stateAttemptId"
+            },
+            "exp": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ok": {
+              "const": 1
+            }
+          },
+          "required": [
+            "a",
+            "exp"
+          ],
+          "additionalProperties": false
+        },
+        "rate": {
+          "$ref": "#/$defs/rate"
+        },
+        "vote": {
+          "$ref": "#/$defs/vote"
+        },
+        "goal": {
+          "type": "object",
+          "properties": {
+            "o": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "h": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "o",
+            "h"
+          ],
+          "additionalProperties": false
+        },
+        "effort_turn": {"type": "integer", "minimum": 1},
+        "effort_changes": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "object",
+                "properties": {
+                  "before": {"type": "integer", "minimum": 1},
+                  "effort": {"enum": ["low", "medium", "high", "xhigh", "max"]}
+                },
+                "required": ["before", "effort"],
+                "additionalProperties": false
+              },
+              "attempt": {"type": "string", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"},
+              "anchor": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            },
+            "required": ["message", "attempt", "anchor"],
+            "additionalProperties": false
+          }
+        },
+        "prov": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            ],
+            "minItems": 4,
+            "items": false
+          },
+          "maxItems": 32
+        },
+        "cache": {
+          "type": "object",
+          "maxProperties": 4,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reads": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "in": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "out": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at",
+              "reads",
+              "in",
+              "out"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "output": {
+          "type": "object",
+          "maxProperties": 4,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "out": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "at",
+              "out"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "fail": {
+          "$ref": "#/$defs/failure"
+        },
+        "auto": {
+          "$ref": "#/$defs/autoState"
+        }
+      },
+      "additionalProperties": false
+    },
+    "stateAttemptId": {
+      "type": "string",
+      "minLength": 36,
+      "maxLength": 36,
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+    },
+    "specificPhase": {
+      "enum": ["produce", "reason", "verify", "execute", "report"]
+    },
+    "autoHorizon": {
+      "type": "object",
+      "properties": {
+        "active": {"$ref": "#/$defs/specificPhase"},
+        "count": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+        "samples": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/specificPhase"},
+          "additionalProperties": {
+            "type": "array", "minItems": 1, "maxItems": 5,
+            "items": {"type": "integer", "minimum": 1, "maximum": 4294967295}
+          }
+        }
+      },
+      "required": ["count", "samples"],
+      "additionalProperties": false,
+      "if": {"required": ["active"]},
+      "then": {"properties": {"count": {"minimum": 1}}},
+      "else": {"properties": {"count": {"const": 0}, "samples": {"minProperties": 1}}}
+    },
+    "autoState": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "demand": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "headroom": {
+              "type": "boolean"
+            },
+            "demandCause": {
+              "enum": [
+                "classifier",
+                "escalation"
+              ]
+            },
+            "routedDemand": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "multipleOf": 0.5
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "cost",
+                    "balanced",
+                    "quality"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cat": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64,
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cc": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "mode",
+                    "catalog"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ce": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "mode": {
+                      "enum": [
+                        "cost",
+                        "balanced",
+                        "quality"
+                      ]
+                    },
+                    "cat": {
+                      "type": "string",
+                      "minLength": 64,
+                      "maxLength": 64,
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "n",
+                    "mode",
+                    "cat"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "act": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "be": {
+              "type": "boolean"
+            },
+            "fb": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ep": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "obs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "horizon": {"$ref": "#/$defs/autoHorizon"},
+            "tmp": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "n": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "tier": {
+                      "enum": [
+                        "micro",
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "kw": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "discount": {
+                      "enum": [
+                        0,
+                        0.5
+                      ]
+                    },
+                    "pin": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "p": {"type": "string"},
+                            "own": {"type": "boolean"},
+                            "m": {
+                              "type": "string"
+                            },
+                            "e": {
+                              "type": ["string", "null"]
+                            },
+                            "d": {
+                              "type": "string"
+                            },
+                            "seq": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "m",
+                            "e",
+                            "d",
+                            "seq"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "n",
+                    "tier",
+                    "kw",
+                    "discount",
+                    "pin"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "demand",
+            "headroom",
+            "demandCause",
+            "routedDemand",
+            "seq",
+            "mode",
+            "cat",
+            "cc",
+            "ce",
+            "act",
+            "be",
+            "fb",
+            "ep",
+            "obs",
+            "tmp"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "act": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "act"
+          ]
+        }
+      ]
+    },
+    "autoPending": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "n": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "demand": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "headroom": {
+              "const": false
+            },
+            "demandCause": {
+              "const": "classifier"
+            },
+            "accept": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 3,
+              "multipleOf": 0.5
+            },
+            "change": {
+              "type": "object",
+              "properties": {
+                "ce": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mode": {
+                  "enum": [
+                    "cost",
+                    "balanced",
+                    "quality"
+                  ]
+                },
+                "cat": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64,
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "cc": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "mode",
+                        "catalog"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "ce",
+                "mode",
+                "cat",
+                "cc"
+              ]
+            },
+            "fb": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "esc": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1,
+          "dependentRequired": {
+            "n": [
+              "demand",
+              "headroom",
+              "demandCause"
+            ],
+            "demand": [
+              "n",
+              "headroom",
+              "demandCause"
+            ],
+            "headroom": [
+              "n",
+              "demand",
+              "demandCause"
+            ],
+            "demandCause": [
+              "n",
+              "demand",
+              "headroom"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tmp": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "tmp"
+          ]
+        }
+      ]
+    },
+    "auto-snapshot": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/scopeSnapshot"
+        },
+        {
+          "required": [
+            "auto",
+            "pend"
+          ]
+        }
+      ]
+    }
+  },
+  "x-required-fixtures": [
+    "catalog.json",
+    "http/attempt-invalid-depth.json",
+    "http/attempt.json",
+    "http/auth-before-json.json",
+    "http/auth-before-unavailable.json",
+    "http/bad-receipt.json",
+    "http/bad-signature.json",
+    "http/expired-timestamp.json",
+    "http/future-timestamp.json",
+    "http/json-before-unavailable.json",
+    "http/malformed-json.json",
+    "http/missing-version.json",
+    "http/outcome-too-large.json",
+    "http/previous-key.json",
+    "http/receipt-before-unavailable.json",
+    "http/redis-down-no-session.json",
+    "http/redis-down.json",
+    "http/replayed-signature.json",
+    "http/route-invalid-alias-name.json",
+    "http/route-assistant-sizes-max.json",
+    "http/route-decimal-max-tokens.json",
+    "http/route-decimal-tool-use-chars.json",
+    "http/route-oversized-thinking-chars.json",
+    "http/route-too-large.json",
+    "http/shape-before-receipt.json",
+    "http/size-before-auth.json",
+    "http/size-before-unavailable.json",
+    "http/size-before-version.json",
+    "http/stateless-attempt-redis-down.json",
+    "http/stateless-bad-mac-redis-down.json",
+    "http/valid-signature.json",
+    "http/version-before-auth.json",
+    "http/version-before-json.json",
+    "http/version-before-unavailable.json",
+    "http/wrong-version.json",
+    "route/apply-fault.json",
+    "route/classifier-unavailable.json",
+    "route/classifier-unavailable-eligible-pin.json",
+    "route/classifier-unavailable-ineligible-pin.json",
+    "route/classifier-unavailable-held-pin.json",
+    "route/classifier-unavailable-keyword.json",
+    "route/conflict.json",
+    "route/continuation.json",
+    "route/cost-unknown.json",
+    "route/cross-provider-new-ask.json",
+    "route/escalation.json",
+    "route/gate-rejected.json",
+    "route/guard-1.json",
+    "route/guard-2.json",
+    "route/guard-3.json",
+    "route/guard-4.json",
+    "route/guard-5.json",
+    "route/guard-6.json",
+    "route/guard-7.json",
+    "route/hold.json",
+    "route/hold-reselection.json",
+    "route/keyword.json",
+    "route/keyword-punctuation.json",
+    "route/late-rating.json",
+    "route/lease-busy.json",
+    "route/lineage-reset.json",
+    "route/new-ask.json",
+    "route/no-scope.json",
+    "route/non-messages.json",
+    "route/non-router-model.json",
+    "route/pin-model.json",
+    "route/retry.json",
+    "route/review.json",
+    "route/review-no-eligible-pin.json",
+    "route/shadow.json",
+    "route/spawn.json",
+    "route/unknown-provenance.json",
+    "vectors/fingerprint.json",
+    "vectors/patch.json",
+    "vectors/projection.json",
+    "vectors/receipt.json",
+    "vectors/route-reply.json",
+    "vectors/scope.json",
+    "vectors/late-ask-conflict.json",
+    "route/review-deferred.json",
+    "route/escalation-unconsumed.json",
+    "route/escalation-unconsumed-new-ask.json",
+    "auto-snapshot.json",
+    "route/escalation-shared-adjacent.json",
+    "route/escalation-activity-recovery.json",
+    "route/hold-ordered.json",
+    "route/auto-adaptive-return.json",
+    "route/auto-plan-account-hold.json",
+    "route/auto-plan-preference.json",
+    "route/hold-account-exhausted.json",
+    "route/spawn-string.json",
+    "route/configured-alias.json",
+    "route/invalid-team-no-fallback.json",
+    "route/empty-team-no-fallback.json",
+    "route/no-team-default-group.json",
+    "route/no-team-no-group.json",
+    "route/unconfigured-alias.json",
+    "route/recovered-alias-repair.json",
+    "route/stream-options-absent.json",
+    "route/stream-options-explicit.json",
+    "route/stream-options-fallback.json",
+    "route/stream-options-injected.json",
+    "route/stream-options-supported.json"
+  ]
+}

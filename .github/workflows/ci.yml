@@ -1,0 +1,268 @@
+name: CI
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 2"
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  changes:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.paths.outputs.go }}
+      python: ${{ steps.paths.outputs.python }}
+      eval: ${{ steps.paths.outputs.eval }}
+      integration: ${{ steps.paths.outputs.integration }}
+      lint: ${{ steps.paths.outputs.lint }}
+      docs: ${{ steps.paths.outputs.docs }}
+      capability: ${{ steps.paths.outputs.capability }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Classify changes and scan commits
+        id: paths
+        env:
+          CHECK_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CHECK_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          bash tools/check-ci-changes.sh "$CHECK_BASE" "$CHECK_HEAD" "$GITHUB_EVENT_NAME" >> "$GITHUB_OUTPUT"
+          make lint-repo
+          bash tools/check-secrets.sh "$CHECK_BASE" "$CHECK_HEAD" "$GITHUB_EVENT_NAME"
+  lint:
+    needs: changes
+    if: needs.changes.outputs.lint == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: src/service/go.mod
+          cache-dependency-path: src/service/go.sum
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install pinned lint tools
+        run: |
+          make lint-tools-linux
+          printf '%s\n' "$(go env GOPATH)/bin" "$RUNNER_TEMP/lint-bin" >> "$GITHUB_PATH"
+      - run: make lint-code
+  docs:
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - name: Install Markdown and XML lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libxml2-utils
+          make lint-tools-docs-linux
+          printf '%s\n' "$RUNNER_TEMP/markdownlint/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: make lint-docs
+  capability:
+    needs: changes
+    if: needs.changes.outputs.capability == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.22.3"
+          package-manager-cache: false
+      - run: make check-capability
+  go:
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports:
+          - 6379:6379
+        options: --health-cmd "redis-cli ping" --health-interval 1s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: src/service/go.mod
+          cache-dependency-path: src/service/go.sum
+      - run: make test-go
+        env:
+          REDIS_URL: redis://localhost:6379/15
+  python:
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        litellm:
+          - 1.109.0
+          - 1.113.4
+    env:
+      LITELLM_TEST_VERSION: ${{ matrix.litellm }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: true
+          cache-dependency-glob: src/adapter/tests/requirements*.txt
+      - run: make test-py
+  eval:
+    needs: changes
+    if: needs.changes.outputs.eval == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: true
+          cache-dependency-glob: tests/eval/tests/requirements.txt
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: src/service/go.mod
+          cache: false
+      - run: make test-eval
+  integration:
+    needs: changes
+    if: needs.changes.outputs.integration == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - litellm: 1.109.0
+          - litellm: 1.113.4
+            overlay: tests/integration/compose-latest.yaml
+    env:
+      LITELLM_TEST_VERSION: ${{ matrix.litellm }}
+      COMPOSE_OVERLAY: ${{ matrix.overlay }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: true
+          cache-dependency-glob: tests/integration/requirements.txt
+      - name: Test end-to-end harness controls
+        if: matrix.litellm == '1.109.0'
+        run: make test-e2e-controls
+      - run: |
+          export COMPOSE_FILE="$GITHUB_WORKSPACE/deploy/compose/compose.yaml"
+          if [[ -n "$COMPOSE_OVERLAY" ]]; then
+            COMPOSE_FILE="$COMPOSE_FILE:$GITHUB_WORKSPACE/$COMPOSE_OVERLAY"
+          fi
+          make test-integration
+  ci-ok:
+    needs: [changes, lint, docs, capability, go, python, eval, integration]
+    if: always() && (github.event_name == 'push' || github.event_name == 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require successful or intentionally skipped jobs
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          RESULTS: |
+            lint:${{ needs.changes.outputs.lint }}:${{ needs.lint.result }}
+            docs:${{ needs.changes.outputs.docs }}:${{ needs.docs.result }}
+            capability:${{ needs.changes.outputs.capability }}:${{ needs.capability.result }}
+            go:${{ needs.changes.outputs.go }}:${{ needs.go.result }}
+            python:${{ needs.changes.outputs.python }}:${{ needs.python.result }}
+            eval:${{ needs.changes.outputs.eval }}:${{ needs.eval.result }}
+            integration:${{ needs.changes.outputs.integration }}:${{ needs.integration.result }}
+        run: |
+          if [[ $CHANGES != success ]]; then
+            printf 'Change detection ended with %s\n' "$CHANGES" >&2
+            exit 1
+          fi
+          while IFS=: read -r job selected result; do
+            # The YAML block and Bash here-string can leave an empty final row.
+            if [[ -z $job && -z $selected && -z $result ]]; then continue; fi
+            case "$selected:$result" in
+              true:success|false:skipped) ;;
+              *) printf '%s: selected=%s, result=%s\n' "$job" "$selected" "$result" >&2; exit 1 ;;
+            esac
+          done <<< "$RESULTS"
+  litellm-main:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CONFORMANCE_LITELLM_MAIN: "1"
+      COMPOSE_FILE: ${{ github.workspace }}/deploy/compose/compose.yaml:${{ github.workspace }}/tests/integration/compose-main.yaml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: BerriAI/litellm
+          ref: main
+          path: .litellm-main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.15"
+          enable-cache: true
+          cache-dependency-glob: tests/integration/requirements.txt
+      - run: |
+          git -C .litellm-main rev-parse HEAD
+          docker build --target runtime -t router-conformance-litellm-main \
+            -f .litellm-main/litellm/deploy/docker/Dockerfile .litellm-main
+      - run: make test-integration

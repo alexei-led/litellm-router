@@ -1,0 +1,11 @@
+{
+  "id": "048-document-conversion-flags",
+  "title": "Document conversion options",
+  "activity": "docs",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "markdown",
+  "timeLimitMinutes": 10,
+  "checkKind": "output-file",
+  "notes": "The available choices are not the same as the defaults; obsolete options must disappear."
+}

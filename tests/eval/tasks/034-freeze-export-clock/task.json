@@ -1,0 +1,11 @@
+{
+  "id": "034-freeze-export-clock",
+  "title": "Plan to inject an export clock",
+  "activity": "plan",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "mixed",
+  "timeLimitMinutes": 30,
+  "checkKind": "structure",
+  "notes": "Injecting the same clock into all functions looks right but still samples it repeatedly."
+}

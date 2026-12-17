@@ -1,0 +1,20 @@
+{
+  "name": "route-too-large",
+  "request": {
+    "method": "POST",
+    "path": "/v1/route",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "44d10780fe8a0748ea82b6558de32784f3c3b359de7fa6b046c923907b2938e7"
+    },
+    "body_size": 8388609
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 413,
+    "error": "too_large"
+  }
+}

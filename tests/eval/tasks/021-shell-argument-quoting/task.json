@@ -1,0 +1,14 @@
+{
+  "id": "021-shell-argument-quoting",
+  "title": "Fix argument handling in a shell script",
+  "activity": "debug",
+  "expectedTier": "medium",
+  "turns": 2,
+  "language": "shell",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "Unquoted expansion loses argument boundaries; the fix must also keep literal glob characters literal.",
+  "followups": [
+    "Add a `--count` mode: when the first argument is exactly `--count`, print the number of remaining arguments and print nothing else."
+  ]
+}

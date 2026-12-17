@@ -1,0 +1,1 @@
+Our cronjob runs `sh /path/to/project/bin/daily.sh STATUS_FILE` from a different directory. It should call `lib/collect.sh` from this project and write its stdout into STATUS_FILE. STATUS_FILE can be relative to the caller or absolute and can contain spaces. Running without exactly one argument should fail (nonzero status). Keep POSIX sh.

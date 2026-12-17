@@ -1,0 +1,9 @@
+{
+  "findings": [
+    {
+      "file": "batches.py",
+      "line": 2,
+      "kind": "boundary"
+    }
+  ]
+}

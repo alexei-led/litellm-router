@@ -1,0 +1,11 @@
+{
+  "id": "018-go-loop-closure",
+  "title": "Fix loop variable capture",
+  "activity": "debug",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "go",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "A result can look fine while building the functions, but indices must still be distinct when called later."
+}

@@ -1,0 +1,4 @@
+{
+  "key_file": "/run/secrets/router-hmac",
+  "stream_success_groups": ["route-small", "route-big"]
+}

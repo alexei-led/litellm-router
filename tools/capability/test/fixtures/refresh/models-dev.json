@@ -1,0 +1,34 @@
+{
+  "source": {
+    "url": "https://example.test/models",
+    "license": "MIT"
+  },
+  "reference_models": [],
+  "router_coverage": [],
+  "router_models": [
+    {
+      "id": "deepseek-flash",
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glm-5.3",
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ]
+    }
+  ]
+}

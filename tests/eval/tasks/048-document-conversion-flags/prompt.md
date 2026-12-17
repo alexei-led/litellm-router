@@ -1,0 +1,1 @@
+Update the README option table using `convert.py`. Keep the three-column `Flag | Default | Accepted values` layout. Escape any pipe used to separate values within a cell (`\|`). List both choices for each flag, and remove the obsolete `--pretty` option. Order does not matter.

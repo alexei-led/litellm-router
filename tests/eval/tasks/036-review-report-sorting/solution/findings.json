@@ -1,0 +1,14 @@
+{
+  "findings": [
+    {
+      "file": "report.py",
+      "line": 2,
+      "kind": "filter"
+    },
+    {
+      "file": "report.py",
+      "line": 3,
+      "kind": "sort"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Allowlist: the image runs one script and nothing else.
+**
+!Dockerfile
+!ingress.py

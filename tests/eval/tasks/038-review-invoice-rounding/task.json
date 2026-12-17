@@ -1,0 +1,11 @@
+{
+  "id": "038-review-invoice-rounding",
+  "title": "Review invoice rounding",
+  "activity": "review",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "answer-json",
+  "notes": "Ordinary positive amounts round as expected; fractional cents and credits expose different regressions."
+}

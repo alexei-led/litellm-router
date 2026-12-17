@@ -1,0 +1,825 @@
+openapi: 3.1.0
+info:
+  title: Model router sidecar
+  version: '2'
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+paths:
+  /v1/route:
+    post:
+      operationId: route
+      parameters:
+      - $ref: '#/components/parameters/x-router-contract'
+      - $ref: '#/components/parameters/x-router-ts'
+      - $ref: '#/components/parameters/x-router-sig'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RouteRequest'
+      responses:
+        '200':
+          description: Routing decision
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteReply'
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: invalid_request
+        '401':
+          description: bad_signature
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: bad_signature
+        '409':
+          description: contract_version
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: contract_version
+        '413':
+          description: too_large
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: too_large
+        '503':
+          description: unavailable
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: unavailable
+  /v1/outcome:
+    post:
+      operationId: outcome
+      parameters:
+      - $ref: '#/components/parameters/x-router-contract'
+      - $ref: '#/components/parameters/x-router-ts'
+      - $ref: '#/components/parameters/x-router-sig'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Outcome'
+      responses:
+        '204':
+          description: Accepted
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: invalid_request
+        '401':
+          description: bad_signature
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: bad_signature
+        '409':
+          description: contract_version
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: contract_version
+        '413':
+          description: too_large
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: too_large
+        '503':
+          description: unavailable
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: unavailable
+  /v1/attempt:
+    post:
+      operationId: attempt
+      parameters:
+      - $ref: '#/components/parameters/x-router-contract'
+      - $ref: '#/components/parameters/x-router-ts'
+      - $ref: '#/components/parameters/x-router-sig'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Attempt'
+      responses:
+        '204':
+          description: Accepted
+        '400':
+          description: invalid_request
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: invalid_request
+        '401':
+          description: bad_signature
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: bad_signature
+        '409':
+          description: contract_version
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: contract_version
+        '413':
+          description: too_large
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: too_large
+        '503':
+          description: unavailable
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Error'
+                - properties:
+                    error:
+                      const: unavailable
+components:
+  parameters:
+    x-router-contract:
+      name: x-router-contract
+      in: header
+      required: true
+      schema:
+        const: '2'
+    x-router-ts:
+      name: x-router-ts
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: ^[0-9]+$
+    x-router-sig:
+      name: x-router-sig
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: ^[0-9a-f]{64}$
+  schemas:
+    ClassifierRating:
+      type: object
+      additionalProperties: false
+      required: [tier, act, conf, p]
+      properties:
+        tier: {enum: [micro, low, medium, high, uncertain]}
+        act: {$ref: '#/components/schemas/ClassifierActivity'}
+        conf: {$ref: '#/components/schemas/Probability'}
+        p: {$ref: '#/components/schemas/TierProbabilities'}
+        continuation:
+          anyOf:
+            - $ref: '#/components/schemas/Probability'
+            - type: 'null'
+        phase:
+          anyOf:
+            - type: object
+              additionalProperties: false
+              required: [choice, p]
+              properties:
+                choice: {enum: [produce, reason, verify, execute, report, uncertain]}
+                p: {$ref: '#/components/schemas/Probability'}
+            - type: 'null'
+    ClassifierActivity:
+      enum: [code, debug, explore, plan, review, ops, docs, uncertain]
+    Probability:
+      type: number
+      minimum: 0
+      maximum: 1
+    TierProbabilities:
+      description: Probability mass over all tiers; values must sum to one within 1e-12.
+      type: object
+      additionalProperties: false
+      required: [micro, low, medium, high, uncertain]
+      properties:
+        micro: {$ref: '#/components/schemas/Probability'}
+        low: {$ref: '#/components/schemas/Probability'}
+        medium: {$ref: '#/components/schemas/Probability'}
+        high: {$ref: '#/components/schemas/Probability'}
+        uncertain: {$ref: '#/components/schemas/Probability'}
+    Catalog:
+      description: Routing policy core. Model map keys are aliases, independent of native IDs; route cells refer to declared alias/effort pairs.
+      type: object
+      required: [aliasDefaults, models, candidateOrder, routes, baselineTier, state, turn, policy]
+      properties:
+        aliasDefaults:
+          description: Router alias to a declared gateway model group (not necessarily a catalog model ID). The keys are the routed aliases; any non-empty name without whitespace is allowed.
+          type: object
+          minProperties: 1
+          propertyNames: {pattern: '^\S+$'}
+          additionalProperties: {$ref: '#/components/schemas/CatalogName'}
+        models:
+          type: object
+          minProperties: 1
+          propertyNames: {$ref: '#/components/schemas/CatalogName'}
+          additionalProperties: {$ref: '#/components/schemas/CatalogModel'}
+        candidateOrder:
+          description: Every model alias exactly once, in tie-break order. For one model, use neutral effort order.
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: {$ref: '#/components/schemas/CatalogName'}
+        routes:
+          allOf:
+            - $ref: '#/components/schemas/CatalogRouteTable'
+            - required: [micro, low, medium, high]
+        activities:
+          type: object
+          propertyNames: {enum: [code, debug, explore, plan, review, ops, docs]}
+          additionalProperties: {$ref: '#/components/schemas/CatalogActivityRouteTable'}
+        baselineTier: {enum: [micro, low, medium, high]}
+        mode: {enum: [cost, balanced, quality]}
+        activityRouting: {enum: ['on', 'off']}
+        margin:
+          type: object
+          propertyNames: {enum: [cost, balanced, quality]}
+          additionalProperties: {$ref: '#/components/schemas/Probability'}
+        activityHorizonRequests:
+          type: object
+          propertyNames: {enum: [code, debug, explore, plan, review, ops, docs]}
+          additionalProperties: {type: integer, minimum: 1}
+        routingEngine: {enum: [table, auto, shadow]}
+        rollout:
+          type: object
+          additionalProperties: false
+          required: [state, engine]
+          properties:
+            state: {enum: ['off', shadow, live]}
+            engine: {enum: [table, auto]}
+        state: {type: object}
+        turn: {type: object}
+        policy:
+          type: object
+          properties:
+            adaptiveEconomics: {type: boolean}
+            upgradePivotUsd: {type: number, exclusiveMinimum: 0}
+    CatalogName:
+      type: string
+      pattern: '^\S+$'
+    CatalogEffort:
+      enum: [none, low, medium, high, xhigh, max]
+    CatalogModel:
+      type: object
+      required: [id, gateway_model, provider, efforts]
+      properties:
+        id: {$ref: '#/components/schemas/CatalogName'}
+        gateway_model: {$ref: '#/components/schemas/CatalogName'}
+        provider: {$ref: '#/components/schemas/CatalogName'}
+        domain: {$ref: '#/components/schemas/CatalogName'}
+        account: {$ref: '#/components/schemas/CatalogName'}
+        billing: {enum: [credits, plan]}
+        efforts:
+          type: object
+          minProperties: 1
+          propertyNames: {$ref: '#/components/schemas/CatalogEffort'}
+          additionalProperties: {type: object}
+      if:
+        required: [billing]
+        properties:
+          billing: {const: plan}
+      then:
+        required: [account]
+    CatalogRouteTable:
+      type: object
+      propertyNames: {enum: [micro, low, medium, high]}
+      additionalProperties:
+        type: object
+        additionalProperties: false
+        required: [model, effort]
+        properties:
+          model: {$ref: '#/components/schemas/CatalogName'}
+          effort: {$ref: '#/components/schemas/CatalogEffort'}
+    CatalogActivityRouteTable:
+      type: object
+      propertyNames: {enum: [micro, low, medium, high]}
+      additionalProperties:
+        type: object
+        minProperties: 1
+        additionalProperties: false
+        properties:
+          model: {$ref: '#/components/schemas/CatalogName'}
+          effort: {$ref: '#/components/schemas/CatalogEffort'}
+    Identity:
+      type: object
+      properties:
+        tenant:
+          type: string
+        group:
+          type: string
+          description: The team ID, the adapter default group, or an empty string when there is no team or default (section 3).
+        principal:
+          type: string
+        session:
+          anyOf:
+          - type: string
+          - type: 'null'
+        child:
+          type: string
+      required:
+      - tenant
+      - group
+      - principal
+      - session
+      - child
+      additionalProperties: false
+    Block:
+      oneOf:
+      - type: object
+        properties:
+          type:
+            const: text
+          text:
+            type: string
+        required:
+        - type
+        - text
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: image
+        required:
+        - type
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: tool_use
+          id:
+            type: string
+          name:
+            type: string
+          act:
+            enum: [read, code, docs, ops, other]
+        required:
+        - type
+        - id
+        - name
+        - act
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: tool_result
+          tool_use_id:
+            type: string
+          is_error:
+            type: boolean
+          text:
+            type: string
+            maxLength: 8000
+        required:
+        - type
+        - tool_use_id
+        - is_error
+        - text
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            enum:
+            - thinking
+            - redacted_thinking
+          signature_sha256:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+        required:
+        - type
+        - signature_sha256
+        additionalProperties: false
+    Projection:
+      type: object
+      properties:
+        system:
+          type: array
+          items:
+            type: object
+            properties:
+              type:
+                const: text
+              text:
+                type: string
+                maxLength: 4000
+            required:
+            - type
+            - text
+            additionalProperties: false
+        messages:
+          type: array
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+              content:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Block'
+            required:
+            - role
+            - content
+            additionalProperties: false
+        tools:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+            required:
+            - name
+            additionalProperties: false
+        tools_chars:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        system_chars:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        tool_result_chars:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        tool_use_chars:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        thinking_chars:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        thinking:
+          type: object
+        output_config:
+          type: object
+        effort_beta_models:
+          type: array
+          items:
+            type: string
+        max_tokens:
+          type: integer
+      required:
+      - messages
+      - max_tokens
+      additionalProperties: false
+    Patch:
+      oneOf:
+      - type: object
+        properties:
+          op:
+            const: set
+          path:
+            enum:
+            - /thinking
+            - /thinking/type
+            - /thinking/budget_tokens
+            - /output_config/effort
+          value: {}
+        required:
+        - op
+        - path
+        - value
+        additionalProperties: false
+      - type: object
+        properties:
+          op:
+            const: remove
+          path:
+            enum:
+            - /thinking
+            - /thinking/type
+            - /thinking/budget_tokens
+            - /output_config/effort
+        required:
+        - op
+        - path
+        additionalProperties: false
+    History:
+      oneOf:
+      - type: object
+        properties:
+          op:
+            const: strip_thinking
+          ordinals:
+            type: array
+            items:
+              type: integer
+              minimum: 0
+        required:
+        - op
+        - ordinals
+        additionalProperties: false
+      - type: object
+        properties:
+          op:
+            const: strip_keyword
+          ordinal:
+            type: integer
+            minimum: 0
+          keyword:
+            type: string
+        required:
+        - op
+        - ordinal
+        - keyword
+        additionalProperties: false
+    RouteRequest:
+      type: object
+      properties:
+        attempt_id:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+        call_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+        protocol:
+          const: anthropic-messages
+        requested_model:
+          type: string
+          pattern: ^\S+$
+        identity:
+          $ref: '#/components/schemas/Identity'
+        allowed_models:
+          type: array
+          items:
+            type: string
+        request:
+          $ref: '#/components/schemas/Projection'
+      required:
+      - attempt_id
+      - call_id
+      - protocol
+      - requested_model
+      - identity
+      - allowed_models
+      - request
+      additionalProperties: false
+    RouteReply:
+      type: object
+      properties:
+        decision_id:
+          type: string
+          pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$
+        model:
+          anyOf:
+          - type: string
+          - type: 'null'
+        patch:
+          type: array
+          items:
+            $ref: '#/components/schemas/Patch'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/History'
+        effort_messages:
+          description: Effort-only system messages at offsets in the original messages array.
+          type: array
+          minItems: 1
+          maxItems: 256
+          items:
+            type: object
+            properties:
+              before:
+                type: integer
+                minimum: 1
+              effort:
+                enum: [low, medium, high, xhigh, max]
+            required: [before, effort]
+            additionalProperties: false
+        fallbacks:
+          type: array
+          items:
+            type: object
+            properties:
+              model:
+                type: string
+            required:
+            - model
+            additionalProperties: false
+          maxItems: 1
+        receipt:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{122,291}$'
+        reason:
+          enum:
+          - pinned
+          - new_ask
+          - review
+          - late_rating
+          - escalation
+          - lease_busy
+          - conflict_reused
+          - lineage_reset
+          - no_scope
+          - classifier_unavailable
+          - cost_unknown
+          - gate_rejected
+          - hold
+          - keyword
+          - pin_model
+          - tmp_refit
+          - shadow
+      required:
+      - decision_id
+      - model
+      - patch
+      - history
+      - fallbacks
+      - receipt
+      - reason
+      additionalProperties: false
+    Outcome:
+      type: object
+      properties:
+        receipt:
+          type: string
+        kind:
+          enum:
+          - success
+          - failure
+          - apply_rejected
+        served:
+          anyOf:
+          - type: object
+            properties:
+              model_group:
+                type: string
+              model_id:
+                type: string
+              api_base:
+                type: string
+            required:
+            - model_group
+            - model_id
+            - api_base
+            additionalProperties: false
+          - type: 'null'
+        status:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        error_class:
+          anyOf:
+          - type: string
+          - type: 'null'
+        usage:
+          anyOf:
+          - type: object
+            properties:
+              input:
+                type: integer
+              output:
+                type: integer
+              cache_read:
+                type: integer
+              cache_write:
+                type: integer
+            required:
+            - input
+            - output
+            - cache_read
+            - cache_write
+            additionalProperties: false
+          - type: 'null'
+        ttft_ms:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        output_fingerprint:
+          anyOf:
+          - type: string
+            pattern: ^[0-9a-f]{64}$
+          - type: 'null'
+        reject_check:
+          anyOf:
+          - type: integer
+            minimum: 1
+            maximum: 7
+          - type: 'null'
+      required:
+      - receipt
+      - kind
+      - served
+      - status
+      - error_class
+      - usage
+      - ttft_ms
+      - output_fingerprint
+      - reject_check
+      additionalProperties: false
+    Attempt:
+      type: object
+      properties:
+        receipt:
+          type: string
+        model_group:
+          type: string
+        model_id:
+          type: string
+        fallback_depth:
+          enum:
+          - null
+          - 1
+        status:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        error_class:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - receipt
+      - model_group
+      - model_id
+      - fallback_depth
+      - status
+      - error_class
+      additionalProperties: false
+    Error:
+      type: object
+      properties:
+        error:
+          enum:
+          - invalid_request
+          - bad_signature
+          - contract_version
+          - too_large
+          - unavailable
+      required:
+      - error
+      additionalProperties: false

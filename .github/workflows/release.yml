@@ -1,0 +1,75 @@
+name: Release
+on:
+  push:
+    tags:
+      - v[0-9]+.[0-9]+.[0-9]+
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify the tag points to main history
+        run: |
+          test "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" = "$(git rev-parse HEAD)"
+          git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: src/service/go.mod
+          cache: false
+      - name: Install pinned git-cliff
+        run: |
+          work=$(mktemp -d "$RUNNER_TEMP/git-cliff.XXXXXXXX")
+          curl -fsSL --retry 3 -o "$work/git-cliff.tar.gz" \
+            https://github.com/orhun/git-cliff/releases/download/v2.14.2/git-cliff-2.14.2-x86_64-unknown-linux-gnu.tar.gz
+          printf '%s  %s\n' 24f397c733add5390fdceee3a2088588ab0d5f944ce00d34cb7029b888cf2db4 "$work/git-cliff.tar.gz" | sha256sum -c -
+          tar -xzf "$work/git-cliff.tar.gz" -C "$work" --strip-components=1 git-cliff-2.14.2/git-cliff
+          printf '%s\n' "$work" >> "$GITHUB_PATH"
+      - name: Build and checksum the release bundle
+        run: make release-dry-run RELEASE_TAG="$GITHUB_REF_NAME" RELEASE_DIR="$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: upload
+        with:
+          path: ${{ runner.temp }}/release/*
+          name: router-release-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.bundle.outputs.artifact }}
+          path: ${{ runner.temp }}/release
+      - name: Verify checksums and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/release"
+          # Parse the same complete entries that shasum checks, not comments.
+          checksum_line='^[0-9a-f]{64}  ([a-zA-Z0-9][a-zA-Z0-9._-]*)$'
+          assets=(SHA256SUMS)
+          while IFS= read -r entry || [[ -n $entry ]]; do
+            if [[ ! $entry =~ $checksum_line ]]; then
+              printf '%s\n' 'Invalid release checksum line in SHA256SUMS.' >&2
+              exit 1
+            fi
+            assets+=("${BASH_REMATCH[1]}")
+          done < SHA256SUMS
+          shasum -a 256 -c --strict SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file release-notes.md "${assets[@]}"

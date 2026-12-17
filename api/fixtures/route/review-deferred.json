@@ -1,0 +1,393 @@
+{
+  "name": "review-deferred",
+  "description": "Request five launches the deferred review off interval and clears rd at commit without advancing vote.t.",
+  "refs": [
+    "§6",
+    "§7.3",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": {
+      "run": {
+        "d": "mock-a",
+        "o": 1,
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low"
+      },
+      "ver": 5,
+      "n": 4,
+      "lin": {
+        "c": 3,
+        "h": "bf1d5ab7a022b280b125d015bd35eaa42133f625b56ae9562f06f938f4b6339a",
+        "turn": "continuation"
+      },
+      "pin": {
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 4,
+        "tier": "low"
+      },
+      "rd": 1,
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 1,
+        "m": 1,
+        "dwell": 1,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "rate": {
+        "n": 1,
+        "tier": "low",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "phase": null,
+        "obs": null
+      }
+    },
+    "classifier": "timeout",
+    "now_ms": 1700000000000
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Continue."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "<system-reminder>Continue the current task."
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000002",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "tool_use_chars": 20,
+        "tool_result_chars": 4,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_demo",
+                "name": "edit",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_demo",
+                "is_error": false,
+                "text": "Done"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "Continue."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "<system-reminder>Continue the current task."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit"
+          }
+        ],
+        "tools_chars": 50
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "review"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Continue."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "<system-reminder>Continue the current task."
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": {
+      "n": 5,
+      "rd": 0,
+      "pin": {
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 4,
+        "tier": "low"
+      },
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 1,
+        "m": 1,
+        "dwell": 1,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "lease": {
+        "a": "018bcfe5-6800-7000-8000-000000000002",
+        "exp": 1700000001500
+      },
+      "rate": {
+        "n": 1,
+        "tier": "low",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "phase": null,
+        "obs": null
+      }
+    }
+  }
+}

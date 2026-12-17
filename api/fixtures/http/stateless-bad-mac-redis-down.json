@@ -1,0 +1,21 @@
+{
+  "name": "stateless-bad-mac-redis-down",
+  "request": {
+    "method": "POST",
+    "path": "/v1/outcome",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "5a818e1f56049b59be3f4daa0a0a57dffbb0d42adb9520953ef2c41befc35abe"
+    },
+    "body": "{\"receipt\":\"AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAMAAAAAAAAAAAt0ZW5hbnQtdGVzdP9-mKi5vZ9Z-WEThqFC80g\",\"kind\":\"success\",\"served\":{\"model_group\":\"route-small\",\"model_id\":\"deployment-test\",\"api_base\":\"http://127.0.0.1:8888\"},\"status\":200,\"error_class\":null,\"usage\":{\"input\":20,\"output\":4,\"cache_read\":0,\"cache_write\":0},\"ttft_ms\":20,\"output_fingerprint\":\"7dfe9e669bc0a5695af7fd847b02752489037e1e67a722dfe77b9d82a6a29ff9\",\"reject_check\":null}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 401,
+    "error": "bad_signature"
+  },
+  "redis": "down"
+}

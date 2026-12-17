@@ -1,0 +1,20 @@
+{
+  "name": "attempt",
+  "request": {
+    "method": "POST",
+    "path": "/v1/attempt",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "793992dc09e55913c6e87cde72822a241c30b34b54c1863679e6c16018da4a7d"
+    },
+    "body": "{\"receipt\":\"AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdMrxnmylJrq5RlkAjJsjbEw\",\"model_group\":\"route-small\",\"model_id\":\"deployment-test\",\"fallback_depth\":null,\"status\":500,\"error_class\":\"server\"}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 204,
+    "error": null
+  }
+}

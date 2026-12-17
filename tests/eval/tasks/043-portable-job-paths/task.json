@@ -1,0 +1,11 @@
+{
+  "id": "043-portable-job-paths",
+  "title": "Make a local job independent of the working directory",
+  "activity": "ops",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "shell",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "Changing directories to find the helper also changes where relative output goes."
+}

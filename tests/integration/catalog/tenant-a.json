@@ -1,0 +1,130 @@
+{
+  "aliasDefaults": {
+    "router/auto": "route-small",
+    "router/pin-high": "route-big",
+    "router/pin-medium": "route-other",
+    "router/auto-cost": "route-small",
+    "router/auto-balanced": "route-small",
+    "router/auto-quality": "route-small"
+  },
+  "candidateOrder": [
+    "route-small",
+    "route-big",
+    "route-other"
+  ],
+  "fallbacks": {
+    "route-small": [
+      "route-big"
+    ]
+  },
+  "models": {
+    "route-small": {
+      "id": "route-small",
+      "gateway_model": "route-small",
+      "provider": "mock-a",
+      "domain": "mock-a",
+      "efforts": {
+        "low": {
+          "/thinking": {
+            "type": "adaptive"
+          },
+          "/output_config/effort": "low"
+        }
+      },
+      "billing": "credits",
+      "contextWindow": 100000
+    },
+    "route-big": {
+      "id": "route-big",
+      "gateway_model": "route-big",
+      "provider": "mock-a",
+      "domain": "mock-a",
+      "efforts": {
+        "low": {
+          "/thinking": {
+            "type": "adaptive"
+          },
+          "/output_config/effort": "low"
+        },
+        "high": {
+          "/thinking": {
+            "type": "adaptive"
+          },
+          "/output_config/effort": "high"
+        }
+      },
+      "billing": "credits",
+      "contextWindow": 100000
+    },
+    "route-other": {
+      "id": "route-other",
+      "gateway_model": "route-other",
+      "provider": "mock-b",
+      "domain": "mock-b",
+      "efforts": {
+        "medium": {
+          "/thinking": {
+            "type": "adaptive"
+          },
+          "/output_config/effort": "medium"
+        }
+      },
+      "billing": "credits",
+      "contextWindow": 100000
+    }
+  },
+  "routes": {
+    "micro": {
+      "model": "route-small",
+      "effort": "low"
+    },
+    "low": {
+      "model": "route-small",
+      "effort": "low"
+    },
+    "medium": {
+      "model": "route-other",
+      "effort": "medium"
+    },
+    "high": {
+      "model": "route-big",
+      "effort": "high"
+    }
+  },
+  "baselineTier": "micro",
+  "mode": "balanced",
+  "activityRouting": "on",
+  "routingEngine": "table",
+  "rollout": {
+    "state": "live",
+    "engine": "table"
+  },
+  "policy": {
+    "reviewEveryRequests": 4,
+    "upgradeVotes": 1,
+    "minDwellRequests": 0
+  },
+  "state": {
+    "scopeTtl": "4h",
+    "pendingTtl": "10m"
+  },
+  "holds": {
+    "rate_limit": "5m",
+    "overload": "5m",
+    "server": "2m",
+    "not_found": "60m"
+  },
+  "turn": {
+    "harnessPrefixes": [
+      "<system-reminder>",
+      "<command-name>",
+      "<local-command-stdout>",
+      "This session is being continued from a previous conversation"
+    ]
+  },
+  "classifier": {
+    "active": "ollama",
+    "timeoutMs": 4500,
+    "deadlineMs": 250
+  }
+}

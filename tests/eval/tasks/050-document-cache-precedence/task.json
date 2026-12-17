@@ -1,0 +1,11 @@
+{
+  "id": "050-document-cache-precedence",
+  "title": "Document cache home precedence",
+  "activity": "docs",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "markdown",
+  "timeLimitMinutes": 20,
+  "checkKind": "output-file",
+  "notes": "The effective precedence spans the argument parser and settings lookup."
+}

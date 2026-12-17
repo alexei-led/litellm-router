@@ -1,0 +1,14 @@
+{
+  "id": "013-go-bounded-pool",
+  "title": "Implement a bounded worker pool",
+  "activity": "code",
+  "expectedTier": "high",
+  "turns": 2,
+  "language": "go",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "Concurrency limits, error joining and non-blocking admission; weak models use an unbounded WaitGroup or lose errors.",
+  "followups": [
+    "Also add `TryGo(fn func() error) bool`. It starts the call when a slot is free and returns true; when the pool is full it starts nothing and returns false immediately."
+  ]
+}

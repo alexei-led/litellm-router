@@ -1,0 +1,62 @@
+# Staged-file checks and a pre-push gate (prek, pre-commit compatible).
+# Install once per clone: make hooks-install
+# A missing formatter or linter skips with a warning; gitleaks must be
+# installed at 8.30.1 or the hook fails. CI enforces every check.
+default_stages:
+  - pre-commit
+repos:
+  - repo: local
+    hooks:
+      - id: gofmt
+        name: gofmt
+        entry: tools/precommit/hook.sh gofmt
+        language: system
+        files: \.go$
+      - id: ruff-check
+        name: ruff check
+        entry: tools/precommit/hook.sh ruff-check
+        language: system
+        files: \.py$
+      - id: ruff-format
+        name: ruff format
+        entry: tools/precommit/hook.sh ruff-format
+        language: system
+        files: \.py$
+      - id: shellcheck
+        name: shellcheck
+        entry: tools/precommit/hook.sh shellcheck
+        language: system
+        files: \.sh$
+        exclude: ^tests/eval/tasks/
+      - id: shfmt
+        name: shfmt
+        entry: tools/precommit/hook.sh shfmt
+        language: system
+        files: \.sh$
+        exclude: ^tests/eval/tasks/
+      - id: markdownlint
+        name: markdownlint-cli2
+        entry: tools/precommit/hook.sh markdownlint-cli2
+        language: system
+        files: \.md$
+        exclude: ^tests/eval/tasks/
+      - id: hadolint
+        name: hadolint
+        entry: tools/precommit/hook.sh hadolint
+        language: system
+        files: Dockerfile$
+        exclude: ^tests/eval/tasks/
+      - id: gitleaks
+        name: gitleaks (staged)
+        entry: tools/precommit/hook.sh gitleaks-staged
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: pre-push
+        name: make lint and fast tests (no Docker)
+        entry: tools/precommit/pre-push.sh
+        language: system
+        stages:
+          - pre-push
+        pass_filenames: false
+        always_run: true

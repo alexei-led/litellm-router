@@ -1,0 +1,11 @@
+{
+  "id": "041-release-directory",
+  "title": "Fix release directory creation",
+  "activity": "ops",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "shell",
+  "timeLimitMinutes": 5,
+  "checkKind": "tests",
+  "notes": "A quoted mkdir still fails if parents are missing or the destination already exists."
+}

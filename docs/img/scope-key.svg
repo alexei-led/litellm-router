@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 190" role="img" aria-labelledby="scope-title scope-desc">
+  <title id="scope-title">Scope hash inputs</title>
+  <desc id="scope-desc">The scope hash is SHA-256 over tenant, group, principal, session and child, in that order, joined with a 0x1F separator. Tenant, group and principal come from authenticated identity. Session and child are caller hints; a missing child becomes main. No session uses no scoped state. Admission rejects 0x1F in any component and a colon in the tenant. The scope Redis key is rr:s:{scope-hash-hex}. See contract sections 3 and 7.1.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="978" height="188" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <rect class="litellm" x="15" y="25" width="130" height="65" rx="8"/>
+  <text class="tb" x="80.0" y="53.0" text-anchor="middle">tenant</text>
+  <text class="n" x="80.0" y="72.0" text-anchor="middle">authenticated</text>
+  <rect class="litellm" x="167" y="25" width="130" height="65" rx="8"/>
+  <text class="tb" x="232.0" y="53.0" text-anchor="middle">group</text>
+  <text class="n" x="232.0" y="72.0" text-anchor="middle">authenticated</text>
+  <path class="line" d="M145,58 H165" marker-end="url(#arrow)"/>
+  <rect class="litellm" x="319" y="25" width="130" height="65" rx="8"/>
+  <text class="tb" x="384.0" y="53.0" text-anchor="middle">principal</text>
+  <text class="n" x="384.0" y="72.0" text-anchor="middle">authenticated</text>
+  <path class="line" d="M297,58 H317" marker-end="url(#arrow)"/>
+  <rect class="ext" x="471" y="25" width="130" height="65" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="536.0" y="53.0" text-anchor="middle">session</text>
+  <text class="n" x="536.0" y="72.0" text-anchor="middle">caller hint</text>
+  <path class="line" d="M449,58 H469" marker-end="url(#arrow)"/>
+  <rect class="ext" x="623" y="25" width="130" height="65" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="688.0" y="53.0" text-anchor="middle">child</text>
+  <text class="n" x="688.0" y="72.0" text-anchor="middle">hint or main</text>
+  <path class="line" d="M601,58 H621" marker-end="url(#arrow)"/>
+  <path class="line" d="M753,58 H788" marker-end="url(#arrow)"/>
+  <rect class="router" x="790" y="25" width="175" height="65" rx="8"/>
+  <text class="tb" x="877.5" y="53.0" text-anchor="middle">scope hash</text>
+  <text class="n" x="877.5" y="72.0" text-anchor="middle">32 bytes</text>
+  <text class="n" x="390" y="118" text-anchor="middle">Join in order with 0x1F, then SHA-256</text>
+  <text class="n" x="490" y="153" text-anchor="middle">No session → no scoped state. Admission rejects separators in identity components.</text>
+</svg>

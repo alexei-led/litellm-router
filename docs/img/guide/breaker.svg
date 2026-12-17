@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="breaker-title breaker-desc">
+  <title id="breaker-title">Adapter circuit breaker states</title>
+  <desc id="breaker-desc">The adapter breaker has three states (contract section 4, class CircuitBreaker in the adapter). Closed: route calls go to the sidecar. After 5 route failures (timeout or error) in 10 s it opens. Open: the adapter skips POST /v1/route and serves the alias default unchanged; it counts breaker_open and unverified_alias_passthrough. After 5 s it becomes half-open and lets one probe call through. A successful probe closes the breaker; a failed probe opens it again. Each LiteLLM serving worker process has its own breaker, so one replica with two workers has two breakers.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="958" height="358" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <rect class="ok" x="60" y="120" width="200" height="90" rx="8"/>
+  <text class="tb" x="160.0" y="151.0" text-anchor="middle">Closed</text>
+  <text class="n" x="160.0" y="170.0" text-anchor="middle">route calls reach</text>
+  <text class="n" x="160.0" y="189.0" text-anchor="middle">the sidecar</text>
+  <rect class="fault" x="380" y="120" width="200" height="90" rx="8"/>
+  <text class="tb" x="480.0" y="151.0" text-anchor="middle">Open</text>
+  <text class="n" x="480.0" y="170.0" text-anchor="middle">skip /v1/route</text>
+  <text class="n" x="480.0" y="189.0" text-anchor="middle">alias passthrough</text>
+  <rect class="ext" x="700" y="120" width="200" height="90" rx="8"/>
+  <text class="tb" x="800.0" y="160.5" text-anchor="middle">Half-open</text>
+  <text class="n" x="800.0" y="179.5" text-anchor="middle">one probe call</text>
+  <path class="line" d="M180,118 C180,55 440,55 440,116" marker-end="url(#arrow)"/>
+  <text class="n" x="310" y="62" text-anchor="middle">5 failures in 10 s</text>
+  <path class="line" d="M580,165 H698" marker-end="url(#arrow)"/>
+  <text class="n" x="639" y="156" text-anchor="middle">after 5 s</text>
+  <path class="line" d="M820,118 C820,55 520,55 520,116" marker-end="url(#arrow)"/>
+  <text class="n" x="670" y="62" text-anchor="middle">probe fails</text>
+  <path class="line" d="M800,212 C800,290 160,290 160,212" marker-end="url(#arrow)"/>
+  <text class="n" x="480" y="284" text-anchor="middle">probe succeeds</text>
+  <text class="n" x="60" y="322" text-anchor="start">One breaker per LiteLLM worker process (class CircuitBreaker).</text>
+  <text class="n" x="60" y="342" text-anchor="start">Counters: route_timeout, route_error, breaker_open, unverified_alias_passthrough.</text>
+</svg>

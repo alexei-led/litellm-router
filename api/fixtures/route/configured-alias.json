@@ -1,0 +1,255 @@
+{
+  "name": "configured-alias",
+  "description": "The adapter acts on a configured alias outside the router/ prefix.",
+  "refs": [
+    "§4",
+    "§5.1",
+    "§8"
+  ],
+  "given": {
+    "catalog": {
+      "aliasDefaults": {
+        "router/pin-high": "route-big",
+        "gateway/auto": "route-small"
+      },
+      "candidateOrder": [
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "models": {
+        "route-small": {
+          "id": "route-small",
+          "gateway_model": "route-small",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "low": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "low"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-big": {
+          "id": "route-big",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "high": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "high"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-other": {
+          "id": "route-other",
+          "gateway_model": "route-other",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "efforts": {
+            "medium": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "medium"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "low": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "medium": {
+          "model": "route-big",
+          "effort": "high"
+        },
+        "high": {
+          "model": "route-big",
+          "effort": "high"
+        }
+      },
+      "baselineTier": "micro",
+      "mode": "balanced",
+      "activityRouting": "off",
+      "routingEngine": "table",
+      "rollout": {
+        "state": "live",
+        "engine": "table"
+      },
+      "policy": {
+        "reviewEveryRequests": 4
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "holds": {
+        "rate_limit": "5m",
+        "overload": "5m",
+        "server": "2m",
+        "not_found": "60m"
+      },
+      "turn": {
+        "harnessPrefixes": [
+          "<system-reminder>",
+          "<command-name>",
+          "<local-command-stdout>",
+          "This session is being continued from a previous conversation"
+        ]
+      }
+    },
+    "state": null,
+    "classifier": {
+      "rating": {
+        "tier": "low",
+        "act": "docs",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        }
+      }
+    },
+    "adapter": {
+      "default_group": "unused-scope-default",
+      "routed_aliases": [
+        "gateway/auto"
+      ]
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "gateway/auto",
+    "allowed_models": [
+      "gateway/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "gateway/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "gateway/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "gateway/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

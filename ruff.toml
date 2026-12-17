@@ -1,0 +1,6 @@
+target-version = "py313"
+# Eval task repositories and historical spike snapshots are not maintained code.
+extend-exclude = ["tests/eval/tasks", "experiments/spike"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]

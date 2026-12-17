@@ -1,0 +1,242 @@
+{
+  "name": "vision-auto-cold-cost",
+  "description": "On a fresh scope, Auto selects a cheaper provider without cacheRead. Only the cold cache write counts against the cap.",
+  "refs": ["\u00a78", "\u00a710", "\u00a711"],
+  "given": {
+    "catalog": {
+      "models": {
+        "claude-sonnet-5-5": {
+          "id": "claude-sonnet-5-5",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "billing": "credits",
+          "contextWindow": 100000,
+          "efforts": {
+            "medium": {
+              "/output_config/effort": "medium"
+            },
+            "high": {
+              "/output_config/effort": "high"
+            }
+          },
+          "input": 400000,
+          "output": 2000000,
+          "cacheRead": 10000,
+          "cache": {
+            "mode": "disabled",
+            "effortScope": "separate"
+          }
+        },
+        "deepseek-flash": {
+          "id": "deepseek-flash",
+          "gateway_model": "route-small",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "billing": "credits",
+          "contextWindow": 100000,
+          "efforts": {
+            "medium": {
+              "/output_config/effort": "medium"
+            },
+            "high": {
+              "/output_config/effort": "high"
+            },
+            "xhigh": {
+              "/output_config/effort": "xhigh"
+            },
+            "max": {
+              "/output_config/effort": "max"
+            }
+          },
+          "input": 1000,
+          "output": 1000000,
+          "cache": {
+            "mode": "explicit",
+            "effortScope": "separate"
+          },
+          "capability": {
+            "medium": 2
+          }
+        },
+        "glm-5.4": {
+          "id": "glm-5.4",
+          "gateway_model": "route-other",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "billing": "credits",
+          "efforts": {
+            "medium": {
+              "/output_config/effort": "medium"
+            }
+          },
+          "input": 0.5,
+          "output": 0.5,
+          "cache": {
+            "mode": "explicit",
+            "effortScope": "separate"
+          }
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "deepseek-flash",
+          "effort": "medium"
+        },
+        "low": {
+          "model": "deepseek-flash",
+          "effort": "medium"
+        },
+        "medium": {
+          "model": "claude-sonnet-5-5",
+          "effort": "medium"
+        },
+        "high": {
+          "model": "claude-sonnet-5-5",
+          "effort": "high"
+        }
+      },
+      "aliasDefaults": {
+        "router/auto": "route-big"
+      },
+      "candidateOrder": ["claude-sonnet-5-5", "deepseek-flash", "glm-5.4"],
+      "rollout": {
+        "state": "live",
+        "engine": "auto"
+      },
+      "mode": "cost",
+      "baselineTier": "medium",
+      "activities": {
+        "ops": {
+          "low": {
+            "effort": "high"
+          }
+        }
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "policy": {
+        "reviewEveryRequests": 4
+      },
+      "turn": {
+        "harnessPrefixes": []
+      }
+    },
+    "state": null,
+    "classifier": {
+      "rating": {
+        "tier": "medium",
+        "act": "code",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 0,
+          "medium": 1,
+          "high": 0,
+          "uncertain": 0
+        },
+        "phase": {
+          "choice": "verify",
+          "p": 0.59
+        }
+      }
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": ["router/auto", "route-big", "route-small", "route-other"],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": ["router/auto", "route-big", "route-small", "route-other"],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "medium"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ],
+      "output_config": {
+        "effort": "medium"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

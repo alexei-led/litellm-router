@@ -1,0 +1,296 @@
+name: router-local
+# Keep literal image fields for the Dependabot Compose updater.
+x-python: &python
+  image: python:3.15.3-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+x-postgres: &postgres
+  image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+x-proxy-image: &proxy-image ghcr.io/berriai/litellm:v1.109.0@sha256:26aecfb02fb17ac6590f0549478561f9fbb3f69314317320b2e32a21beed4006
+x-proxy-environment: &proxy-environment
+  DATABASE_URL: postgresql://router:${POSTGRES_PASSWORD:?run scripts/init.sh}@postgres:5432/router
+  LITELLM_OFFLINE_MODE: "true"
+  HF_HUB_OFFLINE: "1"
+  DO_NOT_TRACK: "1"
+x-proxy: &proxy
+  image: *proxy-image
+  depends_on:
+    seed:
+      condition: service_completed_successfully
+    fake-provider:
+      condition: service_healthy
+  entrypoint:
+    - python
+    - /fixture/start.py
+  command: []
+  volumes:
+    - ./litellm:/fixture:ro
+    - ./litellm/adapter.json:/etc/router/adapter.json:ro
+    - ../../src/adapter/router_adapter.py:/adapter/router_adapter.py:ro
+  secrets:
+    - router-hmac
+  healthcheck:
+    test:
+      - CMD
+      - python
+      - -c
+      - import os,socket; socket.create_connection((os.environ['PROXY_HOST'],4000),2).close()
+    interval: 2s
+    timeout: 3s
+    retries: 45
+x-router: &router
+  image: router-local-sidecar
+  build: ../../src/service
+  command:
+    - --key-file
+    - /run/secrets/router-hmac
+    - --catalog-dir
+    - /catalogs
+    - --redis-addr
+    - redis:6379
+  volumes:
+    - ./router/catalogs:/catalogs:ro
+  secrets:
+    - router-hmac
+  healthcheck:
+    interval: 2s
+    timeout: 3s
+    retries: 30
+services:
+  ingress:
+    build: ./stub_ingress
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+      - SETGID
+      - SETUID
+      - SETPCAP
+    dns:
+      - 127.0.0.1
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run scripts/init.sh}
+      PROXY_HOSTS: litellm-1,litellm-2
+    volumes:
+      - ./stub_ingress:/fixture:ro
+    ports:
+      - 127.0.0.1::8080
+    networks:
+      - client
+      - proxy-1
+      - proxy-2
+    depends_on:
+      litellm-1:
+        condition: service_healthy
+      litellm-2:
+        condition: service_healthy
+      router-1:
+        condition: service_healthy
+      router-2:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  litellm-1:
+    <<: *proxy
+    environment:
+      <<: *proxy-environment
+      PROXY_HOST: ${PROXY_1_ADDRESS:-172.30.230.2}
+      CONFIG_FILE_PATH: /fixture/config.yaml
+      PYTHONPATH: /adapter
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run scripts/init.sh}
+    networks:
+      proxy-1:
+        ipv4_address: ${PROXY_1_ADDRESS:-172.30.230.2}
+      backend: {}
+  litellm-2:
+    <<: *proxy
+    environment:
+      <<: *proxy-environment
+      PROXY_HOST: ${PROXY_2_ADDRESS:-172.30.231.2}
+      CONFIG_FILE_PATH: /fixture/config.yaml
+      PYTHONPATH: /adapter
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?run scripts/init.sh}
+    networks:
+      proxy-2:
+        ipv4_address: ${PROXY_2_ADDRESS:-172.30.231.2}
+      backend: {}
+  router-1:
+    <<: *router
+    network_mode: service:litellm-1
+    depends_on:
+      litellm-1:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  router-2:
+    <<: *router
+    network_mode: service:litellm-2
+    depends_on:
+      litellm-2:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  classifier-1:
+    <<: *python
+    command:
+      - python
+      - -B
+      - /fixture/classifier.py
+    environment:
+      CLASSIFIER_DELAY_MS: ${CLASSIFIER_DELAY_MS:-150}
+    volumes:
+      - ./classifier:/fixture:ro
+    network_mode: service:litellm-1
+    depends_on:
+      litellm-1:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:11434/healthz', timeout=2)
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  classifier-2:
+    <<: *python
+    command:
+      - python
+      - -B
+      - /fixture/classifier.py
+    environment:
+      CLASSIFIER_DELAY_MS: ${CLASSIFIER_DELAY_MS:-150}
+    volumes:
+      - ./classifier:/fixture:ro
+    network_mode: service:litellm-2
+    depends_on:
+      litellm-2:
+        condition: service_started
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:11434/healthz', timeout=2)
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  fake-provider:
+    <<: *python
+    command:
+      - python
+      - -B
+      - /fixture/provider.py
+    volumes:
+      - ./fake_provider:/fixture:ro
+    networks:
+      - backend
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030
+    networks:
+      - backend
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  postgres:
+    <<: *postgres
+    environment:
+      POSTGRES_USER: router
+      POSTGRES_DB: router
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/init.sh}
+    networks:
+      - backend
+    volumes:
+      # PostgreSQL 18+ stores each major's data under this parent directory.
+      - postgres-19:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - 127.0.0.1
+        - -U
+        - router
+        - -d
+        - router
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  migrate:
+    image: *proxy-image
+    command:
+      - --skip_server_startup
+    environment: *proxy-environment
+    networks:
+      - backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+  seed:
+    <<: *postgres
+    entrypoint:
+      - psql
+      - -v
+      - ON_ERROR_STOP=1
+      - -h
+      - postgres
+      - -U
+      - router
+      - -d
+      - router
+      - -f
+      - /seed.sql
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?run scripts/init.sh}
+    networks:
+      - backend
+    volumes:
+      - ./litellm/seed.sql:/seed.sql:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+networks:
+  client:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+  proxy-1:
+    internal: true
+    driver_opts: &isolated
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: ${PROXY_1_SUBNET:-172.30.230.0/24}
+  proxy-2:
+    internal: true
+    driver_opts: *isolated
+    ipam:
+      config:
+        - subnet: ${PROXY_2_SUBNET:-172.30.231.0/24}
+  backend:
+    internal: true
+    driver_opts: *isolated
+secrets:
+  router-hmac:
+    file: ./secrets/router-hmac
+volumes:
+  postgres-19:

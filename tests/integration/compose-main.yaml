@@ -1,0 +1,8 @@
+# Non-blocking upstream job only. Build this image from the checked-out main SHA.
+services:
+  litellm-1:
+    image: router-conformance-litellm-main
+  litellm-2:
+    image: router-conformance-litellm-main
+  migrate:
+    image: router-conformance-litellm-main

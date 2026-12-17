@@ -1,0 +1,11 @@
+{
+  "id": "033-checkpoint-key-cutover",
+  "title": "Plan a checkpoint key cutover",
+  "activity": "plan",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "mixed",
+  "timeLimitMinutes": 30,
+  "checkKind": "structure",
+  "notes": "A prefix-and-copy migration looks complete but can cross-assign cursor state and replay work."
+}

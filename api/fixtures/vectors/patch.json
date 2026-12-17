@@ -1,0 +1,38 @@
+[
+  {
+    "name": "set-without-value",
+    "input": {
+      "op": "set",
+      "path": "/thinking"
+    },
+    "expect": false
+  },
+  {
+    "name": "remove-with-value",
+    "input": {
+      "op": "remove",
+      "path": "/thinking",
+      "value": null
+    },
+    "expect": false
+  },
+  {
+    "name": "set-value",
+    "input": {
+      "op": "set",
+      "path": "/thinking",
+      "value": {
+        "type": "disabled"
+      }
+    },
+    "expect": true
+  },
+  {
+    "name": "remove-without-value",
+    "input": {
+      "op": "remove",
+      "path": "/thinking"
+    },
+    "expect": true
+  }
+]

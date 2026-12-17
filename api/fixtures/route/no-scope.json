@@ -1,0 +1,139 @@
+{
+  "name": "no-scope",
+  "description": "No session header: rate without state or pin.",
+  "refs": [
+    "§3",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": null,
+    "classifier": {
+      "rating": {
+        "tier": "low",
+        "act": "docs",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        }
+      }
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": null,
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {}
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "018bcfe5-6800-7000-8000-000000000000",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": null,
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAMAAAAAAAAAAAt0ZW5hbnQtdGVzdP9-mKi5vZ9Z-WEThqFC80k",
+      "reason": "no_scope"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "license": "CC-BY-4.0",
+  "models": [
+    {
+      "router_ids": [
+        "deepseek-flash",
+        "deepseek-flash[1m]"
+      ],
+      "benchmarks": [
+        {
+          "model_name": "DeepSeek-V4-Flash (High)",
+          "config": "text",
+          "category": "overall",
+          "score": 1400
+        },
+        {
+          "model_name": "DeepSeek-V4.1-Flash-20261017 (Max)",
+          "config": "text",
+          "category": "overall",
+          "score": 1500
+        }
+      ]
+    }
+  ]
+}

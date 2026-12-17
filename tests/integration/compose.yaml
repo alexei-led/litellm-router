@@ -1,0 +1,29 @@
+x-router: &router
+  command:
+    - --key-file
+    - /run/secrets/router-hmac
+    - --catalog-dir
+    - /catalogs
+    - --redis-addr
+    - redis:6379
+  volumes:
+    - ../../tests/integration/catalog:/catalogs:ro
+# Only the conformance driver adds this override.
+x-proxy: &proxy
+  environment: &proxy-env
+    ROUTER_CONFORMANCE: ${ROUTER_CONFORMANCE:-}
+    LITELLM_TEST_VERSION: ${LITELLM_TEST_VERSION:-1.109.0}
+    CONFORMANCE_LITELLM_MAIN: ${CONFORMANCE_LITELLM_MAIN:-}
+services:
+  ingress:
+    environment:
+      ROUTER_CONFORMANCE: ${ROUTER_CONFORMANCE:-}
+  litellm-1: *proxy
+  litellm-2:
+    environment:
+      <<: *proxy-env
+      ROUTER_ADAPTER_CONFIG: /etc/router/conformance/stream.json
+    volumes:
+      - ../../tests/integration/adapter:/etc/router/conformance:ro
+  router-1: *router
+  router-2: *router

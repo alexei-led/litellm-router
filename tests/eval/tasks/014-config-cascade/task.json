@@ -1,0 +1,11 @@
+{
+  "id": "014-config-cascade",
+  "title": "Implement layered configuration loading",
+  "activity": "code",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 30,
+  "checkKind": "tests",
+  "notes": "Precedence, nested env names and strict typing across several files; weak models mutate defaults or skip validation."
+}

@@ -1,0 +1,17 @@
+{
+  "calls": [
+    "orders.fulfill",
+    "inventory.reserve",
+    "audit.record",
+    "select_lane.choose",
+    "dispatch.send",
+    "pickup.arrange",
+    "audit.record"
+  ],
+  "status": "partial",
+  "dispatch": "pickup:west",
+  "audit": [
+    "partial",
+    "pickup:west"
+  ]
+}

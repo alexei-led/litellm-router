@@ -1,0 +1,19 @@
+{
+  "findings": [
+    {
+      "file": "daily.py",
+      "line": 7,
+      "kind": "timezone"
+    },
+    {
+      "file": "daily.py",
+      "line": 8,
+      "kind": "boundary"
+    },
+    {
+      "file": "daily.py",
+      "line": 11,
+      "kind": "count"
+    }
+  ]
+}

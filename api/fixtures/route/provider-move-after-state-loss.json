@@ -1,0 +1,334 @@
+{
+  "name": "provider-move-after-state-loss",
+  "description": "A fresh scope with assistant history may move providers at a new ask and strips every thinking ordinal.",
+  "refs": [
+    "§3",
+    "§7.3",
+    "§10",
+    "§11"
+  ],
+  "given": {
+    "catalog": {
+      "models": {
+        "route-small": {
+          "id": "route-small",
+          "gateway_model": "route-small",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "low": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "low"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-big": {
+          "id": "route-big",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "high": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "high"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-other": {
+          "id": "route-other",
+          "gateway_model": "route-other",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "efforts": {
+            "medium": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "medium"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "low": {
+          "model": "route-other",
+          "effort": "medium"
+        },
+        "medium": {
+          "model": "route-big",
+          "effort": "high"
+        },
+        "high": {
+          "model": "route-big",
+          "effort": "high"
+        }
+      },
+      "baselineTier": "micro",
+      "mode": "balanced",
+      "activityRouting": "off",
+      "routingEngine": "table",
+      "rollout": {
+        "state": "live",
+        "engine": "table"
+      },
+      "policy": {
+        "reviewEveryRequests": 4,
+        "upgradeVotes": 1
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "holds": {
+        "rate_limit": "5m",
+        "overload": "5m",
+        "server": "2m",
+        "not_found": "60m"
+      },
+      "turn": {
+        "harnessPrefixes": [
+          "<system-reminder>",
+          "<command-name>",
+          "<local-command-stdout>",
+          "This session is being continued from a previous conversation"
+        ]
+      },
+      "aliasDefaults": {
+        "router/auto": "route-small",
+        "router/pin-high": "route-big"
+      },
+      "candidateOrder": [
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "margin": {
+        "balanced": 0.125
+      }
+    },
+    "state": null,
+    "classifier": {
+      "rating": {
+        "tier": "low",
+        "act": "docs",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        }
+      }
+    },
+    "move_cost": {
+      "stay": 1,
+      "move": 0.25,
+      "margin": 0.125,
+      "denied_pair": false,
+      "input_tokens": 256,
+      "first_stay": 0.25,
+      "first_move": 0.125
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Synthetic thinking",
+              "signature": "synthetic-signature"
+            },
+            {
+              "type": "text",
+              "text": "Summary."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Now list the examples."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "thinking_chars": 18,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "signature_sha256": "4ed51b9d2e02750e452b66c5d787a07403c363bf0c1951e06b59c40a3075184e"
+              },
+              {
+                "type": "text",
+                "text": "Summary."
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Now list the examples."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-other",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "medium"
+        }
+      ],
+      "history": [
+        {
+          "op": "strip_thinking",
+          "ordinals": [
+            1
+          ]
+        }
+      ],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "route-other",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summary."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Now list the examples."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "medium"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

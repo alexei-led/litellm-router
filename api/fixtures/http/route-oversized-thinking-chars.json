@@ -1,0 +1,20 @@
+{
+  "name": "route-oversized-thinking-chars",
+  "request": {
+    "method": "POST",
+    "path": "/v1/route",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "64dd26f951679e7f36cb12eff3ea9d2354e197d58bcd25ef8479d3f788568afa"
+    },
+    "body": "{\"attempt_id\":\"018bcfe5-6800-7000-8000-000000000001\",\"call_id\":null,\"protocol\":\"anthropic-messages\",\"requested_model\":\"router/auto\",\"identity\":{\"tenant\":\"tenant-test\",\"group\":\"group-test\",\"principal\":\"user-test\",\"session\":\"session-test\",\"child\":\"main\"},\"allowed_models\":[\"router/auto\",\"route-small\",\"route-big\",\"route-other\"],\"request\":{\"max_tokens\":32,\"thinking_chars\":2147483648,\"messages\":[{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"Summarize the example.\"}]}]}}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 400,
+    "error": "invalid_request"
+  }
+}

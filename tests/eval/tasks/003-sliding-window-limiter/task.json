@@ -1,0 +1,14 @@
+{
+  "id": "003-sliding-window-limiter",
+  "title": "Implement a sliding-window rate limiter",
+  "activity": "code",
+  "expectedTier": "low",
+  "turns": 2,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "Time-window boundaries and an injected clock; weak models often use a fixed window or forget that rejected calls do not count.",
+  "followups": [
+    "One more thing: add `reset()` to the class. It clears all accepted calls so the next `allow()` starts from an empty window."
+  ]
+}

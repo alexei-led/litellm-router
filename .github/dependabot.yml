@@ -1,0 +1,72 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: gomod
+    directory: /src/service
+    schedule:
+      interval: weekly
+    groups:
+      go-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: docker
+    directories:
+      - /src/service
+      - /deploy/compose/stub_ingress
+    schedule:
+      interval: weekly
+    groups:
+      images-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: docker-compose
+    directories:
+      - /deploy/compose
+      - /tests/integration
+      - /experiments/perf/r1
+      - /deploy/personal
+    schedule:
+      interval: weekly
+    # LiteLLM updates require a separate adapter contract check.
+    ignore:
+      - dependency-name: ghcr.io/berriai/litellm
+      - dependency-name: berriai/litellm
+    groups:
+      compose-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: pip
+    directories:
+      - /src/adapter/tests
+      - /tests/eval/tests
+      - /tests/integration
+    schedule:
+      interval: weekly
+    # LiteLLM updates require a separate adapter contract check.
+    ignore:
+      - dependency-name: litellm
+    groups:
+      adapter-tests-minor-patch:
+        update-types:
+          - minor
+          - patch
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python-dev-minor-patch:
+        update-types:
+          - minor
+          - patch

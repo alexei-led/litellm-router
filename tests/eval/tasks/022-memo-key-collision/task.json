@@ -1,0 +1,11 @@
+{
+  "id": "022-memo-key-collision",
+  "title": "Fix a memoization key collision",
+  "activity": "debug",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "The cache key ignores keyword arguments; the failing test uses the same positional arguments twice."
+}

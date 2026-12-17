@@ -1,0 +1,11 @@
+{
+  "id": "025-default-port",
+  "title": "Locate the listener default",
+  "activity": "explore",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 5,
+  "checkKind": "answer-json",
+  "notes": "Find the fallback in code rather than the example value."
+}

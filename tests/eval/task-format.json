@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paired evaluation task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "activity",
+    "expectedTier",
+    "turns",
+    "language",
+    "timeLimitMinutes",
+    "checkKind",
+    "notes"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "activity": { "enum": ["code", "debug", "explore", "plan", "review", "ops", "docs"] },
+    "expectedTier": { "enum": ["micro", "low", "medium", "high"] },
+    "turns": { "type": "integer", "minimum": 1 },
+    "followups": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "language": { "enum": ["python", "go", "shell", "markdown", "mixed"] },
+    "timeLimitMinutes": { "type": "integer", "minimum": 1 },
+    "checkKind": { "enum": ["tests", "output-file", "structure", "answer-json"] },
+    "notes": { "type": "string", "minLength": 1 }
+  }
+}

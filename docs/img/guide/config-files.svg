@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" role="img" aria-labelledby="config-title config-desc">
+  <title id="config-title">Which file configures which part of the router stack</title>
+  <desc id="config-desc">Nine inputs and their readers. The LiteLLM proxy reads config.yaml: the adapter callback, model_list with model_info router_target, provider, domain and client_credential, router_settings and general_settings. The adapter, inside LiteLLM, reads adapter.json from the path in ROUTER_ADAPTER_CONFIG, and the HMAC key file named by its key_file field. The router sidecar reads the same HMAC key file through --key-file (and --previous-key-file during rotation), the tenant catalogs through --catalog-dir, the optional denied provider pairs through --denied-pairs, the Redis CA through --redis-tls-ca, the classifier keys from environment variables set by a Compose env_file, and the Valar CLI sign-in through VALAR_SSO_FILE. Docker Compose reads the live override and the launcher reads the virtual key files under ~/.config/litellm-model-router/, mode 0600.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="958" height="588" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <text class="cap" x="30" y="42" text-anchor="start">FILE</text>
+  <text class="cap" x="600" y="42" text-anchor="start">READER</text>
+  <rect class="store" x="30" y="60" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="80" text-anchor="start">config.yaml</text>
+  <text class="n" x="44" y="98" text-anchor="start">LiteLLM config: callbacks, model_list</text>
+  <rect class="store" x="30" y="116" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="136" text-anchor="start">adapter.json</text>
+  <text class="n" x="44" y="154" text-anchor="start">path in ROUTER_ADAPTER_CONFIG</text>
+  <rect class="store" x="30" y="172" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="192" text-anchor="start">HMAC key file</text>
+  <text class="n" x="44" y="210" text-anchor="start">adapter key_file · --key-file</text>
+  <rect class="store" x="30" y="228" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="248" text-anchor="start">catalogs/&lt;tenant&gt;.json</text>
+  <text class="n" x="44" y="266" text-anchor="start">--catalog-dir</text>
+  <rect class="store" x="30" y="284" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="304" text-anchor="start">denied-pairs.json</text>
+  <text class="n" x="44" y="322" text-anchor="start">--denied-pairs</text>
+  <rect class="store" x="30" y="340" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="360" text-anchor="start">Redis CA (PEM)</text>
+  <text class="n" x="44" y="378" text-anchor="start">--redis-tls-ca</text>
+  <rect class="store" x="30" y="396" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="416" text-anchor="start">classifier env_file</text>
+  <text class="n" x="44" y="434" text-anchor="start">TYPESAFE_API_KEY, CLOUDFLARE_*</text>
+  <rect class="store" x="30" y="452" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="472" text-anchor="start">~/.valar/config.json</text>
+  <text class="n" x="44" y="490" text-anchor="start">VALAR_SSO_FILE (directory mount)</text>
+  <rect class="store" x="30" y="508" width="370" height="46" rx="6"/>
+  <text class="m" x="44" y="528" text-anchor="start">~/.config/litellm-model-router/</text>
+  <text class="n" x="44" y="546" text-anchor="start">live override, virtual key files</text>
+  <rect class="litellm" x="600" y="60" width="320" height="46" rx="8"/>
+  <text class="tb" x="760.0" y="88.0" text-anchor="middle">LiteLLM proxy</text>
+  <rect class="litellm" x="600" y="116" width="320" height="102" rx="8"/>
+  <text class="tb" x="760.0" y="162.5" text-anchor="middle">Adapter</text>
+  <text class="n" x="760.0" y="181.5" text-anchor="middle">router_adapter.py in LiteLLM</text>
+  <rect class="router" x="600" y="228" width="320" height="270" rx="8"/>
+  <text class="tb" x="760.0" y="358.5" text-anchor="middle">Router sidecar</text>
+  <text class="n" x="760.0" y="377.5" text-anchor="middle">src/service/cmd/router</text>
+  <rect class="ext" x="600" y="508" width="320" height="46" rx="8" stroke-dasharray="6 4"/>
+  <text class="tb" x="760.0" y="536.0" text-anchor="middle">Docker Compose · launcher</text>
+  <path class="line" d="M400,83 C500,83 500,83 598,83" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,139 C500,139 500,160 598,160" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,195 C500,195 500,180 598,180" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,195 C500,195 500,250 598,250" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,251 C500,251 500,251 598,251" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,307 C500,307 500,307 598,307" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,363 C500,363 500,363 598,363" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,419 C500,419 500,419 598,419" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,475 C500,475 500,475 598,475" marker-end="url(#arrow)"/>
+  <path class="line" d="M400,531 C500,531 500,531 598,531" marker-end="url(#arrow)"/>
+</svg>

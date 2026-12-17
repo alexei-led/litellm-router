@@ -1,0 +1,348 @@
+{
+  "name": "recovered-continuation-auto",
+  "description": "A scoped continuation without a record keeps the alias and removes both thinking inputs.",
+  "refs": [
+    "§3",
+    "§7.3",
+    "§10",
+    "§11"
+  ],
+  "given": {
+    "catalog": {
+      "aliasDefaults": {
+        "router/auto": "route-small",
+        "router/pin-high": "route-big"
+      },
+      "candidateOrder": [
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "models": {
+        "route-small": {
+          "id": "route-small",
+          "gateway_model": "route-small",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "low": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "low"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-big": {
+          "id": "route-big",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "high": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "high"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        },
+        "route-other": {
+          "id": "route-other",
+          "gateway_model": "route-other",
+          "provider": "mock-b",
+          "domain": "mock-b",
+          "efforts": {
+            "medium": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "medium"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "low": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "medium": {
+          "model": "route-big",
+          "effort": "high"
+        },
+        "high": {
+          "model": "route-big",
+          "effort": "high"
+        }
+      },
+      "baselineTier": "micro",
+      "mode": "balanced",
+      "activityRouting": "off",
+      "rollout": {
+        "state": "live",
+        "engine": "auto"
+      },
+      "policy": {
+        "reviewEveryRequests": 4
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "holds": {
+        "rate_limit": "5m",
+        "overload": "5m",
+        "server": "2m",
+        "not_found": "60m"
+      },
+      "turn": {
+        "harnessPrefixes": [
+          "<system-reminder>",
+          "<command-name>",
+          "<local-command-stdout>",
+          "This session is being continued from a previous conversation"
+        ]
+      }
+    },
+    "state": null,
+    "classifier": "error"
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "Synthetic thinking",
+              "signature": "synthetic-signature"
+            },
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "thinking_chars": 18,
+        "tool_use_chars": 20,
+        "tool_result_chars": 4,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "signature_sha256": "4ed51b9d2e02750e452b66c5d787a07403c363bf0c1951e06b59c40a3075184e"
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_demo",
+                "name": "edit",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_demo",
+                "is_error": false,
+                "text": "Done"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit"
+          }
+        ],
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "low"
+        },
+        "tools_chars": 50
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": null,
+      "patch": [
+        {
+          "op": "remove",
+          "path": "/thinking"
+        },
+        {
+          "op": "remove",
+          "path": "/output_config/effort"
+        }
+      ],
+      "history": [
+        {
+          "op": "strip_thinking",
+          "ordinals": [
+            1
+          ]
+        }
+      ],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

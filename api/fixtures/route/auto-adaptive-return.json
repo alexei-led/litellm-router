@@ -1,0 +1,289 @@
+{
+  "name": "auto-adaptive-return",
+  "description": "The lower median of two verify samples is two requests. This does not pay for a cold return; both the latest sample and the default would switch.",
+  "refs": [
+    "§7.3",
+    "§8",
+    "§10",
+    "§11"
+  ],
+  "given": {
+    "catalog": {
+      "models": {
+        "route-small": {
+          "id": "route-small",
+          "gateway_model": "route-small",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "low": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "low"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000,
+          "capability": {
+            "low": 1
+          },
+          "input": 10000,
+          "output": 1000,
+          "cacheRead": 2000
+        },
+        "route-big": {
+          "id": "route-big",
+          "gateway_model": "route-big",
+          "provider": "mock-a",
+          "domain": "mock-a",
+          "efforts": {
+            "high": {
+              "/thinking": {
+                "type": "adaptive"
+              },
+              "/output_config/effort": "high"
+            }
+          },
+          "billing": "credits",
+          "contextWindow": 100000,
+          "input": 1000,
+          "output": 0,
+          "cacheRead": 1000,
+          "capability": {
+            "high": 1
+          }
+        }
+      },
+      "routes": {
+        "micro": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "low": {
+          "model": "route-small",
+          "effort": "low"
+        },
+        "medium": {
+          "model": "route-big",
+          "effort": "high"
+        },
+        "high": {
+          "model": "route-big",
+          "effort": "high"
+        }
+      },
+      "baselineTier": "low",
+      "mode": "balanced",
+      "activityRouting": "off",
+      "rollout": {
+        "state": "live",
+        "engine": "auto"
+      },
+      "policy": {
+        "adaptiveEconomics": true
+      },
+      "state": {
+        "scopeTtl": "4h",
+        "pendingTtl": "10m"
+      },
+      "turn": {},
+      "aliasDefaults": {
+        "router/auto": "route-small"
+      },
+      "candidateOrder": [
+        "route-small",
+        "route-big"
+      ],
+      "cache": {
+        "mode": "explicit",
+        "effortScope": "separate"
+      }
+    },
+    "state": {
+      "n": 10,
+      "auto": {
+        "demand": 1,
+        "headroom": false,
+        "demandCause": "classifier",
+        "routedDemand": 1,
+        "seq": 7,
+        "mode": null,
+        "cat": null,
+        "cc": null,
+        "ce": null,
+        "act": null,
+        "be": false,
+        "fb": null,
+        "ep": null,
+        "obs": 7,
+        "tmp": null,
+        "horizon": {
+          "count": 0,
+          "samples": {
+            "verify": [2, 12]
+          }
+        }
+      },
+      "pin": {
+        "m": "route-small",
+        "e": "low",
+        "p": "mock-a",
+        "d": "mock-a",
+        "seq": 7,
+        "tier": "low"
+      },
+      "vote": {
+        "l": [],
+        "reset_n": 0,
+        "t": 4,
+        "m": 1,
+        "dwell": 9,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "cache": {
+        "mock-a/route-small//low": {
+          "at": 1700000000000,
+          "reads": 6,
+          "in": 6,
+          "out": 32
+        }
+      }
+    },
+    "classifier": {
+      "rating": {
+        "tier": "low",
+        "act": "docs",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "phase": {
+          "choice": "verify",
+          "p": 0.6
+        }
+      }
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "new_ask"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": null
+  }
+}

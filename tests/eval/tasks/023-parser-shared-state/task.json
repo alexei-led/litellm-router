@@ -1,0 +1,11 @@
+{
+  "id": "023-parser-shared-state",
+  "title": "Fix state leaking between parser calls",
+  "activity": "debug",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "A fix that always allocates a fresh dict looks right but drops entries when the caller supplies an explicit accumulator."
+}

@@ -1,0 +1,58 @@
+{
+  "fields": [
+    "model_id",
+    "m_accuracy",
+    "reasoning_effort"
+  ],
+  "rows": [
+    {
+      "model_id": "reference",
+      "reasoning_effort": "max",
+      "m_accuracy": 20,
+      "submission_date": "2026-12-03",
+      "role": "reference"
+    },
+    {
+      "model_id": "reference",
+      "reasoning_effort": "none",
+      "m_accuracy": 20,
+      "submission_date": "2026-12-03",
+      "role": "reference"
+    },
+    {
+      "model_id": "openai/gpt-6.3-astra",
+      "reasoning_effort": "max",
+      "m_accuracy": 60,
+      "submission_date": "2026-12-03",
+      "role": "router"
+    },
+    {
+      "model_id": "openai/gpt-6.3-astra",
+      "reasoning_effort": "none",
+      "m_accuracy": 99,
+      "submission_date": "2026-12-03",
+      "role": "router"
+    },
+    {
+      "model_id": "anthropic/glm-5.3",
+      "reasoning_effort": "max",
+      "m_accuracy": 61,
+      "submission_date": "2026-12-03",
+      "role": "router"
+    },
+    {
+      "model_id": "zai/glm-5.3",
+      "reasoning_effort": "max",
+      "m_accuracy": 55,
+      "submission_date": "2026-12-03",
+      "role": "router"
+    },
+    {
+      "model_id": "zai/glm-5.3",
+      "reasoning_effort": "max",
+      "m_accuracy": 90,
+      "submission_date": "2026-12-01",
+      "role": "router"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="deadline-title deadline-desc">
+  <title id="deadline-title">Route time budget: how long a new ask can wait for classifier advice</title>
+  <desc id="deadline-desc">Time runs left to right from the moment the adapter sends POST /v1/route. The adapter gives up after 420 ms (contract section 4) and serves the alias default unchanged. The server ends each request at 410 ms (server request timeout, package server). The flow budget is 400 ms (flow budget, package flow) less a 5 ms reply margin. On a new ask the flow waits for the classifier for at most the smaller of classifier.deadlineMs from the catalog and the time left after a reserve for the remaining state store calls (25 ms each) and the 5 ms reply margin (Flow.awaitRating and Flow.waitRoom, package flow). Advice that arrives in time is used for this decision. Advice that arrives later does not change the reply: after successful settlement, an eligible continuation on the same lineage can use it with reason late_rating. In local check L6 (PR #88), four live classifier calls hit the wait limit at 300, 338, 338 and 340 ms; their advice arrived late and was stored. The bar lengths after the classifier wait are illustrations, because the reserve depends on the number of store calls left.</desc>
+  <style>
+    .t { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; }
+    .tb { fill: #182230; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; }
+    .n { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; }
+    .m { fill: #344054; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+    .cap { fill: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .05em; }
+    .line { stroke: #344054; stroke-width: 2; fill: none; }
+    .side { stroke: #344054; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    .life { stroke: #98A2B3; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .group { fill: none; stroke: #667085; stroke-width: 1; stroke-dasharray: 3 3; }
+    .num { fill: #FFFFFF; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; }
+    .router { stroke: #0B6E6E; fill: #E6F4F4; stroke-width: 1.5; }
+    .router-s { stroke: #0B6E6E; fill: none; stroke-width: 2; }
+    .router-f { fill: #0B6E6E; }
+    .router-tx { fill: #0B6E6E; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .litellm { stroke: #1D4ED8; fill: #E8EFFD; stroke-width: 1.5; }
+    .litellm-s { stroke: #1D4ED8; fill: none; stroke-width: 2; }
+    .litellm-f { fill: #1D4ED8; }
+    .litellm-tx { fill: #1D4ED8; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ext { stroke: #B45309; fill: #FEF3E2; stroke-width: 1.5; }
+    .ext-s { stroke: #B45309; fill: none; stroke-width: 2; }
+    .ext-f { fill: #B45309; }
+    .ext-tx { fill: #B45309; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .store { stroke: #475467; fill: #F2F4F7; stroke-width: 1.5; }
+    .store-s { stroke: #475467; fill: none; stroke-width: 2; }
+    .store-f { fill: #475467; }
+    .store-tx { fill: #475467; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .fault { stroke: #B42318; fill: #FDECEA; stroke-width: 1.5; }
+    .fault-s { stroke: #B42318; fill: none; stroke-width: 2; }
+    .fault-f { fill: #B42318; }
+    .fault-tx { fill: #B42318; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .ok { stroke: #067647; fill: #ECFDF3; stroke-width: 1.5; }
+    .ok-s { stroke: #067647; fill: none; stroke-width: 2; }
+    .ok-f { fill: #067647; }
+    .ok-tx { fill: #067647; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+    .plain { stroke: #98A2B3; fill: #FFFFFF; stroke-width: 1.5; }
+    .plain-s { stroke: #98A2B3; fill: none; stroke-width: 2; }
+    .plain-f { fill: #98A2B3; }
+    .plain-tx { fill: #98A2B3; font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+
+    .cur { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .cur { animation: sweep 6s linear infinite; }
+      @keyframes sweep {
+        0% { opacity: 1; transform: translateX(0); }
+        90% { opacity: 1; transform: translateX(800px); }
+        100% { opacity: 0; transform: translateX(800px); }
+      }
+    }
+  </style>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#344054"/></marker></defs>
+  <rect x="1" y="1" width="958" height="448" rx="12" fill="#FFFFFF" stroke="#D0D5DD"/>
+  <text class="n" x="90" y="52" text-anchor="start">Adapter /v1/route timeout: 420 ms (contract §4)</text>
+  <rect class="litellm" x="90.0" y="60" width="800.0" height="24" rx="4"/>
+  <text class="n" x="90" y="110" text-anchor="start">Server request ceiling: 410 ms (package server)</text>
+  <rect class="router" x="90.0" y="118" width="781.0" height="24" rx="4"/>
+  <text class="n" x="90" y="168" text-anchor="start">Flow budget: 400 ms − 5 ms reply margin (package flow)</text>
+  <rect class="router" x="90.0" y="176" width="752.4" height="24" rx="4"/>
+  <text class="n" x="90" y="226" text-anchor="start">New ask: classifier wait = min(classifier.deadlineMs, time left − store reserve − 5 ms)</text>
+  <rect class="ext" x="90.0" y="234" width="499.0" height="24" rx="4"/>
+  <rect class="store" x="589.0" y="234" width="243.89999999999998" height="24" rx="4"/>
+  <rect class="fault" x="832.9" y="234" width="9.5" height="24" rx="1"/>
+  <text class="n" x="339.5" y="251" text-anchor="middle">wait for advice (illustration)</text>
+  <text class="n" x="711.0" y="251" text-anchor="middle">N × 25 ms store calls</text>
+  <text class="m" x="90" y="278" text-anchor="start">Flow.awaitRating · Flow.waitRoom · store timeout 25 ms per call</text>
+  <circle class="ok-f" cx="299.5" cy="330" r="6"/>
+  <text class="ok-tx" x="311.5" y="335" text-anchor="start">advice in time → used now</text>
+  <circle class="fault-f" cx="589.0" cy="330" r="6"/>
+  <text class="fault-tx" x="601.0" y="335" text-anchor="start">late → eligible only after settlement</text>
+  <path class="side" d="M90.0,362 H890.0" stroke-dasharray="none"/>
+  <path class="side" d="M90.0,357 V367" stroke-dasharray="none"/>
+  <text class="m" x="90.0" y="382" text-anchor="middle">0 ms</text>
+  <path class="side" d="M280.5,357 V367" stroke-dasharray="none"/>
+  <text class="m" x="280.5" y="382" text-anchor="middle">100 ms</text>
+  <path class="side" d="M471.0,357 V367" stroke-dasharray="none"/>
+  <text class="m" x="471.0" y="382" text-anchor="middle">200 ms</text>
+  <path class="side" d="M661.4,357 V367" stroke-dasharray="none"/>
+  <text class="m" x="661.4" y="382" text-anchor="middle">300 ms</text>
+  <path class="side" d="M871.0,357 V367" stroke-dasharray="none"/>
+  <path class="side" d="M890.0,357 V367" stroke-dasharray="none"/>
+  <text class="m" x="890.0" y="382" text-anchor="middle">420 ms</text>
+  <path class="cur fault-s" d="M90.0,40 V362"/>
+  <text class="n" x="90" y="418" text-anchor="start">Local L6 (PR #88): four live classifiers hit the wait at 300, 338, 338 and 340 ms; their advice arrived late.</text>
+  <text class="n" x="90" y="436" text-anchor="start">Widths after the wait are illustrations: the reserve depends on how many store calls are left.</text>
+</svg>

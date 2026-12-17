@@ -1,0 +1,20 @@
+{
+  "name": "attempt-invalid-depth",
+  "request": {
+    "method": "POST",
+    "path": "/v1/attempt",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "b94079bc6e571ea658df2ccc235ec4061041c6781f12b46b114c43970cc66475"
+    },
+    "body": "{\"receipt\":\"AQABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4fAYvP5WgAcACAAAAAAAAAAAGLz-VoAHAAgAAAAAAAAAP-3LqYdlQyEAt0ZW5hbnQtdGVzdMrxnmylJrq5RlkAjJsjbEw\",\"model_group\":\"route-small\",\"model_id\":\"deployment-test\",\"fallback_depth\":0,\"status\":500,\"error_class\":\"server\"}"
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 400,
+    "error": "invalid_request"
+  }
+}

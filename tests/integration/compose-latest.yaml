@@ -1,0 +1,9 @@
+# Latest stable release in the D54 matrix; the base file keeps the minimum pin.
+x-proxy-image: &proxy-image ghcr.io/berriai/litellm:v1.113.4@sha256:81d3e9bd0f7f2009b8da0fcf2c047f8b83b1dabbd040e62db613cb43ea597bed
+services:
+  litellm-1:
+    image: *proxy-image
+  litellm-2:
+    image: *proxy-image
+  migrate:
+    image: *proxy-image

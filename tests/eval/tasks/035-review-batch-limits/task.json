@@ -1,0 +1,11 @@
+{
+  "id": "035-review-batch-limits",
+  "title": "Review batch size boundaries",
+  "activity": "review",
+  "expectedTier": "low",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "answer-json",
+  "notes": "A shortened range drops the last full batch as well as any remainder."
+}

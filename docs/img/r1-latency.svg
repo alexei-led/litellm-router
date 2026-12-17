@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+  <title id="title">Added p95 latency at two request rates, 2026-12-12</title>
+  <desc id="desc">Both runs at 50 requests per second met all latency limits. At 200 requests per second, both runs exceeded the continuation and review limits. Only the first run exceeded the new ask time limit. Neither run had full decision coverage at 200 requests per second. That load is report only on this host. The horizontal axis shows milliseconds on a logarithmic scale. Each dashed line marks a strict upper limit. The table gives exact values and coverage verdicts.</desc>
+  <style>
+    text { font: 14px system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #182230 }
+    .heading { font-size: 20px; font-weight: 600 }
+    .label { font-weight: 600 }
+    .unit { font-size: 13px; fill: #475467 }
+    .value { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-anchor: end }
+    .first { fill: #0B6E6E }
+    .second { fill: #1D4ED8 }
+    .limit { fill: #B42318; font-size: 13px; font-weight: 600 }
+  </style>
+  <rect x="1" y="1" width="958" height="478" rx="12" fill="#fff" stroke="#D0D5DD"/>
+  <text x="26" y="34" class="heading">Added latency at the 95th percentile</text>
+  <text x="26" y="58" class="unit">Milliseconds · logarithmic scale · lower is better</text>
+  <path d="M533 49v12" stroke="#B42318" stroke-width="2" stroke-dasharray="4 2"/>
+  <text class="limit" x="544" y="59">R1 limit</text>
+  <circle cx="767" cy="54" r="5" class="first"/>
+  <text x="780" y="59" class="label">Run 1</text>
+  <rect x="872" y="49" width="10" height="10" class="second"/>
+  <text x="890" y="59" class="label">Run 2</text>
+  <rect x="14" y="201" width="932" height="109" rx="8" fill="#F5F7FA"/>
+  <path d="M208 95V420" stroke="#D0D5DD"/>
+  <text x="208" y="87" class="unit" text-anchor="middle">5</text>
+  <path d="M282.66 95V420" stroke="#D0D5DD"/>
+  <text x="282.66" y="87" class="unit" text-anchor="middle">10</text>
+  <path d="M357.31 95V420" stroke="#D0D5DD"/>
+  <text x="357.31" y="87" class="unit" text-anchor="middle">20</text>
+  <path d="M456 95V420" stroke="#D0D5DD"/>
+  <text x="456" y="87" class="unit" text-anchor="middle">50</text>
+  <path d="M530.66 95V420" stroke="#D0D5DD"/>
+  <text x="530.66" y="87" class="unit" text-anchor="middle">100</text>
+  <path d="M605.31 95V420" stroke="#D0D5DD"/>
+  <text x="605.31" y="87" class="unit" text-anchor="middle">200</text>
+  <path d="M704 95V420" stroke="#D0D5DD"/>
+  <text x="704" y="87" class="unit" text-anchor="middle">500</text>
+  <g transform="translate(0 115)">
+    <text x="26" y="0" class="label">Continuation</text>
+    <text x="282.66" y="0" class="limit" text-anchor="middle">&lt; 10 ms</text>
+    <path d="M282.66 8V77" stroke="#B42318" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="26" y="34" class="unit">50/s · local gate</text>
+    <path d="M208 29H704" stroke="#D0D5DD" stroke-dasharray="2 4"/>
+    <circle cx="262.5" cy="24" r="5" class="first"/>
+    <rect x="233.81" y="29" width="10" height="10" class="second"/>
+    <text x="818" y="34" class="value">8.293</text>
+    <text x="930" y="34" class="value">6.656</text>
+    <text x="26" y="67" class="unit">200/s · report only</text>
+    <path d="M208 62H704" stroke="#D0D5DD" stroke-dasharray="2 4"/>
+    <circle cx="641.04" cy="57" r="5" class="first"/>
+    <rect x="364.01" y="62" width="10" height="10" class="second"/>
+    <text x="818" y="67" class="value">278.674</text>
+    <text x="930" y="67" class="value">22.295</text>
+  </g>
+  <g transform="translate(0 225)">
+    <text x="26" y="0" class="label">Review pass</text>
+    <text x="326.33" y="0" class="limit" text-anchor="middle">&lt; 15 ms</text>
+    <path d="M326.33 8V77" stroke="#B42318" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="26" y="34" class="unit">50/s · local gate</text>
+    <path d="M208 29H704" stroke="#D0D5DD" stroke-dasharray="2 4"/>
+    <circle cx="270.51" cy="24" r="5" class="first"/>
+    <rect x="240.99" y="29" width="10" height="10" class="second"/>
+    <text x="818" y="34" class="value">8.934</text>
+    <text x="930" y="34" class="value">7.115</text>
+    <text x="26" y="67" class="unit">200/s · report only</text>
+    <path d="M208 62H704" stroke="#D0D5DD" stroke-dasharray="2 4"/>
+    <circle cx="643.57" cy="57" r="5" class="first"/>
+    <rect x="382.03" y="62" width="10" height="10" class="second"/>
+    <text x="818" y="67" class="value">285.301</text>
+    <text x="930" y="67" class="value">26.356</text>
+  </g>
+  <g transform="translate(0 335)">
+    <text x="26" y="0" class="label">New ask</text>
+    <text x="665.58" y="0" class="limit" text-anchor="middle">&lt; 350 ms</text>
+    <path d="M665.58 8V77" stroke="#B42318" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="26" y="34" class="unit">50/s · local gate</text>
+    <path d="M208 29H704" stroke="#D0D5DD" stroke-dasharray="2 4"/>
+    <circle cx="604.95" cy="24" r="5" class="first"/>
+    <rect x="599.72" y="29" width="10" height="10" class="second"/>
+    <text x="818" y="34" class="value">199.339</text>
+    <text x="930" y="34" class="value">198.912</text>
+    <text x="26" y="67" class="unit">200/s · report only</text>
+    <path d="M208 62H704" stroke="#D0D5DD" stroke-dasharray="2 4"/>
+    <circle cx="677.34" cy="57" r="5" class="first"/>
+    <rect x="606.21" y="62" width="10" height="10" class="second"/>
+    <text x="818" y="67" class="value">390.360</text>
+    <text x="930" y="67" class="value">211.256</text>
+  </g>
+  <path d="M26 436H934" stroke="#D0D5DD"/>
+  <text x="26" y="462" class="unit">At 200 requests/s, both runs lacked full decision coverage. Timing alone cannot establish a pass.</text>
+</svg>

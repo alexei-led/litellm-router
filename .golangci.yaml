@@ -1,0 +1,25 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - nilerr
+    - contextcheck
+    - noctx
+    - bodyclose
+    - gosec
+    - copyloopvar
+  settings:
+    staticcheck:
+      checks: ["all", "-QF*"] # Keep quick fixes advisory, as in standalone staticcheck.
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/alexei-led/litellm-model-router/service
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

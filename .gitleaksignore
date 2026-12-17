@@ -1,0 +1,3 @@
+# Synthetic test key in the rating masking fixture. Verified with a full-history
+# scan: this is the only finding (gitleaks git --redact).
+b53079ec936c985b5c51882222c7d32679e7841b:service/internal/rating/rating_test.go:private-key:164

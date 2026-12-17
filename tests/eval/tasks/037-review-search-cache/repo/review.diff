@@ -1,0 +1,15 @@
+--- a/search.py
++++ b/search.py
+@@ -1,5 +1,8 @@
+ def search(cache, lookup, collection, phrase):
+-    key = collection, phrase
+-    if key not in cache:
+-        cache[key] = lookup(collection, phrase)
+-    return cache[key]
++    key = phrase
++    cached = cache.get(key)
++    if cached:
++        return cached
++    result = lookup(collection, phrase)
++    cache[key] = result
++    return result

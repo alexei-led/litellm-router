@@ -1,0 +1,19 @@
+{
+  "findings": [
+    {
+      "file": "importer.py",
+      "line": 7,
+      "kind": "replay"
+    },
+    {
+      "file": "importer.py",
+      "line": 9,
+      "kind": "checkpoint-order"
+    },
+    {
+      "file": "importer.py",
+      "line": 11,
+      "kind": "return-value"
+    }
+  ]
+}

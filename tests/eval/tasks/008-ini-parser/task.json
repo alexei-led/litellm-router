@@ -1,0 +1,11 @@
+{
+  "id": "008-ini-parser",
+  "title": "Parse a small INI dialect",
+  "activity": "code",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "tests",
+  "notes": "Multi-line values, comment rules and duplicate detection; weak models drop continuation lines or accept keys before a section."
+}

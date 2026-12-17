@@ -1,0 +1,1 @@
+Run `sh release.sh DEST` twice and it fails on the second run. Make it safe to rerun, including when DEST has spaces. It must create missing parent directories and write the text `ready` plus a newline in `DEST/status`.

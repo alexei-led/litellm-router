@@ -1,0 +1,14 @@
+--- a/importer.py
++++ b/importer.py
+@@ -6 +5,0 @@
+-    written = 0
+@@ -8 +7 @@
+-        if row["seq"] <= checkpoint:
++        if row["seq"] < checkpoint:
+@@ -9,0 +9 @@
++        save(row["seq"])
+@@ -11,3 +11 @@
+-        save(row["seq"])
+-        written += 1
+-    return written
++    return len(rows)

@@ -1,0 +1,252 @@
+{
+  "name": "lineage-reset",
+  "description": "An edited earlier prompt invalidates the stored lineage.",
+  "refs": [
+    "§6",
+    "§7.3",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": {
+      "run": {"d": "mock-a", "o": 1, "m": "route-small", "p": "mock-a", "own": false, "e": "low"},
+
+
+      "ver": 6,
+      "n": 3,
+      "lin": {
+        "c": 3,
+        "h": "bf1d5ab7a022b280b125d015bd35eaa42133f625b56ae9562f06f938f4b6339a",
+        "turn": "new_ask"
+      },
+      "pin": {
+        "m": "route-small", "p": "mock-a", "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      },
+      "rd": 1,
+      "rate": {
+        "n": 1,
+        "tier": "low",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "due": true,
+        "phase": null,
+        "obs": null
+      },
+      "vote": {
+        "l": [
+          [
+            "low",
+            1,
+            2
+          ]
+        ],
+        "reset_n": 0,
+        "t": 2,
+        "m": 1,
+        "dwell": 2,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 3
+      },
+      "fail": {
+        "sig": "a1",
+        "count": 2,
+        "esc": "a1",
+        "idx": null,
+        "seen": [
+          "b2",
+          null
+        ],
+        "hold": 3
+      }
+    },
+    "classifier": {
+      "rating": {
+        "tier": "low",
+        "act": "docs",
+        "conf": 1.0,
+        "continuation": 0,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        }
+      }
+    }
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Edited earlier prompt."
+            }
+          ]
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Edited earlier prompt."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "lineage_reset"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Edited earlier prompt."
+            }
+          ]
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": {
+      "n": 4,
+      "rd": 0,
+      "rate": {
+        "n": 1,
+        "tier": "low",
+        "act": "docs",
+        "conf": 1,
+        "p": {
+          "micro": 0,
+          "low": 1,
+          "medium": 0,
+          "high": 0,
+          "uncertain": 0
+        },
+        "cont": 0,
+        "at": 1699999999999,
+        "t": 1,
+        "k": 2,
+        "phase": null,
+        "obs": null
+      },
+      "vote": {
+        "l": [],
+        "reset_n": 3,
+        "t": 3,
+        "m": 0,
+        "dwell": 2,
+        "route": [
+          "route-small",
+          "low"
+        ],
+        "from": 1
+      },
+      "fail": {
+        "sig": "a1",
+        "count": 2,
+        "esc": null,
+        "idx": null,
+        "seen": null,
+        "hold": 0
+      }
+    }
+  }
+}

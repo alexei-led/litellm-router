@@ -1,0 +1,20 @@
+{
+  "name": "size-before-auth",
+  "request": {
+    "method": "POST",
+    "path": "/v1/outcome",
+    "headers": {
+      "content-type": "application/json",
+      "x-router-contract": "2",
+      "x-router-ts": "1700000000000",
+      "x-router-sig": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "body_size": 65537
+  },
+  "key": "test-key-not-secret",
+  "now_ms": 1700000000000,
+  "expect": {
+    "status": 413,
+    "error": "too_large"
+  }
+}

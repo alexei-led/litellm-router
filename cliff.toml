@@ -1,0 +1,33 @@
+[changelog]
+header = "# Changelog\n\n"
+body = """
+{% set label = version | default(value="Unreleased") -%}
+## {{ label }}{% if version %} ({{ timestamp | date(format="%Y-%m-%d") }}){% endif %}
+{#- An annotated tag carries hand-written highlights; a message equal to the tag name adds nothing. #}
+{% if message and message | trim != version %}
+{{ message | trim }}
+{% endif %}
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ label }}: {{ group }}
+{% for commit in commits %}
+- {{ commit.message | split(pat="\n") | first | trim }} (`{{ commit.id | truncate(length=7, end="") }}`)
+{%- endfor %}
+{% endfor %}
+
+"""
+trim = false
+postprocessors = [{ pattern = '\n{3,}', replace = "\n\n" }]
+
+[git]
+conventional_commits = true
+filter_unconventional = false
+split_commits = false
+filter_commits = false
+tag_pattern = '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+commit_parsers = [
+  { message = '^feat', group = "Features" },
+  { message = '^fix', group = "Fixes" },
+  { message = '^perf', group = "Performance" },
+  { message = '^docs', group = "Documentation" },
+  { message = '.*', group = "Other changes" },
+]

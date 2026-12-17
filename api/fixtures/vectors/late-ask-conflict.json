@@ -1,0 +1,51 @@
+[
+  {
+    "name": "late new ask, newer lease-busy begin",
+    "point": "new_ask",
+    "keep_lease": true,
+    "interleave": "busy",
+    "retain": true
+  },
+  {
+    "name": "late first ask of a replacement lineage",
+    "point": "lineage_reset",
+    "keep_lease": true,
+    "interleave": "busy",
+    "retain": true
+  },
+  {
+    "name": "on-time new ask, newer lease-busy begin",
+    "point": "new_ask",
+    "keep_lease": false,
+    "interleave": "busy",
+    "retain": false
+  },
+  {
+    "name": "review, newer lease-busy begin",
+    "point": "review",
+    "keep_lease": true,
+    "interleave": "busy",
+    "retain": false
+  },
+  {
+    "name": "late new ask, lineage reset",
+    "point": "new_ask",
+    "keep_lease": true,
+    "interleave": "reset",
+    "retain": false
+  },
+  {
+    "name": "late new ask, expired lease taken over",
+    "point": "new_ask",
+    "keep_lease": true,
+    "interleave": "takeover",
+    "retain": false
+  },
+  {
+    "name": "late new ask, newer decide without a lease",
+    "point": "new_ask",
+    "keep_lease": true,
+    "interleave": "explicit",
+    "retain": false
+  }
+]

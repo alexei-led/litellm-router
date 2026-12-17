@@ -1,0 +1,11 @@
+{
+  "id": "002-clamp",
+  "title": "Implement clamp with input validation",
+  "activity": "code",
+  "expectedTier": "micro",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 5,
+  "checkKind": "tests",
+  "notes": "Validation plus boundary behaviour; booleans are ints in Python and are a common miss."
+}

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "tool-order-ab",
+    "input": [
+      {
+        "type": "text",
+        "text": "ignored"
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_demo",
+        "name": "edit",
+        "input": {
+          "note": "synthetic"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_b",
+        "name": "edit",
+        "input": {
+          "note": "synthetic"
+        }
+      }
+    ],
+    "expect": "8a2bc36b45a778ffc453c563f4bc417e3871df3d6c59a4cb7b589581ee423094"
+  },
+  {
+    "name": "tool-order-ba",
+    "input": [
+      {
+        "type": "tool_use",
+        "id": "toolu_b",
+        "name": "edit",
+        "input": {
+          "note": "synthetic"
+        }
+      },
+      {
+        "type": "tool_use",
+        "id": "toolu_demo",
+        "name": "edit",
+        "input": {
+          "note": "synthetic"
+        }
+      }
+    ],
+    "expect": "9a1fdd6553a29fe0bebf402165234169090165fd7eb3af6d866013cedf631f88"
+  },
+  {
+    "name": "unicode-boundary",
+    "input": [
+      {
+        "type": "text",
+        "text": "ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+      },
+      {
+        "type": "text",
+        "text": "😀界"
+      }
+    ],
+    "expect": "55fe44116a3e16decbacc8b98118c31a6f1aa6f3c22218ee9cce22663ac9676b"
+  },
+  {
+    "name": "empty",
+    "input": [],
+    "expect": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "tool-ids-with-html-and-line-separator",
+    "input": [
+      {
+        "type": "tool_use",
+        "id": "a<>&"
+      },
+      {
+        "type": "tool_use",
+        "id": "b "
+      }
+    ],
+    "expect": "1748696f2a42a6aa1e68b55cee1ac029aece7c28b814822424d75a76e155a252"
+  }
+]

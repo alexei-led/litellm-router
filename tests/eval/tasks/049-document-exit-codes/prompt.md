@@ -1,0 +1,1 @@
+Bring the README exit-code table in line with `validate.py`. Keep the columns `Exit code | Meaning` and use `valid`, `missing file`, and `invalid data` for the meanings (order does not matter). Remove unused status codes from the table.

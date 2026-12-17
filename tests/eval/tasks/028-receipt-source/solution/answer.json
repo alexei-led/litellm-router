@@ -1,0 +1,5 @@
+{
+  "total": "675",
+  "price_source": "pricing.py:price_for",
+  "default_total": "690"
+}

@@ -1,0 +1,230 @@
+[
+  {
+    "name": "defaults micro pin-medium large",
+    "ref": "contract.md §10 Cross-provider moves",
+    "Old": {
+      "tier": "medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "outcome": "pinned",
+      "reason": "pin_model"
+    },
+    "New": {
+      "tier": "micro",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "outcome": "cash-gate",
+      "reason": "pin_model"
+    },
+    "OldEstimate": null,
+    "Comparison": {
+      "candidate": "medium",
+      "incumbent": "micro",
+      "minUsd": 0.11505,
+      "maxUsd": 4.8075,
+      "paybackTurns": null,
+      "outputTokens": 1500
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": false,
+          "FirstUSD": 0.03,
+          "SteadyUSD": 0.03,
+          "HorizonUSD": 0.15,
+          "ColdWriteUSD": 0
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 4.8,
+          "SteadyUSD": 0.12,
+          "HorizonUSD": 5.279999999999999,
+          "ColdWriteUSD": 4.8
+        },
+        "Known": true,
+        "SwitchTaxUSD": 4.77,
+        "DowngradeTaxUSD": 5.13
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "name": "defaults micro pin-high large",
+    "ref": "contract.md §10 Cross-provider moves",
+    "Old": {
+      "tier": "high",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "outcome": "pinned",
+      "reason": "pin_model"
+    },
+    "New": {
+      "tier": "micro",
+      "model": "claude-haiku-5-5",
+      "effort": "medium",
+      "outcome": "cash-gate",
+      "reason": "pin_model"
+    },
+    "OldEstimate": null,
+    "Comparison": {
+      "candidate": "high",
+      "incumbent": "micro",
+      "minUsd": 0.11505,
+      "maxUsd": 4.8075,
+      "paybackTurns": null,
+      "outputTokens": 1500
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": false,
+          "FirstUSD": 0.03,
+          "SteadyUSD": 0.03,
+          "HorizonUSD": 0.15,
+          "ColdWriteUSD": 0
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 4.8,
+          "SteadyUSD": 0.12,
+          "HorizonUSD": 5.279999999999999,
+          "ColdWriteUSD": 4.8
+        },
+        "Known": true,
+        "SwitchTaxUSD": 4.77,
+        "DowngradeTaxUSD": 5.13
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "name": "defaults low pin-medium large",
+    "ref": "contract.md §10 Cross-provider moves",
+    "Old": {
+      "tier": "medium",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "outcome": "pinned",
+      "reason": "pin_model"
+    },
+    "New": {
+      "tier": "low",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "outcome": "cash-gate",
+      "reason": "pin_model"
+    },
+    "OldEstimate": null,
+    "Comparison": {
+      "candidate": "medium",
+      "incumbent": "low",
+      "minUsd": 0.11505,
+      "maxUsd": 4.8075,
+      "paybackTurns": null,
+      "outputTokens": 1500
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": false,
+          "FirstUSD": 0.03,
+          "SteadyUSD": 0.03,
+          "HorizonUSD": 0.15,
+          "ColdWriteUSD": 0
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 4.8,
+          "SteadyUSD": 0.12,
+          "HorizonUSD": 5.279999999999999,
+          "ColdWriteUSD": 4.8
+        },
+        "Known": true,
+        "SwitchTaxUSD": 4.77,
+        "DowngradeTaxUSD": 5.13
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "name": "defaults low pin-high large",
+    "ref": "contract.md §10 Cross-provider moves",
+    "Old": {
+      "tier": "high",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh",
+      "outcome": "pinned",
+      "reason": "pin_model"
+    },
+    "New": {
+      "tier": "low",
+      "model": "claude-haiku-5-5",
+      "effort": "high",
+      "outcome": "cash-gate",
+      "reason": "pin_model"
+    },
+    "OldEstimate": null,
+    "Comparison": {
+      "candidate": "high",
+      "incumbent": "low",
+      "minUsd": 0.11505,
+      "maxUsd": 4.8075,
+      "paybackTurns": null,
+      "outputTokens": 1500
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": false,
+          "FirstUSD": 0.03,
+          "SteadyUSD": 0.03,
+          "HorizonUSD": 0.15,
+          "ColdWriteUSD": 0
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 4.8,
+          "SteadyUSD": 0.12,
+          "HorizonUSD": 5.279999999999999,
+          "ColdWriteUSD": 4.8
+        },
+        "Known": true,
+        "SwitchTaxUSD": 4.77,
+        "DowngradeTaxUSD": 5.13
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  }
+]

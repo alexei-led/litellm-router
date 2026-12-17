@@ -1,0 +1,259 @@
+{
+  "name": "continuation",
+  "description": "A tool result extends the recorded prefix and uses the pin.",
+  "refs": [
+    "§6",
+    "§7.3",
+    "§9"
+  ],
+  "given": {
+    "catalog": "../catalog.json",
+    "state": {
+      "run": {
+        "d": "mock-a",
+        "o": 1,
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low"
+      },
+      "ver": 1,
+      "n": 1,
+      "lin": {
+        "c": 1,
+        "h": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "turn": "new_ask"
+      },
+      "pin": {
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      },
+      "rd": 0
+    },
+    "classifier": null
+  },
+  "input": {
+    "identity": {
+      "tenant": "tenant-test",
+      "group": "group-test",
+      "principal": "user-test",
+      "session": "session-test",
+      "child": "main"
+    },
+    "requested_model": "router/auto",
+    "allowed_models": [
+      "router/auto",
+      "route-small",
+      "route-big",
+      "route-other"
+    ],
+    "body": {
+      "model": "router/auto",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "headers": {
+      "X-Claude-Code-Session-Id": "session-test"
+    }
+  },
+  "expect": {
+    "projection": {
+      "attempt_id": "<uuid7>",
+      "call_id": null,
+      "protocol": "anthropic-messages",
+      "requested_model": "router/auto",
+      "identity": {
+        "tenant": "tenant-test",
+        "group": "group-test",
+        "principal": "user-test",
+        "session": "session-test",
+        "child": "main"
+      },
+      "allowed_models": [
+        "router/auto",
+        "route-small",
+        "route-big",
+        "route-other"
+      ],
+      "request": {
+        "tool_use_chars": 20,
+        "tool_result_chars": 4,
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Summarize the example."
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_demo",
+                "name": "edit",
+                "act": "read"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_demo",
+                "is_error": false,
+                "text": "Done"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit"
+          }
+        ],
+        "tools_chars": 50
+      }
+    },
+    "reply": {
+      "decision_id": "<uuid7>",
+      "model": "route-small",
+      "patch": [
+        {
+          "op": "set",
+          "path": "/thinking",
+          "value": {
+            "type": "adaptive"
+          }
+        },
+        {
+          "op": "set",
+          "path": "/output_config/effort",
+          "value": "low"
+        }
+      ],
+      "history": [],
+      "fallbacks": [],
+      "receipt": "<receipt>",
+      "reason": "pinned"
+    },
+    "applied": {
+      "model": "route-small",
+      "max_tokens": 32,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summarize the example."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "tool_use",
+              "id": "toolu_demo",
+              "name": "edit",
+              "input": {
+                "note": "synthetic"
+              }
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "tool_use_id": "toolu_demo",
+              "is_error": false,
+              "content": "Done"
+            }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "edit",
+          "input_schema": {
+            "type": "object"
+          }
+        }
+      ],
+      "thinking": {
+        "type": "adaptive"
+      },
+      "output_config": {
+        "effort": "low"
+      }
+    },
+    "reject_check": null,
+    "state_after": {
+      "n": 2,
+      "pin": {
+        "m": "route-small",
+        "p": "mock-a",
+        "own": false,
+        "e": "low",
+        "d": "mock-a",
+        "seq": 1,
+        "tier": "low"
+      }
+    }
+  }
+}

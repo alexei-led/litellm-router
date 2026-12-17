@@ -1,0 +1,11 @@
+{
+  "id": "037-review-search-cache",
+  "title": "Review search cache semantics",
+  "activity": "review",
+  "expectedTier": "medium",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 20,
+  "checkKind": "answer-json",
+  "notes": "A positive result looks cached; collection scoping and empty hits regress independently."
+}

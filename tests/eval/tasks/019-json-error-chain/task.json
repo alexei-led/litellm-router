@@ -1,0 +1,14 @@
+{
+  "id": "019-json-error-chain",
+  "title": "Preserve the cause of a JSON error",
+  "activity": "debug",
+  "expectedTier": "low",
+  "turns": 2,
+  "language": "python",
+  "timeLimitMinutes": 10,
+  "checkKind": "tests",
+  "notes": "Exception chaining and actionable messages; catching too broadly throws away the decoder's line and column.",
+  "followups": [
+    "Use the `ConfigError` class from `configerr.py` for the invalid-JSON case instead of `ValueError`, and keep the original cause and the line/column message."
+  ]
+}

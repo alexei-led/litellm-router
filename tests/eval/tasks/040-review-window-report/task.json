@@ -1,0 +1,11 @@
+{
+  "id": "040-review-window-report",
+  "title": "Review the daily window report",
+  "activity": "review",
+  "expectedTier": "high",
+  "turns": 1,
+  "language": "python",
+  "timeLimitMinutes": 30,
+  "checkKind": "answer-json",
+  "notes": "UTC-aware comparisons still work, but UTC bucketing breaks separately at offset midnight; the set hides repeats."
+}

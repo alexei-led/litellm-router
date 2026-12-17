@@ -1,0 +1,5075 @@
+[
+  {
+    "Name": "first quality startup at zero and one has distinct persisted decision and replay reasons",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 4,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 0,
+      "DemandOutcome": "same-demand",
+      "Requirement": 0.5,
+      "Accept": 0
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 0,
+      "DemandOutcome": "same-demand",
+      "Requirement": 0.5,
+      "Accept": 0
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "first quality startup at zero and one has distinct persisted decision and replay reasons",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 8,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 0,
+      "DemandOutcome": "same-demand",
+      "Requirement": 0.5,
+      "Accept": 0
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 0,
+      "DemandOutcome": "same-demand",
+      "Requirement": 0.5,
+      "Accept": 0
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "first quality startup at zero and one has distinct persisted decision and replay reasons",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 13,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "first quality startup at zero and one has distinct persisted decision and replay reasons",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 17,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "manual prefix preserves first startup but off/on after routing cannot reuse it, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 11,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "manual prefix preserves first startup but off/on after routing cannot reuse it, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 15,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "valid persisted auto state and unknown first incumbent never manufacture startup after Mod reload",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "clear creates a new eligible history; compaction does not, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 18,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "clear creates a new eligible history; compaction does not, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 21,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 15,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 17,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 19,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 20,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 22,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 23,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 36,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "max",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 37,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "real mode and catalog edits before or during pins remain explicit choices in live auto and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 41,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "first cap-zero low .57 uses startup mass one but fresh micro .95 still stays, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 7,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "first cap-zero low .57 uses startup mass one but fresh micro .95 still stays, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 8,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "tax or cash blocks consume the only startup chance without a second-turn retry, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 11,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "upgrade-pending",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0027,
+          "ColdWriteUSD": 0.0027
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0027,
+          "ColdWriteUSD": 0.0027
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.002673,
+        "DowngradeTaxUSD": 0.002673
+      },
+      "TaxUSD": 0.002673,
+      "Threshold": 1.0007976358388058,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.002808,
+          "ColdWriteUSD": 0.0027
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.002808,
+          "ColdWriteUSD": 0.0027
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 1,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "tax or cash blocks consume the only startup chance without a second-turn retry, live and replay",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 14,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "low",
+      "Outcome": "upgrade-pending",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0027,
+          "ColdWriteUSD": 0.0027
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0027,
+          "ColdWriteUSD": 0.0027
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.002673,
+        "DowngradeTaxUSD": 0.002673
+      },
+      "TaxUSD": 0.002673,
+      "Threshold": 1.0007976358388058,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.002808,
+          "ColdWriteUSD": 0.0027
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0027,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.002808,
+          "ColdWriteUSD": 0.0027
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 1,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "a rejected decision CAS does not consume first-routed eligibility",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "a rejected decision CAS does not consume first-routed eligibility",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "lazy turn.start loads validated profile and project mode before freezing automatic config",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "sonnet",
+      "Model": "claude-sonnet-5-5",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 2,
+      "DemandOutcome": "upgrade",
+      "Requirement": 2.5,
+      "Accept": 2
+    },
+    "New": {
+      "Alias": "sonnet",
+      "Model": "claude-sonnet-5-5",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 2,
+      "DemandOutcome": "upgrade",
+      "Requirement": 2.5,
+      "Accept": 2
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.036,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.036,
+          "ColdWriteUSD": 0.036
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.03591,
+        "DowngradeTaxUSD": 0.03915
+      },
+      "TaxUSD": 0.03591,
+      "Threshold": 0.7600511279879084,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.036,
+          "SteadyUSD": 0.0009,
+          "HorizonUSD": 0.039599999999999996,
+          "ColdWriteUSD": 0.036
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "lazy initialization failure stays unavailable/native without resetting persisted auto to default table",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "Mod reload without session.start loads the auto profile before continuation and next turn",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.00135,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.0013230000000000002,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0.0013230000000000002,
+      "Threshold": 0.7503958525740889,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.00135,
+          "SteadyUSD": 0.000027,
+          "HorizonUSD": 0.001458,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "Mod reload without session.start loads the auto profile before continuation and next turn",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 2,
+    "Old": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "flash",
+      "Model": "deepseek-flash[1m]",
+      "Effort": "high",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001356,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.00135
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001356,
+          "SteadyUSD": 0.000033,
+          "HorizonUSD": 0.001488,
+          "ColdWriteUSD": 0.00135
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "session reload fences an in-flight table answer before a new automatic decision",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0722,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07118999999999999,
+        "DowngradeTaxUSD": 0.07900499999999999
+      },
+      "TaxUSD": 0.07118999999999999,
+      "Threshold": 0.7686951802377493,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0.002,
+          "HorizonUSD": 0.0802,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "same-turn config reload into auto cannot retain a table route or table-shaped decision row",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "upgrade",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "upgrade",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0722,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07118999999999999,
+        "DowngradeTaxUSD": 0.07900499999999999
+      },
+      "TaxUSD": 0.07118999999999999,
+      "Threshold": 0.7686951802377493,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0.002,
+          "HorizonUSD": 0.0802,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "auto opt-in sends the catalog target model and effort, not the high route table",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "a catalog with no declared capability warns once that auto falls back to the cheapest",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "upgrade",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "upgrade",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "the unknown-capability notice comes again in a new session, as the flag is per session",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "upgrade",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "low",
+      "Outcome": "upgrade",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "mode changes only auto requirement, never table routes or policy patches",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 2,
+      "DemandOutcome": "upgrade",
+      "Requirement": 1.5,
+      "Accept": 2
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 2,
+      "DemandOutcome": "upgrade",
+      "Requirement": 1.5,
+      "Accept": 2
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.75,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0.00009,
+          "HorizonUSD": 0.00216,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "mode changes only auto requirement, never table routes or policy patches",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "sonnet",
+      "Model": "claude-sonnet-5-5",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "new_ask",
+      "Demand": 2,
+      "DemandOutcome": "same-demand",
+      "Requirement": 2.5,
+      "Accept": 2
+    },
+    "New": {
+      "Alias": "sonnet",
+      "Model": "claude-sonnet-5-5",
+      "Effort": "high",
+      "Outcome": "explicit-up",
+      "Reason": "cost_unknown",
+      "Demand": 2,
+      "DemandOutcome": "same-demand",
+      "Requirement": 2.5,
+      "Accept": 2
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0361,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0361,
+          "ColdWriteUSD": 0.036
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.03519,
+        "DowngradeTaxUSD": 0.038904999999999995
+      },
+      "TaxUSD": 0.03519,
+      "Threshold": 0.7598628524449261,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0361,
+          "SteadyUSD": 0.001,
+          "HorizonUSD": 0.0401,
+          "ColdWriteUSD": 0.036
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "an explicit allowlist expansion supplies catalog evidence at unchanged routed demand",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "xhigh",
+      "Outcome": "upgrade",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "xhigh",
+      "Outcome": "upgrade",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.75,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0.00009,
+          "HorizonUSD": 0.00216,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "an explicit allowlist expansion supplies catalog evidence at unchanged routed demand",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "explicit-up",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "same-demand",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "explicit-up",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "same-demand",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0722,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07118999999999999,
+        "DowngradeTaxUSD": 0.07900499999999999
+      },
+      "TaxUSD": 0.07118999999999999,
+      "Threshold": 0.7686951802377493,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0.002,
+          "HorizonUSD": 0.0802,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "allowlist expansion cannot relabel a pending classifier upgrade as catalog evidence",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "upgrade-pending",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "upgrade-pending",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.599075,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.599075,
+          "ColdWriteUSD": 0.6
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.599075,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.599075,
+          "ColdWriteUSD": 0.6
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.6
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.600025,
+          "SteadyUSD": 0.030025,
+          "HorizonUSD": 0.720125,
+          "ColdWriteUSD": 0.6
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "each tier pin is exact demand without quality margin and restores the normal route/state/switch",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.75,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0.00009,
+          "HorizonUSD": 0.00216,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "each tier pin is exact demand without quality margin and restores the normal route/state/switch",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 0,
+      "DemandOutcome": "pinned",
+      "Requirement": 0,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "low",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 0,
+      "DemandOutcome": "pinned",
+      "Requirement": 0,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0.000095,
+          "HorizonUSD": 0.002185,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "each tier pin is exact demand without quality margin and restores the normal route/state/switch",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 4,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1.5,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0.000095,
+          "HorizonUSD": 0.002185,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "each tier pin is exact demand without quality margin and restores the normal route/state/switch",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 5,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "high",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "pinned",
+      "Reason": "pin_model",
+      "Demand": 1,
+      "DemandOutcome": "pinned",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0.000095,
+          "HorizonUSD": 0.002185,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "no-route native response preserves demand and reenters immediately when eligibility returns",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "external reentry preserves escalation hold and does not count the fallback as a policy move",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "xhigh",
+      "Outcome": "downgrade",
+      "Reason": "new_ask",
+      "Demand": 2,
+      "DemandOutcome": "same-demand",
+      "Requirement": 2,
+      "Accept": 2
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "xhigh",
+      "Outcome": "downgrade",
+      "Reason": "cost_unknown",
+      "Demand": 2,
+      "DemandOutcome": "same-demand",
+      "Requirement": 2,
+      "Accept": 2
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0.00009,
+          "HorizonUSD": 0.00216,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.98,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "equal native target adopts demand and clears external origin; no-route preserves both",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "New": {
+      "Alias": "haiku",
+      "Model": "claude-haiku-5-5",
+      "Effort": "medium",
+      "Outcome": "same-route",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": 1
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0016150000000000001,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0016150000000000001,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "substituted response rebases external model with unknown effort and suspends its turn",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "in-flight auto fallback keeps its frozen engine and cache semantics across profile saves",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "manual interval fences an in-flight frozen auto response after the profile switches to table",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "usage-read failure retains the measured context lower bound for listed and unlisted native models",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "context-window failure excludes the served model and refits the next continuation",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "native fallback and manual exact model/effort remain outside auto selection",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "failure occurrences escalate strictly stronger and do not repeat for the same index",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 2,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "hold",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "hold",
+      "Requirement": 3,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0644,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0644,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0644,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0644,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0.002,
+          "HorizonUSD": 0.0802,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "auto → table → auto discards incompatible decisions/votes but retains real cache observations",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "known persisted auto state resumes; unknown version cannot reuse votes or pending route",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "known persisted auto state resumes; unknown version cannot reuse votes or pending route",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "same-route",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "downgrade-pending",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "no-evidence",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "downgrade-pending",
+      "Requirement": 3,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0644,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0644,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0644,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0644,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0.002,
+          "HorizonUSD": 0.0802,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0,
+      "Mass": 0,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "known persisted auto state resumes; unknown version cannot reuse votes or pending route",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 2,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "dwell-held",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "dwell-held",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": true,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0644,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0644,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001805,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0.000095,
+          "HorizonUSD": 0.002185,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.98,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "malformed persisted pin metadata resets safely on a continuation",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "new session and history reset cannot keep auto failure markers, votes or holds",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 0,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "new_ask",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "startup",
+      "Reason": "cost_unknown",
+      "Demand": 3,
+      "DemandOutcome": "jump",
+      "Requirement": 3,
+      "Accept": 3
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0018,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0018,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.072,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0.07190999999999999,
+        "DowngradeTaxUSD": 0.07874999999999999
+      },
+      "TaxUSD": 0.07190999999999999,
+      "Threshold": 0.7688604850413526,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.0018
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.072,
+          "SteadyUSD": 0.0018,
+          "HorizonUSD": 0.07919999999999999,
+          "ColdWriteUSD": 0.072
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    }
+  },
+  {
+    "Name": "new session and history reset cannot keep auto failure markers, votes or holds",
+    "Ref": "contract.md §10 Cross-provider moves",
+    "Call": 1,
+    "Old": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "dwell-held",
+      "Reason": "new_ask",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "New": {
+      "Alias": "opus",
+      "Model": "claude-opus-5-5",
+      "Effort": "xhigh",
+      "Outcome": "dwell-held",
+      "Reason": "cost_unknown",
+      "Demand": 1,
+      "DemandOutcome": "same-demand",
+      "Requirement": 1,
+      "Accept": null
+    },
+    "OldEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.0722,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.0722,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0.001805,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": true,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.9,
+      "Mass": 1,
+      "Streak": 0
+    },
+    "NewEstimate": {
+      "Cost": {
+        "Stay": {
+          "Known": false,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "FirstUSD": 0,
+          "SteadyUSD": 0,
+          "HorizonUSD": 0,
+          "ColdWriteUSD": 0.072
+        },
+        "Move": {
+          "Known": true,
+          "Warm": false,
+          "ColdWriteKnown": true,
+          "Estimated": true,
+          "FirstUSD": 0.001805,
+          "SteadyUSD": 0.000095,
+          "HorizonUSD": 0.002185,
+          "ColdWriteUSD": 0.0018
+        },
+        "Known": false,
+        "SwitchTaxUSD": 0,
+        "DowngradeTaxUSD": 0
+      },
+      "TaxUSD": 0,
+      "Threshold": 0.98,
+      "Mass": 1,
+      "Streak": 0
+    }
+  }
+]
