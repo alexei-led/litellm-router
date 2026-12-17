@@ -74,7 +74,9 @@ check_shared_skills() (
 )
 check_shared_skills
 
-if [[ -n ${CHECK_BASE:-} ]]; then
+if [[ ${CHECK_BASE:-} =~ ^0+$ ]]; then
+  git diff --check "$(git hash-object -t tree /dev/null)" HEAD
+elif [[ -n ${CHECK_BASE:-} ]]; then
   git diff --check "$CHECK_BASE"...HEAD
 elif git rev-parse --verify --quiet refs/remotes/origin/main >/dev/null; then
   git diff --check origin/main...HEAD

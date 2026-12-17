@@ -58,6 +58,7 @@ lint-workflows:
 
 lint-repo:
 	bash tools/check-repo.sh
+	python3 -BI tools/test_check_ci_bases.py
 	python3 -BI tools/claude-hooks/test-pre-tool-use.py
 
 .PHONY: lint-compose lint-secrets hooks-install hook-tool-pins
