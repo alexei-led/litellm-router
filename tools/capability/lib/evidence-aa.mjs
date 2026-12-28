@@ -101,7 +101,7 @@ const DISPLAY_NAMES = {
 	"claude-sonnet-5": "Claude Sonnet 5",
 	"claude-opus-5-5": "Claude Opus 5.5",
 	"claude-fable-5-2": "Claude Fable 5.2",
-	"deepseek-flash": "DeepSeek V4.1 Flash 1017",
+	"deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash 1017",
 	"gpt-6.2-sol": "GPT-6.2 Sol",
 	"gpt-6.2-astra": "GPT-6.2 Astra",
 	"gpt-6.3-astra": "GPT-6.3 Astra",
@@ -159,7 +159,7 @@ export function aaEvidence(rows, models) {
 		throw new Error("AA supplied no usable policy calibration");
 	const names = new Map();
 	for (const id of Object.keys(models)) {
-		if (id !== "deepseek-flash") names.set(id.toLowerCase(), id);
+		names.set(id.toLowerCase(), id);
 		const display = DISPLAY_NAMES[id.toLowerCase()];
 		if (display) names.set(display.toLowerCase(), id);
 	}

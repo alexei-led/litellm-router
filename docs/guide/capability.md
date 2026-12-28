@@ -33,6 +33,12 @@ The [generator](../../tools/capability/lib/evidence.mjs) ranks metrics by source
 
 All bundled scores have low confidence. The calibration uses fallback estimates. The `review` and `docs` scores use proxy metrics. Confidence is not a probability.
 
+### Declared values in the example catalogs
+
+DeepSeek serves each new build as `deepseek-flash`, so no bundled rating applies to that name. The 1017 ratings apply only to IDs that name the 1017 build, such as `deepseek-ai/DeepSeek-V4.1-Flash-1017`. A catalog that already declares a map keeps it.
+
+The [personal example](../../deploy/personal/personal.example.json) declares no map for `deepseek-flash`. Auto takes its lowest configured route tier, 1, at every effort. This is a declared policy value, not a measurement.
+
 ### December 14 example catalog backfill
 
 This backfill does not change the bundled generator or the [Auto fallback rules](../contract.md#10-auto-engine-details). Its anchors are the existing ratings in both catalogs at commit `0ab2460`. For Sonnet `default` and `code`, the `high` 2 and `xhigh` 1.5 anchors invert across efforts. Pool them to 1.75 and round to 2 for `xhigh`; this is a monotonicity adjustment, not a new measurement. Omit the Sonnet `xhigh` `docs` rating of 1.5: it is below `high`’s effective `default` 2. `xhigh` then uses its own `default` 2; neither value is a docs measurement.

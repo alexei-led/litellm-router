@@ -314,6 +314,11 @@ def test_profile_capabilities_match_evidence(tenant):
         evidence_id = model["id"]
         if evidence_id == "moonshotai/Kimi-K3.1-Pro-fast":
             evidence_id = "moonshotai/Kimi-K3.1-Pro"  # D67
+        if model["id"] == "deepseek-flash":
+            # DeepSeek moves this name between builds, so no bundled rating applies.
+            assert evidence_id not in measured
+            assert "capability" not in model
+            continue
         expected = {
             effort: dict(scores)
             for effort, scores in measured[evidence_id].items()

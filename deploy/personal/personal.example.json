@@ -508,17 +508,6 @@
           },
           "/output_config/effort": "max"
         }
-      },
-      "capability": {
-        "max": {
-          "default": 1,
-          "code": 1,
-          "debug": 1,
-          "explore": 1,
-          "plan": 1,
-          "review": 0.5,
-          "ops": 1
-        }
       }
     },
     "glm-5.3-flash": {
