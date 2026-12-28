@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.5.1 (2026-12-28)
 
 ### v0.5.1: Highlights
 
@@ -12,6 +12,11 @@
 
 1. If your catalog has a copied capability map for `deepseek-flash`, remove it. The router keeps using a declared map, so Auto would still rate the model by the October build.
 2. Switch your LiteLLM config to the 5.6 model names before you run `provision-key.py` again. New keys do not allow the 5.5 names.
+
+### v0.5.1: Fixes
+
+- give deepseek-flash no bundled rating (`0135de6`)
+- move the example routes to Claude Opus 5.6 and Sonnet 5.6 (`6972760`)
 
 ## v0.5.0 (2026-12-16)
 
