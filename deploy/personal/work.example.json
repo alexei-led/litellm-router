@@ -7,8 +7,8 @@
   },
   "candidateOrder": [
     "claude-haiku-5-5",
-    "claude-sonnet-5-5",
-    "claude-opus-5-5",
+    "claude-sonnet-5-6",
+    "claude-opus-5-6",
     "gpt-6.1-terra",
     "gpt-6.2-sol",
     "gpt-6.3-astra",
@@ -95,13 +95,13 @@
         }
       }
     },
-    "claude-sonnet-5-5": {
-      "id": "claude-sonnet-5-5",
+    "claude-sonnet-5-6": {
+      "id": "claude-sonnet-5-6",
       "cache": {
         "mode": "explicit",
-        "effortScope": "shared"
+        "effortScope": "separate"
       },
-      "gateway_model": "claude-sonnet-5-5",
+      "gateway_model": "claude-sonnet-5-6",
       "provider": "anthropic",
       "billing": "credits",
       "contextWindow": 1000000,
@@ -140,43 +140,15 @@
           },
           "/output_config/effort": "max"
         }
-      },
-      "capability": {
-        "high": {
-          "default": 2,
-          "code": 2,
-          "debug": 2,
-          "explore": 1.5,
-          "plan": 1.5,
-          "review": 1.5,
-          "ops": 1
-        },
-        "xhigh": {
-          "default": 2,
-          "code": 2,
-          "debug": 2,
-          "explore": 1.5,
-          "plan": 1.5,
-          "review": 1.5
-        },
-        "max": {
-          "default": 2.5,
-          "code": 2.5,
-          "debug": 2.5,
-          "explore": 2,
-          "plan": 2,
-          "review": 2,
-          "ops": 2.5
-        }
       }
     },
-    "claude-opus-5-5": {
-      "id": "claude-opus-5-5",
+    "claude-opus-5-6": {
+      "id": "claude-opus-5-6",
       "cache": {
         "mode": "explicit",
-        "effortScope": "shared"
+        "effortScope": "separate"
       },
-      "gateway_model": "claude-opus-5-5",
+      "gateway_model": "claude-opus-5-6",
       "provider": "anthropic",
       "billing": "credits",
       "contextWindow": 1000000,
@@ -214,27 +186,6 @@
             "type": "adaptive"
           },
           "/output_config/effort": "max"
-        }
-      },
-      "capability": {
-        "high": {
-          "default": 2.5,
-          "code": 2.5,
-          "debug": 2.5,
-          "explore": 2.5,
-          "plan": 2.5,
-          "review": 2.5,
-          "ops": 2.5,
-          "docs": 2.5
-        },
-        "max": {
-          "default": 2.5,
-          "code": 2.5,
-          "debug": 2.5,
-          "explore": 2.5,
-          "plan": 2.5,
-          "review": 2.5,
-          "ops": 2.5
         }
       }
     },
@@ -1187,11 +1138,11 @@
       "effort": "medium"
     },
     "medium": {
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "effort": "high"
     },
     "high": {
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "effort": "max"
     }
   },
@@ -1250,7 +1201,7 @@
     },
     "review": {
       "high": {
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "effort": "high"
       }
     }

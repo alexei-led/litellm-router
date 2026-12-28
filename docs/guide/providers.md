@@ -61,6 +61,7 @@ Both examples select Jev. A Valar relay login does not configure a classifier. S
 
 Auto counts zero additional USD for eligible personal Max and Codex Pro routes. Give each plan a separate quota `account`. A hold excludes its models from selection, but the alias default can still serve. All work routes and other personal routes use credits. See [billing rules](../contract.md#10-auto-engine-details).
 
+- Claude Opus 5.6 and Sonnet 5.6 in both examples use `cache.effortScope: separate`. [Per-message effort](../contract.md#53-patch-ops) (D66) covers the 5.5 models only, so a change of effort on a 5.6 route changes the top-level value and can miss the prompt cache.
 - The work catalog uses the same prices for base and `-fast` variants. Actual Valar rates and `-fast` premiums are **NOT CHECKED**.
 - For OpenAI credit routes with more than 272,000 input tokens, the catalog applies 2× to input and output. This overestimates the 1.5× output rate.
 - Direct DeepSeek uses peak prices and a weekday UTC schedule for off-peak discounts. The schedule has no holiday exceptions. LiteLLM lists base rates.

@@ -822,6 +822,26 @@ function assembleEvidence({ models, scores, capabilities }) {
 	return evidence;
 }
 
+// DeepSeek serves each new build as `deepseek-flash`, so no stored rating applies to that name. The snapshots
+// measured the 1017 build under it; publish that record under the build's own names only.
+function pinDeepseekBuild(models) {
+	const { "deepseek-flash": record, ...rest } = models;
+	if (!record) return models;
+	const build = "deepseek-v4.1-flash-1017";
+	const aliases = record.aliases.filter(
+		(alias) => !/^(deepseek\/)?deepseek-flash(\[1m\])?$/.test(alias),
+	);
+	const pinned = {
+		...record,
+		aliases: [...aliases, build, `${build}[1m]`].sort(),
+	};
+	return Object.fromEntries(
+		Object.entries({ ...rest, [build]: pinned }).sort(([left], [right]) =>
+			left < right ? -1 : 1,
+		),
+	);
+}
+
 /**
  * Build the checked-in evidence from the snapshots on disk. Pure apart from reading the snapshot directory, so the
  * check and the tests call the same function.
@@ -977,11 +997,13 @@ export function buildEvidence({
 			},
 		},
 		// Historical rows still participate in benchmark references but are not catalog proposals.
-		models: assembleEvidence({
-			models: models.filter(({ key }) => Object.hasOwn(registry, key)),
-			scores,
-			capabilities,
-		}),
+		models: pinDeepseekBuild(
+			assembleEvidence({
+				models: models.filter(({ key }) => Object.hasOwn(registry, key)),
+				scores,
+				capabilities,
+			}),
+		),
 		warnings,
 		date,
 	};

@@ -81,7 +81,7 @@ test("the copied benchmark rows retain their measured efforts and exact source p
 	assert.equal(sources.livebench.license, "CC-BY-4.0");
 	assert.deepEqual(models["gpt-6-luna"].capability, {});
 	assert.equal(
-		models["deepseek-flash"].capability.high,
+		models["deepseek-v4.1-flash-1017"].capability.high,
 		undefined,
 		"older V4 Flash is not V4.1-1017",
 	);
@@ -124,7 +124,7 @@ test("refresh measures only eligible effort and revision, deduplicating aliases 
 		refreshed["glm-5.3"].scores.terminal_bench.max["terminal_bench.accuracy"],
 		61,
 	);
-	const flash = refreshed["deepseek-flash"];
+	const flash = refreshed["deepseek-v4.1-flash-1017"];
 	assert.equal(flash.scores.lmarena.high, undefined);
 	assert.equal(flash.capability.high, undefined);
 	assert.equal(flash.scores.lmarena.max["lmarena.text.overall"], 1500);
@@ -151,7 +151,7 @@ test("Arena keeps different revisions, merges exact aliases, and rejects conflic
 	});
 	writeJSON(path, snapshot);
 	assert.equal(
-		buildEvidence({ root, date: fixtureDate }).models["deepseek-flash"]
+		buildEvidence({ root, date: fixtureDate }).models["deepseek-v4.1-flash-1017"]
 			.capability.max.default,
 		2.5,
 	);
@@ -175,7 +175,7 @@ test("Arena keeps different revisions, merges exact aliases, and rejects conflic
 	const first = buildEvidence({ root, date: fixtureDate });
 	assert.match(first.sources.lmarena.snapshot, /lmarena\/router-models.json$/);
 	assert.ok(first.sources.lmarena.snapshot.includes(root.split("/").at(-1)));
-	assert.equal(first.models["deepseek-flash"].capability.max.default, 2.5);
+	assert.equal(first.models["deepseek-v4.1-flash-1017"].capability.max.default, 2.5);
 	assert.equal(first.models["glm-5.3"].scores.lmarena.high, undefined);
 	assert.equal(first.models["glm-5.3"].capability.high, undefined);
 	assert.deepEqual(first.models["glm-5.3"].scores.lmarena.max, {
@@ -264,7 +264,7 @@ test("refresh cannot add a canonical alias without an attested identity", (t) =>
 	writeJSON(path, refresh);
 	const revised = buildEvidence({ root, date: fixtureDate, refreshRoot });
 	assert.equal(modelResolver(revised.models)(successor), null);
-	assert.ok(revised.models["deepseek-flash"].capability.max);
+	assert.ok(revised.models["deepseek-v4.1-flash-1017"].capability.max);
 	assert.equal(
 		modelResolver(revised.models)("openai/gpt-6.3-astra"),
 		"gpt-6.3-astra",
@@ -539,4 +539,54 @@ test("saved probes ignore absent efforts and launch errors; insufficient measure
 	const cell = result.max.code;
 	assert.equal(cell.attempts, 3);
 	assert.equal(cell.capability, 1);
+});
+
+test("no bundled rating follows the moving deepseek-flash name", () => {
+	const resolve = modelResolver(models);
+	for (const id of [
+		"deepseek-flash",
+		"deepseek-flash[1m]",
+		"deepseek/deepseek-flash",
+	])
+		assert.equal(resolve(id), null, id);
+	for (const id of [
+		"deepseek-ai/DeepSeek-V4.1-Flash-1017[1m]",
+		"deepseek/deepseek-v4.1-flash-1017",
+		"deepseek-v4.1-flash-1017",
+	])
+		assert.equal(resolve(id), "deepseek-v4.1-flash-1017", id);
+	assert.ok(models["deepseek-v4.1-flash-1017"].capability.max);
+	const declared = { max: { default: 2 } };
+	const catalog = {
+		models: {
+			moving: { id: "deepseek-flash", efforts: { max: {} } },
+			declared: {
+				id: "deepseek-flash",
+				efforts: { max: {} },
+				capability: declared,
+			},
+			pinned: {
+				id: "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+				efforts: { max: {} },
+			},
+		},
+	};
+	assert.deepEqual(Object.keys(proposals(catalog, models)), ["pinned"]);
+});
+
+test("Claude 5.6 is inventoried without a rating and accepted by private AA import", () => {
+	for (const id of ["claude-opus-5-6", "claude-sonnet-5-6"])
+		assert.deepEqual(models[id]?.capability, {}, id);
+	const entries = aaEvidence(
+		[
+			aaRow("Claude Haiku 5.5 (High)", 20),
+			aaRow("Claude Opus 5.5 (Medium, Default Fallback)", 40),
+			aaRow("Claude Opus 5.5 (Xhigh)", 60),
+			aaRow("Claude Opus 5.6 (High)", 50),
+			aaRow("Claude Sonnet 5.6 (High)", 40),
+		],
+		models,
+	);
+	assert.ok(entries["claude-opus-5-6"].high);
+	assert.ok(entries["claude-sonnet-5-6"].high);
 });

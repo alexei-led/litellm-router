@@ -497,6 +497,14 @@
         }
       }
     },
+    "claude-opus-5-6": {
+      "aliases": [
+        "claude-opus-5-6"
+      ],
+      "scores": {},
+      "capability": {},
+      "provenance": {}
+    },
     "claude-sonnet-5-5": {
       "aliases": [
         "anthropic/claude-sonnet-5-5",
@@ -722,13 +730,28 @@
         }
       }
     },
-    "deepseek-flash": {
+    "claude-sonnet-5-6": {
+      "aliases": [
+        "claude-sonnet-5-6"
+      ],
+      "scores": {},
+      "capability": {},
+      "provenance": {}
+    },
+    "deepseek-v4-pro": {
+      "aliases": [
+        "deepseek-v4-pro"
+      ],
+      "scores": {},
+      "capability": {},
+      "provenance": {}
+    },
+    "deepseek-v4.1-flash-1017": {
       "aliases": [
         "deepseek-ai/DeepSeek-V4.1-Flash-1017",
         "deepseek-ai/DeepSeek-V4.1-Flash-1017[1m]",
-        "deepseek-flash",
-        "deepseek-flash[1m]",
-        "deepseek/deepseek-flash",
+        "deepseek-v4.1-flash-1017",
+        "deepseek-v4.1-flash-1017[1m]",
         "deepseek/deepseek-v4.1-flash-1017"
       ],
       "scores": {
@@ -823,14 +846,6 @@
           }
         }
       }
-    },
-    "deepseek-v4-pro": {
-      "aliases": [
-        "deepseek-v4-pro"
-      ],
-      "scores": {},
-      "capability": {},
-      "provenance": {}
     },
     "gemini-4-carbon": {
       "aliases": [

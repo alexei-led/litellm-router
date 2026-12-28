@@ -21,7 +21,7 @@ request = {
         "session": str(uuid4()),
         "child": "main",
     },
-    "allowed_models": ["claude-haiku-5-5", "claude-opus-5-5"],
+    "allowed_models": ["claude-haiku-5-5", "claude-opus-5-6"],
     "request": {
         "max_tokens": 32,
         "messages": [

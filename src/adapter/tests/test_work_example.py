@@ -33,13 +33,13 @@ AUTO = {
     "router/auto-balanced",
     "router/auto-quality",
 }
-CLAUDE = {"claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"}
+CLAUDE = {"claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6"}
 CODEX = {"gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra"}
 
 
 def test_no_retired_models():
     retired = re.compile(
-        r"gpt-[45]|gpt-6\.2-astra|claude-(haiku|sonnet|opus)-4|(?P<check>claude-sonnet-[5](?!-5))"
+        r"gpt-[45]|gpt-6\.2-astra|claude-(haiku|sonnet|opus)-4|(?P<check>claude-sonnet-[5](?!-[56]))"
         r"|deepseek-(chat|reasoner|v4-flash)|deepseek-v4\.1-flash(?!-1017)"
         r"|glm-[5](?!\.[34])|kimi-k[23](?!\.1-pro)|minimax-m[23]|qwen3(-coder|\.6)"
         r"|gemini-[23]|grok-(4(?!\.7)|code)",
@@ -155,7 +155,7 @@ def test_profile_targets_and_credentials(tenant, monkeypatch):
     # never become a routing target.
     # The retired-model scan reads this file too, so derive the legacy ID
     # from the proxy config: a Sonnet deployment one digit shorter than the
-    # routed 5.5 group, with no router target.
+    # routed 5.6 group, with no router target.
     legacy_id = next(
         name
         for name, row in deployments.items()
@@ -314,19 +314,16 @@ def test_profile_capabilities_match_evidence(tenant):
         evidence_id = model["id"]
         if evidence_id == "moonshotai/Kimi-K3.1-Pro-fast":
             evidence_id = "moonshotai/Kimi-K3.1-Pro"  # D67
+        if model["id"] == "deepseek-flash":
+            # DeepSeek moves this name between builds, so no bundled rating applies.
+            assert evidence_id not in measured
+            assert "capability" not in model
+            continue
         expected = {
             effort: dict(scores)
             for effort, scores in measured[evidence_id].items()
             if effort in model["efforts"]
         }
-        if model["id"] == "claude-sonnet-5-5":
-            # Reconcile if the evidence behind the monotonicity adjustment changes.
-            for activity in ("default", "code"):
-                assert expected["high"][activity] == 2
-                assert expected["xhigh"][activity] == 1.5
-            assert expected["xhigh"]["docs"] == 1.5
-            expected["xhigh"].update(default=2, code=2)
-            del expected["xhigh"]["docs"]
         if tenant == "work" and model["provider"] == "valar" and "max" in expected:
             # D62: provisionally rate configured lower efforts from max.
             for effort, offset in (("high", 0.5), ("low", 1.0)):

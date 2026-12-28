@@ -23,28 +23,28 @@ model_list:
     model_info:
       id: claude-sonnet-5
       client_credential: anthropic
-  - model_name: claude-sonnet-5-5
+  - model_name: claude-sonnet-5-6
     litellm_params:
-      model: anthropic/claude-sonnet-5-5
+      model: anthropic/claude-sonnet-5-6
       api_base: https://api.anthropic.com
       input_cost_per_token: 0.00000200
       output_cost_per_token: 0.00001000
       cache_read_input_token_cost: 0.00000010
     model_info:
-      id: claude-sonnet-5-5
+      id: claude-sonnet-5-6
       router_target: true
       provider: anthropic
       domain: anthropic
       client_credential: anthropic
-  - model_name: claude-opus-5-5
+  - model_name: claude-opus-5-6
     litellm_params:
-      model: anthropic/claude-opus-5-5
+      model: anthropic/claude-opus-5-6
       api_base: https://api.anthropic.com
       input_cost_per_token: 0.00000400
       output_cost_per_token: 0.00002000
       cache_read_input_token_cost: 0.00000020
     model_info:
-      id: claude-opus-5-5
+      id: claude-opus-5-6
       router_target: true
       provider: anthropic
       domain: anthropic
