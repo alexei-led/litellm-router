@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### v0.5.1: Highlights
+
+- The example catalogs, LiteLLM configs and `provision-key.py` use Claude Opus 5.6 and Sonnet 5.6 instead of 5.5. Your own catalogs that name 5.5 work as before.
+- The bundled evidence no longer rates `deepseek-flash`. It held the scores of the October build (1017), but DeepSeek has served the December build (1214) under that name since 2026-12-14. IDs that name the 1017 build keep their scores.
+- The 5.6 models have no measured scores yet, so the examples let Auto use their route tier. Changing effort on a 5.6 route can miss the prompt cache, because per-message effort covers the 5.5 models only.
+
+### v0.5.1: Upgrade
+
+1. If your catalog has a copied capability map for `deepseek-flash`, remove it. The router keeps using a declared map, so Auto would still rate the model by the October build.
+2. Switch your LiteLLM config to the 5.6 model names before you run `provision-key.py` again. New keys do not allow the 5.5 names.
+
 ## v0.5.0 (2026-12-16)
 
 ### v0.5.0: Highlights
