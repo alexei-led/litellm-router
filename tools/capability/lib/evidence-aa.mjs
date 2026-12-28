@@ -98,8 +98,10 @@ export function aaCapability(evaluations, anchors) {
 const DISPLAY_NAMES = {
 	"claude-haiku-5-5": "Claude Haiku 5.5",
 	"claude-sonnet-5-5": "Claude Sonnet 5.5",
+	"claude-sonnet-5-6": "Claude Sonnet 5.6",
 	"claude-sonnet-5": "Claude Sonnet 5",
 	"claude-opus-5-5": "Claude Opus 5.5",
+	"claude-opus-5-6": "Claude Opus 5.6",
 	"claude-fable-5-2": "Claude Fable 5.2",
 	"deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash 1017",
 	"gpt-6.2-sol": "GPT-6.2 Sol",

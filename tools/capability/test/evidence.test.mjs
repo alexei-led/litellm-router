@@ -573,3 +573,20 @@ test("no bundled rating follows the moving deepseek-flash name", () => {
 	};
 	assert.deepEqual(Object.keys(proposals(catalog, models)), ["pinned"]);
 });
+
+test("Claude 5.6 is inventoried without a rating and accepted by private AA import", () => {
+	for (const id of ["claude-opus-5-6", "claude-sonnet-5-6"])
+		assert.deepEqual(models[id]?.capability, {}, id);
+	const entries = aaEvidence(
+		[
+			aaRow("Claude Haiku 5.5 (High)", 20),
+			aaRow("Claude Opus 5.5 (Medium, Default Fallback)", 40),
+			aaRow("Claude Opus 5.5 (Xhigh)", 60),
+			aaRow("Claude Opus 5.6 (High)", 50),
+			aaRow("Claude Sonnet 5.6 (High)", 40),
+		],
+		models,
+	);
+	assert.ok(entries["claude-opus-5-6"].high);
+	assert.ok(entries["claude-sonnet-5-6"].high);
+});
