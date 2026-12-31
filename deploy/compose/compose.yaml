@@ -3,7 +3,7 @@ name: router-local
 x-python: &python
   image: python:3.15.3-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
 x-postgres: &postgres
-  image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+  image: postgres:19.0@sha256:a3b48114862b375a73475637947e96ac529f8833eb805f85e9b3c7257e5f03e8
 x-proxy-image: &proxy-image ghcr.io/berriai/litellm:v1.109.0@sha256:26aecfb02fb17ac6590f0549478561f9fbb3f69314317320b2e32a21beed4006
 x-proxy-environment: &proxy-environment
   DATABASE_URL: postgresql://router:${POSTGRES_PASSWORD:?run scripts/init.sh}@postgres:5432/router
